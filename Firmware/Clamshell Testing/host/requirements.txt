@@ -4,3 +4,4 @@ numpy>=1.24        # arrays and statistics
 scipy>=1.10        # spectra (Welch), filters, fits
 matplotlib>=3.7    # live window and report charts
 pyserial>=3.5      # talking to the ESP32 over USB
+bleak>=0.22        # Bluetooth LE link test (Experiment K); optional: without it K tests noise only

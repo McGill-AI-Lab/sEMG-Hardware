@@ -1,0 +1,192 @@
+Run folder: /Users/home/Documents/Projects/Hardware/sEMG-Hardware/Firmware/Clamshell Testing/runs/2026-11-23_150854_sim
+Connected: simulator (faulty, 20× speed); firmware simulator; ADS1298 ID = 0x92
+Data ready: DRDY wire OK (50 edges in the 0.1 s probe)
+
+[  1/42] P · Prerequisites & data integrity — 500 SPS · all 8 · test signal
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  1/1500 frames        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.9%  14/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 756 frames with an invalid status word (misaligned / zero frames) | 1500/1500 frames, missed 0, bad status 756, 501.50 SPS   (run time 0.0 min)
+
+[  2/42] P · Prerequisites & data integrity — 2000 SPS · all 8 · test signal
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.4%  27/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 3021 frames with an invalid status word (misaligned / zero frames) | 6000/6000 frames, missed 0, bad status 3021, 2006.00 SPS   (run time 0.0 min)
+
+[  3/42] P · Prerequisites & data integrity — 4000 SPS · all 8 · test signal
+        ███░░░░░░░░░░░░░░░░░░░░░░░░░░░ 10.3%  1242/12000 frames        ████████████████████████░░░░░░ 82.3%  9878/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 37 conversions missed on the ESP32 (the capture loop was late); 5941 frames with an invalid status wo | 12000/12000 frames, missed 37, bad status 5941, 4012.00 SPS   (run time 0.0 min)
+
+[  4/42] P · Prerequisites & data integrity — power cycle 1 · 500 SPS
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  6.6%  66/1000 frames        ██████████████████████████████ 100.0%  1000/1000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 507 frames with an invalid status word (misaligned / zero frames) | 1000/1000 frames, missed 0, bad status 507, 501.50 SPS   (run time 0.0 min)
+
+[  5/42] A · Shorted-input noise floor — 500 SPS · CH1 · G6 · shorted
+        warming up 5 s first (offset settling after power-up) …
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.9%  59/1500 frames        █████████████████████░░░░░░░░░ 73.3%  1099/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 697 frames with an invalid status word (misaligned / zero frames) | median 1.6 µVrms, worst 2.83× expected, max pp/rms 4.4   (run time 0.0 min)
+
+[  6/42] A · Shorted-input noise floor — 500 SPS · CH2 · G6 · shorted
+        █████████░░░░░░░░░░░░░░░░░░░░░ 30.1%  452/1500 frames        █████████████████████████████░ 96.7%  1451/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 766 frames with an invalid status word (misaligned / zero frames) | median 1.63 µVrms, worst 2.88× expected, max pp/rms 4.8   (run time 0.0 min)
+
+[  7/42] A · Shorted-input noise floor — 500 SPS · CH3 · G6 · shorted
+        ███████░░░░░░░░░░░░░░░░░░░░░░░ 25.8%  387/1500 frames        █████████████████████████████░ 98.3%  1474/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 763 frames with an invalid status word (misaligned / zero frames) | median 1.6 µVrms, worst 2.83× expected, max pp/rms 4.6   (run time 0.0 min)
+
+[  8/42] A · Shorted-input noise floor — 500 SPS · CH4 · G6 · shorted
+        █████████░░░░░░░░░░░░░░░░░░░░░ 30.5%  458/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 764 frames with an invalid status word (misaligned / zero frames) | median 1.58 µVrms, worst 2.79× expected, max pp/rms 4.7   (run time 0.0 min)
+
+[  9/42] A · Shorted-input noise floor — 500 SPS · CH5 · G6 · shorted
+        ██████████░░░░░░░░░░░░░░░░░░░░ 34.8%  522/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 738 frames with an invalid status word (misaligned / zero frames) | median 2.3 µVrms, worst 4.07× expected, max pp/rms 5.9   (run time 0.0 min)
+
+[ 10/42] A · Shorted-input noise floor — 500 SPS · CH6 · G6 · shorted
+        █████████░░░░░░░░░░░░░░░░░░░░░ 30.5%  457/1500 frames        █████████████████████████████░ 99.8%  1497/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 724 frames with an invalid status word (misaligned / zero frames) | median 1.57 µVrms, worst 2.77× expected, max pp/rms 4.7   (run time 0.0 min)
+
+[ 11/42] A · Shorted-input noise floor — 500 SPS · CH7 · G6 · shorted
+        █████████░░░░░░░░░░░░░░░░░░░░░ 31.1%  466/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 751 frames with an invalid status word (misaligned / zero frames) | median 1.61 µVrms, worst 2.84× expected, max pp/rms 4.6   (run time 0.0 min)
+
+[ 12/42] A · Shorted-input noise floor — 500 SPS · CH8 · G6 · shorted
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 29.6%  444/1500 frames        █████████████████████████████░ 97.9%  1469/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 760 frames with an invalid status word (misaligned / zero frames) | median 1.55 µVrms, worst 2.74× expected, max pp/rms 4.7   (run time 0.0 min)
+
+[ 13/42] A · Shorted-input noise floor — 500 SPS · all 8 · G6 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 766 frames with an invalid status word (misaligned / zero frames) | median 1.62 µVrms, worst 3.99× expected, max pp/rms 5.8   (run time 0.1 min)
+
+[ 14/42] A · Shorted-input noise floor — 2000 SPS · CH1 · G6 · shorted
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 27.1%  1626/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2982 frames with an invalid status word (misaligned / zero frames) | median 1.89 µVrms, worst 1.67× expected, max pp/rms 5.9   (run time 0.1 min)
+
+[ 15/42] A · Shorted-input noise floor — 2000 SPS · CH2 · G6 · shorted
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 21.7%  1303/6000 frames        ██████████████████████████░░░░ 88.1%  5287/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2970 frames with an invalid status word (misaligned / zero frames) | median 1.93 µVrms, worst 1.71× expected, max pp/rms 6.3   (run time 0.1 min)
+
+[ 16/42] A · Shorted-input noise floor — 2000 SPS · CH3 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  1.5%  91/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2976 frames with an invalid status word (misaligned / zero frames) | median 1.97 µVrms, worst 1.74× expected, max pp/rms 6.2   (run time 0.1 min)
+
+[ 17/42] A · Shorted-input noise floor — 2000 SPS · CH4 · G6 · shorted
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 16.4%  982/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2966 frames with an invalid status word (misaligned / zero frames) | median 1.93 µVrms, worst 1.70× expected, max pp/rms 5.8   (run time 0.1 min)
+
+[ 18/42] A · Shorted-input noise floor — 2000 SPS · CH5 · G6 · shorted
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 22.4%  1341/6000 frames        ████████████████████████░░░░░░ 80.8%  4847/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 3022 frames with an invalid status word (misaligned / zero frames) | median 4 µVrms, worst 3.53× expected, max pp/rms 6.7   (run time 0.1 min)
+
+[ 19/42] A · Shorted-input noise floor — 2000 SPS · CH6 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.9%  176/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2997 frames with an invalid status word (misaligned / zero frames) | median 1.93 µVrms, worst 1.70× expected, max pp/rms 5.9   (run time 0.1 min)
+
+[ 20/42] A · Shorted-input noise floor — 2000 SPS · CH7 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2986 frames with an invalid status word (misaligned / zero frames) | median 1.9 µVrms, worst 1.68× expected, max pp/rms 6.1   (run time 0.1 min)
+
+[ 21/42] A · Shorted-input noise floor — 2000 SPS · CH8 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.5%  33/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3026 frames with an invalid status word (misaligned / zero frames) | median 1.91 µVrms, worst 1.69× expected, max pp/rms 6.5   (run time 0.1 min)
+
+[ 22/42] A · Shorted-input noise floor — 2000 SPS · all 8 · G6 · shorted
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  9.6%  577/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3012 frames with an invalid status word (misaligned / zero frames) | median 1.94 µVrms, worst 3.46× expected, max pp/rms 7.3   (run time 0.1 min)
+
+[ 23/42] A · Shorted-input noise floor — 4000 SPS · CH1 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.2%  29/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 54 conversions missed on the ESP32 (the capture loop was late); 5975 frames with an invalid status wo | median 2.27 µVrms, worst 1.42× expected, max pp/rms 8.4   (run time 0.1 min)
+
+[ 24/42] A · Shorted-input noise floor — 4000 SPS · CH2 · G6 · shorted
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  7.6%  916/12000 frames        ██████████████████████░░░░░░░░ 75.3%  9040/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 44 conversions missed on the ESP32 (the capture loop was late); 6001 frames with an invalid status wo | median 2.3 µVrms, worst 1.44× expected, max pp/rms 6.8   (run time 0.1 min)
+
+[ 25/42] A · Shorted-input noise floor — 4000 SPS · CH3 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.3%  274/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 50 conversions missed on the ESP32 (the capture loop was late); 5917 frames with an invalid status wo | median 2.26 µVrms, worst 1.41× expected, max pp/rms 6.9   (run time 0.1 min)
+
+[ 26/42] A · Shorted-input noise floor — 4000 SPS · CH4 · G6 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  5.7%  681/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 34 conversions missed on the ESP32 (the capture loop was late); 5975 frames with an invalid status wo | median 2.29 µVrms, worst 1.43× expected, max pp/rms 6.3   (run time 0.1 min)
+
+[ 27/42] A · Shorted-input noise floor — 4000 SPS · CH5 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.6%  314/12000 frames        ███████████████████░░░░░░░░░░░ 65.3%  7838/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 39 conversions missed on the ESP32 (the capture loop was late); 5965 frames with an invalid status wo | median 5.47 µVrms, worst 3.41× expected, max pp/rms 7.7   (run time 0.1 min)
+
+[ 28/42] A · Shorted-input noise floor — 4000 SPS · CH6 · G6 · shorted
+        ███░░░░░░░░░░░░░░░░░░░░░░░░░░░ 11.8%  1422/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 57 conversions missed on the ESP32 (the capture loop was late); 6032 frames with an invalid status wo | median 2.3 µVrms, worst 1.44× expected, max pp/rms 7.4   (run time 0.1 min)
+
+[ 29/42] A · Shorted-input noise floor — 4000 SPS · CH7 · G6 · shorted
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  9.9%  1185/12000 frames        ████████████████████░░░░░░░░░░ 69.0%  8276/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x81, read 0x89; 44 conversions missed on the ESP32 (the capture loop was late); 5960 frames with an invalid status wo | median 2.29 µVrms, worst 1.43× expected, max pp/rms 6.3   (run time 0.1 min)
+
+[ 30/42] A · Shorted-input noise floor — 4000 SPS · CH8 · G6 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.7%  567/12000 frames        ████████████████░░░░░░░░░░░░░░ 55.1%  6616/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 47 conversions missed on the ESP32 (the capture loop was late); 5997 frames with an invalid status wo | median 2.28 µVrms, worst 1.42× expected, max pp/rms 6.6   (run time 0.1 min)
+
+[ 31/42] A · Shorted-input noise floor — 4000 SPS · all 8 · G6 · shorted
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 30.0%  3597/12000 frames        █████████████████████████████░ 97.2%  11670/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 58 conversions missed on the ESP32 (the capture loop was late); 5993 frames with an invalid status wo | median 2.31 µVrms, worst 3.35× expected, max pp/rms 7.3   (run time 0.1 min)
+
+[ 32/42] H · Supply measurement (MVDD) — 500 SPS · MVDD · WiFi off
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  5.6%  84/1500 frames        ██████████████████████░░░░░░░░ 73.5%  1103/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x13, read 0x1B; 752 frames with an invalid status word (misaligned / zero frames) | rails: CH1 1.647 V, CH2 1.647 V, CH3 0.825 V, CH4 0.825 V, CH5 1.647 V, CH6 1.647 V, CH7 1.647 V, CH8 1.647 V   (run time 0.1 min)
+
+[ 33/42] H · Supply measurement (MVDD) — 500 SPS · MVDD · WiFi scanning (TX)
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 29.4%  441/1500 frames        ████████████████████████████░░ 95.9%  1438/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x13, read 0x1B; 735 frames with an invalid status word (misaligned / zero frames) | rails: CH1 1.647 V, CH2 1.647 V, CH3 0.825 V, CH4 0.825 V, CH5 1.647 V, CH6 1.647 V, CH7 1.647 V, CH8 1.647 V   (run time 0.1 min)
+
+[ 34/42] K · Bluetooth (BLE) radio and link — 500 SPS · BLE off (baseline)
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  1/1500 frames        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 13.7%  205/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 735 frames with an invalid status word (misaligned / zero frames) | data OK · median 1.59 µVrms, max pp/rms 6.0   (run time 0.1 min)
+
+[ 35/42] K · Bluetooth (BLE) radio and link — 2000 SPS · BLE off (baseline)
+        █████████░░░░░░░░░░░░░░░░░░░░░ 31.1%  1866/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3056 frames with an invalid status word (misaligned / zero frames) | data OK · median 1.94 µVrms, max pp/rms 7.0   (run time 0.1 min)
+
+[ 36/42] K · Bluetooth (BLE) radio and link — 4000 SPS · BLE off (baseline)
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 20.8%  2490/12000 frames        █████████████████████████░░░░░ 84.8%  10171/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 44 conversions missed on the ESP32 (the capture loop was late); 5923 frames with an invalid status wo | data OK · median 2.28 µVrms, max pp/rms 7.7   (run time 0.1 min)
+
+[ 37/42] K · Bluetooth (BLE) radio and link — 500 SPS · BLE advertising (20 ms)
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  1/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 730 frames with an invalid status word (misaligned / zero frames) | data OK · median 1.62 µVrms, max pp/rms 5.9   (run time 0.1 min)
+
+[ 38/42] K · Bluetooth (BLE) radio and link — 2000 SPS · BLE advertising (20 ms)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  5.5%  332/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3000 frames with an invalid status word (misaligned / zero frames) | data OK · median 1.96 µVrms, max pp/rms 7.1   (run time 0.1 min)
+
+[ 39/42] K · Bluetooth (BLE) radio and link — 4000 SPS · BLE advertising (20 ms)
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 16.1%  1933/12000 frames        █████████████████████████░░░░░ 83.5%  10016/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 47 conversions missed on the ESP32 (the capture loop was late); 6077 frames with an invalid status wo | data OK · median 2.28 µVrms, max pp/rms 7.5   (run time 0.1 min)
+
+[ 40/42] K · Bluetooth (BLE) radio and link — 500 SPS · BLE streaming to the PC
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  7.7%  116/1500 frames        █████████████████████░░░░░░░░░ 73.2%  1098/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 791 frames with an invalid status word (misaligned / zero frames) | BLE 1500/1500 frames (100.0 %), 15.0 kB/s, MTU 185   (run time 0.1 min)
+
+[ 41/42] K · Bluetooth (BLE) radio and link — 2000 SPS · BLE streaming to the PC
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 21.3%  1278/6000 frames        ██████████████████████████░░░░ 88.9%  5333/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 2939 frames with an invalid status word (misaligned / zero frames) | BLE 6000/6000 frames (100.0 %), 56.1 kB/s, MTU 185   (run time 0.2 min)
+
+[ 42/42] K · Bluetooth (BLE) radio and link — 4000 SPS · BLE streaming to the PC
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 15.6%  1876/12000 frames        ████████████████████████░░░░░░ 83.2%  9978/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✕ FAIL  register readback mismatch: CH8SET: wrote 0x01, read 0x09; 47 conversions missed on the ESP32 (the capture loop was late); 6029 frames with an invalid status wo | BLE 9063/12000 frames (75.5 %), 83.2 kB/s, MTU 185   (run time 0.2 min)
+
+Captures finished in 0.2 min.
+
+Analysis
+────────
+  analysing A · Shorted-input noise floor …
+  analysing H · Supply measurement (MVDD) …
+  analysing K · Bluetooth (BLE) radio and link …
+  analysing P · Prerequisites & data integrity …
+
+Results
+───────
+  P  FAIL  Prerequisites & data integrity             0/42 captures trustworthy
+  A  FAIL  Shorted-input noise floor                  500 SPS: median 1.61 µVrms; 2000 SPS: median 1.93 µVrms; 4000 SPS: med
+  H  PASS  Supply measurement (MVDD)                  WiFi off: (AVDD+AVSS)/2 = 1.647 V, DVDD/4 = 0.825 V, CH7/CH8 = 1.647 V
+  K  FAIL  Bluetooth (BLE) radio and link             BLE delivered 100.0 % at 500, 100.0 % at 2000, 75.5 % at 4000 SPS
+
+  Overall: FAIL
+  Report:  /Users/home/Documents/Projects/Hardware/sEMG-Hardware/Firmware/Clamshell Testing/runs/2026-11-23_150854_sim/report.html
+  Summary: /Users/home/Documents/Projects/Hardware/sEMG-Hardware/Firmware/Clamshell Testing/runs/2026-11-23_150854_sim/summary.md

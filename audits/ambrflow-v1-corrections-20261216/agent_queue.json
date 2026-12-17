@@ -1,0 +1,468 @@
+{
+ "library": "efae02dcc3d9",
+ "parts": [
+  {
+   "refs": [
+    "U4"
+   ],
+   "mpn": "",
+   "part_number": "LP2985-3.3",
+   "value": "LP2985-3.3",
+   "maker": "",
+   "class": "ldo",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "description": "150mA 16V Low-noise Low-dropout Regulator With Shutdown, 3.3V output voltage, SOT-23-5",
+   "dc": "modeled",
+   "seq": "not modeled",
+   "searchable": true,
+   "dc_fields": {},
+   "seq_row": {
+    "name": "<part family, maker>",
+    "maker": "<maker>",
+    "match": "^<regex on the drawn Value>",
+    "kind": "ldo | buck | boost | buck_boost",
+    "variants": [
+     "<exact part numbers covered>"
+    ],
+    "t_ss_s": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "cond": "<soft-start / start-up time: what it is measured to>"
+    },
+    "uvlo": {
+     "rising_v": {
+      "typ": null
+     },
+     "falling_v": {
+      "typ": null
+     }
+    },
+    "en": {
+     "v_ih": {
+      "typ": null
+     },
+     "v_il": {
+      "typ": null
+     },
+     "pulldown_ohm": null
+    },
+    "dropout_v": {
+     "typ": null,
+     "max": null,
+     "i_a": null
+    },
+    "i_limit_a": {
+     "min": null,
+     "typ": null,
+     "max": null
+    },
+    "pg": {
+     "frac_rising": {
+      "typ": null
+     },
+     "t_delay_s": {
+      "typ": null
+     }
+    },
+    "v_out_fixed": null,
+    "v_ref_v": {
+     "typ": null
+    },
+    "active_discharge": {
+     "present": null,
+     "r_ohm": null
+    },
+    "src": [
+     {
+      "url": "<datasheet URL>",
+      "doc": "<document and revision>",
+      "where": "<table / page>",
+      "quote": "<the row as printed>"
+     }
+    ]
+   },
+   "engine_now": {
+    "resolved": "part",
+    "from": "value",
+    "numbers": {
+     "dropout": 0.28,
+     "i_q": 0.002,
+     "c_out_min": 2.2e-06,
+     "c_in_min": 1e-06,
+     "v_ref": 1.2,
+     "v_in_min": 0.0,
+     "v_in_max": 16.0,
+     "v_out": 3.3,
+     "en_active": "high",
+     "v_ih": 1.2,
+     "v_il": 0.4
+    }
+   }
+  },
+  {
+   "refs": [
+    "U5"
+   ],
+   "mpn": "",
+   "part_number": "TLV75533PDBV",
+   "value": "TLV75533PDBV",
+   "maker": "",
+   "class": "ldo",
+   "footprint": "Package_TO_SOT_SMD:SOT-23-5",
+   "description": "500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5",
+   "dc": "modeled",
+   "seq": "not modeled",
+   "searchable": true,
+   "dc_fields": {},
+   "seq_row": {
+    "name": "<part family, maker>",
+    "maker": "<maker>",
+    "match": "^<regex on the drawn Value>",
+    "kind": "ldo | buck | boost | buck_boost",
+    "variants": [
+     "<exact part numbers covered>"
+    ],
+    "t_ss_s": {
+     "min": null,
+     "typ": null,
+     "max": null,
+     "cond": "<soft-start / start-up time: what it is measured to>"
+    },
+    "uvlo": {
+     "rising_v": {
+      "typ": null
+     },
+     "falling_v": {
+      "typ": null
+     }
+    },
+    "en": {
+     "v_ih": {
+      "typ": null
+     },
+     "v_il": {
+      "typ": null
+     },
+     "pulldown_ohm": null
+    },
+    "dropout_v": {
+     "typ": null,
+     "max": null,
+     "i_a": null
+    },
+    "i_limit_a": {
+     "min": null,
+     "typ": null,
+     "max": null
+    },
+    "pg": {
+     "frac_rising": {
+      "typ": null
+     },
+     "t_delay_s": {
+      "typ": null
+     }
+    },
+    "v_out_fixed": null,
+    "v_ref_v": {
+     "typ": null
+    },
+    "active_discharge": {
+     "present": null,
+     "r_ohm": null
+    },
+    "src": [
+     {
+      "url": "<datasheet URL>",
+      "doc": "<document and revision>",
+      "where": "<table / page>",
+      "quote": "<the row as printed>"
+     }
+    ]
+   },
+   "engine_now": {
+    "resolved": "part",
+    "from": "value",
+    "numbers": {
+     "dropout": 0.2,
+     "i_q": 0.002,
+     "c_out_min": 1e-06,
+     "c_in_min": 1e-06,
+     "v_ref": 1.2,
+     "v_in_min": 0.0,
+     "v_in_max": 6.0,
+     "v_out": 3.3,
+     "en_active": "high",
+     "v_ih": 1.2,
+     "v_il": 0.4
+    }
+   }
+  },
+  {
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C21",
+    "C22",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C47",
+    "C48"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "620pF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  },
+  {
+   "refs": [
+    "C6",
+    "C9",
+    "C24",
+    "C25",
+    "C26",
+    "C32",
+    "C35",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C56"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "1uF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  },
+  {
+   "refs": [
+    "C7",
+    "C8",
+    "C19",
+    "C33",
+    "C34",
+    "C45"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "0.1uF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  },
+  {
+   "refs": [
+    "C20",
+    "C46"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "10uF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  },
+  {
+   "refs": [
+    "C23",
+    "C49"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "22uF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  },
+  {
+   "refs": [
+    "C54"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "2.2uF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  },
+  {
+   "refs": [
+    "C55"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "10nF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  },
+  {
+   "refs": [
+    "C57"
+   ],
+   "mpn": "",
+   "part_number": "",
+   "value": "200uF",
+   "maker": "",
+   "class": "passive_c",
+   "footprint": "",
+   "description": "Unpolarized capacitor",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "searchable": false,
+   "dc_fields": {
+    "Voltage": {
+     "kind": "volts",
+     "means": "rated voltage (the capacitor-voltage law)"
+    }
+   },
+   "seq_row": null,
+   "engine_now": {
+    "resolved": "class",
+    "from": "value",
+    "numbers": {}
+   }
+  }
+ ]
+}

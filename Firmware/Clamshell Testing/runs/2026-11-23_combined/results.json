@@ -1,0 +1,3206 @@
+{
+ "meta": {
+  "Run": "2026-11-23_combined",
+  "Source": "hardware on /dev/cu.usbserial-1140 (combined from 7 runs on 2026-11-23) (re-analysed)",
+  "Captures": 114,
+  "Device ID": "0x92",
+  "Firmware": "clamshell-suite-1.0",
+  "Rates": "500, 2000, 4000",
+  "Channels": "1, 2, 3, 4, 5, 6, 7, 8",
+  "Channel plan": "each, all",
+  "Capture length (s)": 10,
+  "Mains (Hz)": 50,
+  "Experiments": "A, B, C, D, E, F, G, H, I, K",
+  "Registers after run": "92 83 01 C0 00 01 01 01 01 01 01 01 01 00 00 00 00 00 00 00 0F 00 00 00 00 00"
+ },
+ "experiments": [
+  {
+   "id": "A",
+   "name": "Shorted-input noise floor",
+   "verdict": "WARN",
+   "headline": "500 SPS: median 0.546 \u00b5Vrms; 2000 SPS: median 1 \u00b5Vrms; 4000 SPS: median 1.4 \u00b5Vrms",
+   "findings": [
+    {
+     "verdict": "WARN",
+     "text": "500 SPS: median 0.546 \u00b5Vrms, 0.96\u00d7 expected (worst 1.51\u00d7); noisiest CH1 at 0.854 \u00b5Vrms"
+    },
+    {
+     "verdict": "PASS",
+     "text": "2000 SPS: median 1 \u00b5Vrms, 0.88\u00d7 expected (worst 1.22\u00d7)"
+    },
+    {
+     "verdict": "WARN",
+     "text": "4000 SPS: median 1.4 \u00b5Vrms, 0.87\u00d7 expected (worst 1.18\u00d7)"
+    },
+    {
+     "verdict": "WARN",
+     "text": "1 channel captures have a pp/rms well above what Gaussian noise gives: spikes or bursts, not pure random noise. See Experiment F (aggressors)."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Noise per channel (input-referred)",
+     "columns": [
+      "Rate",
+      "Plan",
+      "Ch",
+      "Offset (\u00b5V)",
+      "Noise (\u00b5Vrms)",
+      "Noise (\u00b5Vpp)",
+      "pp/rms",
+      "Expected (\u00b5Vrms)",
+      "Measured \u00f7 expected",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "each",
+       1,
+       "-193",
+       "0.854",
+       "5.77",
+       "6.8",
+       "0.566",
+       "1.5",
+       "WARN"
+      ],
+      [
+       500,
+       "each",
+       2,
+       "-115",
+       "0.501",
+       "3.72",
+       "7.4",
+       "0.566",
+       "0.88",
+       "PASS"
+      ],
+      [
+       500,
+       "each",
+       3,
+       "-146",
+       "0.482",
+       "3.43",
+       "7.1",
+       "0.566",
+       "0.85",
+       "PASS"
+      ],
+      [
+       500,
+       "each",
+       4,
+       "12.1",
+       "0.526",
+       "3.58",
+       "6.8",
+       "0.566",
+       "0.93",
+       "PASS"
+      ],
+      [
+       500,
+       "each",
+       5,
+       "68.7",
+       "0.511",
+       "3.43",
+       "6.7",
+       "0.566",
+       "0.9",
+       "PASS"
+      ],
+      [
+       500,
+       "each",
+       6,
+       "75.4",
+       "0.51",
+       "3.86",
+       "7.6",
+       "0.566",
+       "0.9",
+       "PASS"
+      ],
+      [
+       500,
+       "each",
+       7,
+       "-102",
+       "0.521",
+       "3.81",
+       "7.3",
+       "0.566",
+       "0.92",
+       "PASS"
+      ],
+      [
+       500,
+       "each",
+       8,
+       "-347",
+       "0.503",
+       "3.43",
+       "6.8",
+       "0.566",
+       "0.89",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       1,
+       "-103",
+       "0.804",
+       "5.44",
+       "6.8",
+       "0.566",
+       "1.4",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       2,
+       "-112",
+       "0.548",
+       "4.01",
+       "7.3",
+       "0.566",
+       "0.97",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       3,
+       "-260",
+       "0.838",
+       "5.63",
+       "6.7",
+       "0.566",
+       "1.5",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       4,
+       "19.8",
+       "0.68",
+       "5.34",
+       "7.9",
+       "0.566",
+       "1.2",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       5,
+       "-14.2",
+       "0.668",
+       "5.1",
+       "7.6",
+       "0.566",
+       "1.2",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       6,
+       "168",
+       "0.733",
+       "5.2",
+       "7.1",
+       "0.566",
+       "1.3",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       7,
+       "-113",
+       "0.557",
+       "3.81",
+       "6.8",
+       "0.566",
+       "0.98",
+       "PASS"
+      ],
+      [
+       500,
+       "all",
+       8,
+       "-371",
+       "0.544",
+       "4.2",
+       "7.7",
+       "0.566",
+       "0.96",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       1,
+       "-194",
+       "1.11",
+       "11.3",
+       "10",
+       "1.13",
+       "0.98",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       2,
+       "-114",
+       "0.929",
+       "6.77",
+       "7.3",
+       "1.13",
+       "0.82",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       3,
+       "-146",
+       "0.943",
+       "7.39",
+       "7.8",
+       "1.13",
+       "0.83",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       4,
+       "12.2",
+       "0.924",
+       "7.44",
+       "8",
+       "1.13",
+       "0.82",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       5,
+       "69.5",
+       "0.929",
+       "7.39",
+       "8",
+       "1.13",
+       "0.82",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       6,
+       "74.6",
+       "0.931",
+       "7.2",
+       "7.7",
+       "1.13",
+       "0.82",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       7,
+       "-102",
+       "0.918",
+       "7.25",
+       "7.9",
+       "1.13",
+       "0.81",
+       "PASS"
+      ],
+      [
+       2000,
+       "each",
+       8,
+       "-348",
+       "0.897",
+       "7.34",
+       "8.2",
+       "1.13",
+       "0.79",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       1,
+       "-103",
+       "1.19",
+       "10.2",
+       "8.5",
+       "1.13",
+       "1.1",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       2,
+       "-112",
+       "0.991",
+       "7.96",
+       "8",
+       "1.13",
+       "0.87",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       3,
+       "-260",
+       "1.39",
+       "11.3",
+       "8.1",
+       "1.13",
+       "1.2",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       4,
+       "19.8",
+       "1.09",
+       "8.54",
+       "7.8",
+       "1.13",
+       "0.96",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       5,
+       "-13.7",
+       "1.11",
+       "9.73",
+       "8.7",
+       "1.13",
+       "0.98",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       6,
+       "168",
+       "1.13",
+       "8.25",
+       "7.3",
+       "1.13",
+       "0.99",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       7,
+       "-113",
+       "1.01",
+       "8.01",
+       "7.9",
+       "1.13",
+       "0.89",
+       "PASS"
+      ],
+      [
+       2000,
+       "all",
+       8,
+       "-371",
+       "1.01",
+       "8.77",
+       "8.7",
+       "1.13",
+       "0.89",
+       "PASS"
+      ],
+      [
+       4000,
+       "each",
+       1,
+       "-195",
+       "1.48",
+       "17.1",
+       "12",
+       "1.6",
+       "0.92",
+       "WARN"
+      ],
+      [
+       4000,
+       "each",
+       2,
+       "-114",
+       "1.34",
+       "11.3",
+       "8.4",
+       "1.6",
+       "0.84",
+       "PASS"
+      ],
+      [
+       4000,
+       "each",
+       3,
+       "-146",
+       "1.33",
+       "11.4",
+       "8.6",
+       "1.6",
+       "0.83",
+       "PASS"
+      ],
+      [
+       4000,
+       "each",
+       4,
+       "12",
+       "1.3",
+       "10.4",
+       "8",
+       "1.6",
+       "0.81",
+       "PASS"
+      ],
+      [
+       4000,
+       "each",
+       5,
+       "69.7",
+       "1.3",
+       "10.7",
+       "8.2",
+       "1.6",
+       "0.81",
+       "PASS"
+      ],
+      [
+       4000,
+       "each",
+       6,
+       "73.8",
+       "1.31",
+       "11.4",
+       "8.7",
+       "1.6",
+       "0.82",
+       "PASS"
+      ],
+      [
+       4000,
+       "each",
+       7,
+       "-103",
+       "1.31",
+       "12.4",
+       "9.4",
+       "1.6",
+       "0.82",
+       "PASS"
+      ],
+      [
+       4000,
+       "each",
+       8,
+       "-348",
+       "1.31",
+       "10.8",
+       "8.3",
+       "1.6",
+       "0.82",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       1,
+       "-104",
+       "1.62",
+       "13.8",
+       "8.5",
+       "1.6",
+       "1",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       2,
+       "-112",
+       "1.41",
+       "11.3",
+       "8",
+       "1.6",
+       "0.88",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       3,
+       "-259",
+       "1.89",
+       "15.5",
+       "8.2",
+       "1.6",
+       "1.2",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       4,
+       "19.6",
+       "1.49",
+       "11.9",
+       "8",
+       "1.6",
+       "0.93",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       5,
+       "-13.1",
+       "1.51",
+       "13.2",
+       "8.7",
+       "1.6",
+       "0.94",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       6,
+       "167",
+       "1.59",
+       "12.9",
+       "8.1",
+       "1.6",
+       "0.99",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       7,
+       "-114",
+       "1.45",
+       "11.5",
+       "7.9",
+       "1.6",
+       "0.91",
+       "PASS"
+      ],
+      [
+       4000,
+       "all",
+       8,
+       "-371",
+       "1.39",
+       "12.5",
+       "9",
+       "1.6",
+       "0.87",
+       "PASS"
+      ]
+     ]
+    },
+    {
+     "title": "Does turning all channels on change the noise?",
+     "columns": [
+      "Rate",
+      "Ch",
+      "Alone (\u00b5Vrms)",
+      "All on (\u00b5Vrms)",
+      "All \u00f7 alone",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       1,
+       "0.854",
+       "0.804",
+       "0.942",
+       "PASS"
+      ],
+      [
+       500,
+       2,
+       "0.501",
+       "0.548",
+       "1.09",
+       "PASS"
+      ],
+      [
+       500,
+       3,
+       "0.482",
+       "0.838",
+       "1.74",
+       "FAIL"
+      ],
+      [
+       500,
+       4,
+       "0.526",
+       "0.68",
+       "1.29",
+       "WARN"
+      ],
+      [
+       500,
+       5,
+       "0.511",
+       "0.668",
+       "1.31",
+       "WARN"
+      ],
+      [
+       500,
+       6,
+       "0.51",
+       "0.733",
+       "1.44",
+       "WARN"
+      ],
+      [
+       500,
+       7,
+       "0.521",
+       "0.557",
+       "1.07",
+       "PASS"
+      ],
+      [
+       500,
+       8,
+       "0.503",
+       "0.544",
+       "1.08",
+       "PASS"
+      ],
+      [
+       2000,
+       1,
+       "1.11",
+       "1.19",
+       "1.08",
+       "PASS"
+      ],
+      [
+       2000,
+       2,
+       "0.929",
+       "0.991",
+       "1.07",
+       "PASS"
+      ],
+      [
+       2000,
+       3,
+       "0.943",
+       "1.39",
+       "1.47",
+       "WARN"
+      ],
+      [
+       2000,
+       4,
+       "0.924",
+       "1.09",
+       "1.18",
+       "PASS"
+      ],
+      [
+       2000,
+       5,
+       "0.929",
+       "1.11",
+       "1.2",
+       "PASS"
+      ],
+      [
+       2000,
+       6,
+       "0.931",
+       "1.13",
+       "1.21",
+       "WARN"
+      ],
+      [
+       2000,
+       7,
+       "0.918",
+       "1.01",
+       "1.1",
+       "PASS"
+      ],
+      [
+       2000,
+       8,
+       "0.897",
+       "1.01",
+       "1.13",
+       "PASS"
+      ],
+      [
+       4000,
+       1,
+       "1.48",
+       "1.62",
+       "1.1",
+       "PASS"
+      ],
+      [
+       4000,
+       2,
+       "1.34",
+       "1.41",
+       "1.05",
+       "PASS"
+      ],
+      [
+       4000,
+       3,
+       "1.33",
+       "1.89",
+       "1.42",
+       "WARN"
+      ],
+      [
+       4000,
+       4,
+       "1.3",
+       "1.49",
+       "1.15",
+       "PASS"
+      ],
+      [
+       4000,
+       5,
+       "1.3",
+       "1.51",
+       "1.16",
+       "PASS"
+      ],
+      [
+       4000,
+       6,
+       "1.31",
+       "1.59",
+       "1.21",
+       "WARN"
+      ],
+      [
+       4000,
+       7,
+       "1.31",
+       "1.45",
+       "1.11",
+       "PASS"
+      ],
+      [
+       4000,
+       8,
+       "1.31",
+       "1.39",
+       "1.06",
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Measured noise \u00f7 expected, per channel",
+     "caption": "Each dot is one channel in one capture (filled = channel alone, ring = all channels on). 1.0 means exactly the datasheet level; the dashed line is the WARN limit.",
+     "light": "figures/A_ratio_light.png",
+     "dark": "figures/A_ratio_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Noise spectrum (PSD)",
+   "verdict": "WARN",
+   "headline": "floor \u2248 38 nV/\u221aHz, 7 spectra with lines",
+   "findings": [
+    {
+     "verdict": "WARN",
+     "text": "Other spectral lines on 7 channel spectra; check them against Experiments D (alias?) and F (aggressor?)."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Spectrum summary",
+     "columns": [
+      "Rate",
+      "Ch",
+      "White floor (nV/\u221aHz)",
+      "1/f corner (Hz)",
+      "Spectral lines",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       1,
+       "42.2",
+       "8.8",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       2,
+       "37.8",
+       "7.9",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       3,
+       "48.7",
+       "4.4",
+       "116.3 Hz (unknown, +13 dB)",
+       "WARN"
+      ],
+      [
+       500,
+       4,
+       "40.3",
+       "14",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       5,
+       "44.5",
+       "18",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       6,
+       "40.1",
+       "6.9",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       7,
+       "39.5",
+       "9.3",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       8,
+       "38.1",
+       "7.9",
+       "none",
+       "PASS"
+      ],
+      [
+       2000,
+       1,
+       "39",
+       "8.3",
+       "none",
+       "PASS"
+      ],
+      [
+       2000,
+       2,
+       "35.9",
+       "18",
+       "none",
+       "PASS"
+      ],
+      [
+       2000,
+       3,
+       "41.2",
+       "16",
+       "934.1 Hz (unknown, +12 dB); 164.9 Hz (unknown, +12 dB); 163.5 Hz (unknown, +12 dB); 920.4 Hz (unknown, +10 dB)",
+       "WARN"
+      ],
+      [
+       2000,
+       4,
+       "36.6",
+       "17",
+       "none",
+       "PASS"
+      ],
+      [
+       2000,
+       5,
+       "38.6",
+       "18",
+       "none",
+       "PASS"
+      ],
+      [
+       2000,
+       6,
+       "36.7",
+       "13",
+       "none",
+       "PASS"
+      ],
+      [
+       2000,
+       7,
+       "35.7",
+       "20",
+       "none",
+       "PASS"
+      ],
+      [
+       2000,
+       8,
+       "35.8",
+       "12",
+       "none",
+       "PASS"
+      ],
+      [
+       4000,
+       1,
+       "38.4",
+       "20",
+       "937.5 Hz (WiFi beacon?, +10 dB)",
+       "WARN"
+      ],
+      [
+       4000,
+       2,
+       "36.3",
+       "12",
+       "none",
+       "PASS"
+      ],
+      [
+       4000,
+       3,
+       "40.8",
+       "17",
+       "938.0 Hz (unknown, +14 dB); 162.5 Hz (unknown, +13 dB); 921.8 Hz (unknown, +12 dB); 160.5 Hz (unknown, +12 dB)",
+       "WARN"
+      ],
+      [
+       4000,
+       4,
+       "36.7",
+       "8.3",
+       "161.0 Hz (unknown, +12 dB)",
+       "WARN"
+      ],
+      [
+       4000,
+       5,
+       "37.3",
+       "17",
+       "937.5 Hz (WiFi beacon?, +11 dB)",
+       "WARN"
+      ],
+      [
+       4000,
+       6,
+       "37.3",
+       "18",
+       "none",
+       "PASS"
+      ],
+      [
+       4000,
+       7,
+       "36.2",
+       "11",
+       "938.0 Hz (unknown, +11 dB)",
+       "WARN"
+      ],
+      [
+       4000,
+       8,
+       "35.7",
+       "19",
+       "none",
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Amplitude spectral density, inputs shorted",
+     "caption": "One panel per data rate, one line per channel. Flat = white noise; rising at the left = 1/f noise; spikes = interference lines.",
+     "light": "figures/B_asd_light.png",
+     "dark": "figures/B_asd_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Gain sweep (PGA vs ADC noise)",
+   "verdict": "PASS",
+   "headline": "500 SPS: e_PGA \u2248 0 \u00b5Vrms, e_ADC \u2248 4.25 \u00b5Vrms; suggested gain G8",
+   "findings": [
+    {
+     "verdict": "INFO",
+     "text": "500 SPS: e_PGA \u2248 0 \u00b5Vrms, e_ADC \u2248 4.25 \u00b5Vrms; suggested gain G8"
+    },
+    {
+     "verdict": "INFO",
+     "text": "2000 SPS: e_PGA \u2248 0.762 \u00b5Vrms, e_ADC \u2248 4.88 \u00b5Vrms; suggested gain G12"
+    },
+    {
+     "verdict": "INFO",
+     "text": "4000 SPS: e_PGA \u2248 1.06 \u00b5Vrms, e_ADC \u2248 6.92 \u00b5Vrms; suggested gain G12"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Input-referred noise (\u00b5Vrms) vs gain, and model fit",
+     "columns": [
+      "Rate",
+      "Ch",
+      "G1",
+      "G2",
+      "G3",
+      "G4",
+      "G6",
+      "G8",
+      "G12",
+      "e_PGA (\u00b5V)",
+      "e_ADC (\u00b5V)",
+      "Suggested gain",
+      "LSB-noise spread",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       1,
+       "6.45",
+       "1.42",
+       "1.12",
+       "0.867",
+       "0.709",
+       "0.581",
+       "0.52",
+       "0",
+       "6.26",
+       "G8",
+       "2.26",
+       "PASS"
+      ],
+      [
+       500,
+       2,
+       "2.98",
+       "1.28",
+       "0.903",
+       "0.72",
+       "0.541",
+       "0.489",
+       "0.434",
+       "0",
+       "2.96",
+       "G8",
+       "2.03",
+       "PASS"
+      ],
+      [
+       500,
+       3,
+       "2.9",
+       "1.91",
+       "1.39",
+       "1.1",
+       "0.859",
+       "0.561",
+       "0.413",
+       "0.809",
+       "2.83",
+       "G12",
+       "1.78",
+       "PASS"
+      ],
+      [
+       500,
+       4,
+       "5.31",
+       "1.5",
+       "1.04",
+       "0.911",
+       "0.636",
+       "0.498",
+       "0.424",
+       "0",
+       "5.18",
+       "G8",
+       "1.77",
+       "PASS"
+      ],
+      [
+       500,
+       5,
+       "5.31",
+       "1.63",
+       "1.14",
+       "0.919",
+       "0.685",
+       "0.552",
+       "0.443",
+       "0",
+       "5.19",
+       "G12",
+       "1.64",
+       "PASS"
+      ],
+      [
+       500,
+       6,
+       "5.89",
+       "1.48",
+       "1.12",
+       "0.799",
+       "0.65",
+       "0.506",
+       "0.509",
+       "0",
+       "5.72",
+       "G8",
+       "2.06",
+       "PASS"
+      ],
+      [
+       500,
+       7,
+       "3.37",
+       "1.25",
+       "0.935",
+       "0.727",
+       "0.569",
+       "0.491",
+       "0.45",
+       "0",
+       "3.32",
+       "G8",
+       "2.16",
+       "PASS"
+      ],
+      [
+       500,
+       8,
+       "2.7",
+       "1.2",
+       "0.896",
+       "0.712",
+       "0.568",
+       "0.491",
+       "0.422",
+       "0.171",
+       "2.68",
+       "G8",
+       "2.12",
+       "PASS"
+      ],
+      [
+       2000,
+       1,
+       "5.75",
+       "2.83",
+       "2.15",
+       "1.66",
+       "1.17",
+       "0.961",
+       "0.824",
+       "0.714",
+       "5.7",
+       "G8",
+       "1.75",
+       "PASS"
+      ],
+      [
+       2000,
+       2,
+       "4.57",
+       "2.44",
+       "1.76",
+       "1.37",
+       "1.03",
+       "0.844",
+       "0.712",
+       "0.754",
+       "4.52",
+       "G8",
+       "1.87",
+       "PASS"
+      ],
+      [
+       2000,
+       3,
+       "5.85",
+       "3.88",
+       "2.76",
+       "2.08",
+       "1.39",
+       "1.1",
+       "0.791",
+       "1.52",
+       "5.76",
+       "G12",
+       "1.62",
+       "PASS"
+      ],
+      [
+       2000,
+       4,
+       "4.61",
+       "2.78",
+       "1.96",
+       "1.53",
+       "1.09",
+       "0.908",
+       "0.74",
+       "1.02",
+       "4.54",
+       "G12",
+       "1.93",
+       "PASS"
+      ],
+      [
+       2000,
+       5,
+       "5.22",
+       "2.86",
+       "2.03",
+       "1.57",
+       "1.09",
+       "0.937",
+       "0.736",
+       "0.865",
+       "5.17",
+       "G12",
+       "1.69",
+       "PASS"
+      ],
+      [
+       2000,
+       6,
+       "5.92",
+       "2.81",
+       "1.89",
+       "1.49",
+       "1.07",
+       "0.89",
+       "0.73",
+       "0",
+       "5.9",
+       "G12",
+       "1.56",
+       "PASS"
+      ],
+      [
+       2000,
+       7,
+       "4.64",
+       "2.38",
+       "1.73",
+       "1.34",
+       "1.01",
+       "0.855",
+       "0.708",
+       "0.673",
+       "4.6",
+       "G12",
+       "1.83",
+       "PASS"
+      ],
+      [
+       2000,
+       8,
+       "4.34",
+       "2.34",
+       "1.71",
+       "1.31",
+       "0.99",
+       "0.851",
+       "0.711",
+       "0.769",
+       "4.28",
+       "G8",
+       "1.97",
+       "PASS"
+      ],
+      [
+       4000,
+       1,
+       "7.84",
+       "3.99",
+       "2.93",
+       "2.24",
+       "1.63",
+       "1.33",
+       "1.09",
+       "1.04",
+       "7.77",
+       "G12",
+       "1.66",
+       "PASS"
+      ],
+      [
+       4000,
+       2,
+       "6.52",
+       "3.5",
+       "2.53",
+       "1.95",
+       "1.43",
+       "1.19",
+       "0.984",
+       "1.07",
+       "6.45",
+       "G12",
+       "1.81",
+       "PASS"
+      ],
+      [
+       4000,
+       3,
+       "8.23",
+       "5.32",
+       "3.79",
+       "2.85",
+       "1.88",
+       "1.46",
+       "1.08",
+       "2.01",
+       "8.11",
+       "G12",
+       "1.58",
+       "PASS"
+      ],
+      [
+       4000,
+       4,
+       "6.64",
+       "3.87",
+       "2.73",
+       "2.12",
+       "1.51",
+       "1.23",
+       "1",
+       "1.34",
+       "6.55",
+       "G12",
+       "1.82",
+       "PASS"
+      ],
+      [
+       4000,
+       5,
+       "7.35",
+       "3.93",
+       "2.8",
+       "2.16",
+       "1.5",
+       "1.26",
+       "1.01",
+       "1.11",
+       "7.29",
+       "G12",
+       "1.65",
+       "PASS"
+      ],
+      [
+       4000,
+       6,
+       "8.21",
+       "3.92",
+       "2.71",
+       "2.13",
+       "1.52",
+       "1.24",
+       "1.02",
+       "0.373",
+       "8.18",
+       "G12",
+       "1.56",
+       "PASS"
+      ],
+      [
+       4000,
+       7,
+       "6.49",
+       "3.43",
+       "2.49",
+       "1.95",
+       "1.42",
+       "1.2",
+       "0.994",
+       "1.04",
+       "6.42",
+       "G12",
+       "1.84",
+       "PASS"
+      ],
+      [
+       4000,
+       8,
+       "6.49",
+       "3.4",
+       "2.44",
+       "1.89",
+       "1.38",
+       "1.18",
+       "0.984",
+       "0.974",
+       "6.42",
+       "G8",
+       "1.82",
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Input-referred noise vs gain",
+     "caption": "Dots = measurement per channel, dashed = model fit of the channel median. The curve should fall and level off; where it levels off is the PGA noise floor.",
+     "light": "figures/C_gain_light.png",
+     "dark": "figures/C_gain_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Data-rate sweep",
+   "verdict": "WARN",
+   "headline": "RMS grows with rate^0.39 (white noise = 0.50).",
+   "findings": [
+    {
+     "verdict": "WARN",
+     "text": "RMS grows with rate^0.39 (white noise = 0.50)."
+    },
+    {
+     "verdict": "WARN",
+     "text": "Some lines appear at one data rate only: likely aliases of interference above Nyquist (the sinc\u00b3 filter rejects only partially between its nulls)."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Noise vs data rate",
+     "columns": [
+      "Ch",
+      "500 SPS (\u00b5Vrms)",
+      "2000 SPS (\u00b5Vrms)",
+      "4000 SPS (\u00b5Vrms)",
+      "Exponent (0.5 = white)",
+      "Floor spread (max\u00f7min)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       1,
+       "0.804",
+       "1.19",
+       "1.62",
+       "0.33",
+       "1.1",
+       "WARN"
+      ],
+      [
+       2,
+       "0.548",
+       "0.991",
+       "1.41",
+       "0.45",
+       "1.05",
+       "PASS"
+      ],
+      [
+       3,
+       "0.838",
+       "1.39",
+       "1.89",
+       "0.39",
+       "1.19",
+       "PASS"
+      ],
+      [
+       4,
+       "0.68",
+       "1.09",
+       "1.49",
+       "0.37",
+       "1.1",
+       "PASS"
+      ],
+      [
+       5,
+       "0.668",
+       "1.11",
+       "1.51",
+       "0.39",
+       "1.19",
+       "PASS"
+      ],
+      [
+       6,
+       "0.733",
+       "1.13",
+       "1.59",
+       "0.36",
+       "1.09",
+       "PASS"
+      ],
+      [
+       7,
+       "0.557",
+       "1.01",
+       "1.45",
+       "0.46",
+       "1.11",
+       "PASS"
+      ],
+      [
+       8,
+       "0.544",
+       "1.01",
+       "1.39",
+       "0.45",
+       "1.07",
+       "PASS"
+      ]
+     ]
+    },
+    {
+     "title": "Spectral lines across data rates",
+     "columns": [
+      "Rate",
+      "Line (Hz)",
+      "Likely cause",
+      "Behaviour"
+     ],
+     "rows": [
+      [
+       500,
+       "116.3",
+       "unknown",
+       "only at this rate \u2192 possible alias"
+      ],
+      [
+       2000,
+       "163.5",
+       "unknown",
+       "fixed \u2192 real in-band interference"
+      ],
+      [
+       2000,
+       "164.9",
+       "unknown",
+       "only at this rate \u2192 possible alias"
+      ],
+      [
+       2000,
+       "920.4",
+       "unknown",
+       "fixed \u2192 real in-band interference"
+      ],
+      [
+       2000,
+       "934.1",
+       "unknown",
+       "only at this rate \u2192 possible alias"
+      ],
+      [
+       4000,
+       "160.5",
+       "unknown",
+       "only at this rate \u2192 possible alias"
+      ],
+      [
+       4000,
+       "162.5",
+       "unknown",
+       "fixed \u2192 real in-band interference"
+      ],
+      [
+       4000,
+       "920.3",
+       "unknown",
+       "fixed \u2192 real in-band interference"
+      ],
+      [
+       4000,
+       "921.8",
+       "unknown",
+       "only at this rate \u2192 possible alias"
+      ],
+      [
+       4000,
+       "937.5",
+       "WiFi beacon?",
+       "only at this rate \u2192 possible alias"
+      ],
+      [
+       4000,
+       "938.0",
+       "unknown",
+       "only at this rate \u2192 possible alias"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Channel-averaged spectrum at each data rate",
+     "caption": "If the noise is white, the curves overlap on their common frequency range. A line present in only one curve is an alias.",
+     "light": "figures/D_rates_light.png",
+     "dark": "figures/D_rates_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Multichannel correlation",
+   "verdict": "FAIL",
+   "headline": "500 SPS: max |r| = 0.38, channel-average ratio 0.882 (1 = independent, 2.83 = fully shared)",
+   "findings": [
+    {
+     "verdict": "FAIL",
+     "text": "500 SPS: max |r| = 0.38, channel-average ratio 0.882 (1 = independent, 2.83 = fully shared)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "2000 SPS: max |r| = 0.29, channel-average ratio 0.933 (1 = independent, 2.83 = fully shared)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS: max |r| = 0.25, channel-average ratio 0.932 (1 = independent, 2.83 = fully shared)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Correlation between channels",
+     "columns": [
+      "Rate",
+      "Max |r|",
+      "RMS(avg) \u00f7 (\u03c3/\u221aN)",
+      "Fully shared would be",
+      "Coherence > 0.5 at (Hz)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "0.38",
+       "0.882",
+       "2.83",
+       "161.0, 251.3",
+       "FAIL"
+      ],
+      [
+       2000,
+       "0.29",
+       "0.933",
+       "2.83",
+       "114.9, 164.9, 919.9, 920.8, 932.6, 933.6",
+       "FAIL"
+      ],
+      [
+       4000,
+       "0.25",
+       "0.932",
+       "2.83",
+       "161.0, 162.0, 857.0, 858.0, 919.8, 920.8",
+       "FAIL"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Correlation matrices",
+     "caption": "Blue = negative, grey = none, red = positive correlation. Off-diagonal cells should be grey.",
+     "light": "figures/E_corr_light.png",
+     "dark": "figures/E_corr_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "F",
+   "name": "Aggressor toggling (ESP32, USB, SPI)",
+   "verdict": "FAIL",
+   "headline": "6 of 19 variants affect the noise",
+   "findings": [
+    {
+     "verdict": "WARN",
+     "text": "500 SPS, WiFi access point (beacons): noise +45.4 %, pp/rms 12, new lines 29 Hz (WiFi beacon?), 39 Hz (WiFi beacon?), 49 Hz (mains), 58 Hz, 68 Hz"
+    },
+    {
+     "verdict": "WARN",
+     "text": "500 SPS, WiFi scanning (continuous TX): noise +6.4 %, pp/rms 9.9"
+    },
+    {
+     "verdict": "WARN",
+     "text": "2000 SPS, WiFi access point (beacons): noise +34.3 %, pp/rms 13, new lines 39 Hz (WiFi beacon?), 88 Hz (WiFi beacon?), 98 Hz"
+    },
+    {
+     "verdict": "WARN",
+     "text": "2000 SPS, WiFi scanning (continuous TX): noise +7.5 %, pp/rms 14"
+    },
+    {
+     "verdict": "WARN",
+     "text": "4000 SPS, WiFi access point (beacons): noise +24.1 %, pp/rms 12, new lines 39 Hz (WiFi beacon?), 58 Hz, 68 Hz"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS, WiFi scanning (continuous TX): noise +52477.2 %, pp/rms 2e+02, new lines 940 Hz"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Noise under each aggressor",
+     "columns": [
+      "Rate",
+      "Variant",
+      "Mean noise (\u00b5Vrms)",
+      "Change vs baseline",
+      "Max pp/rms",
+      "New lines (CH1)",
+      "Missed frames",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "baseline (WiFi off, idle, 4 MHz, streaming)",
+       "0.66",
+       "+0.0 %",
+       "8.2",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       500,
+       "SPI 500 kHz",
+       "0.646",
+       "-2.2 %",
+       "8",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       500,
+       "SPI 8 MHz",
+       "0.667",
+       "+1.0 %",
+       "7.7",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       500,
+       "CPU busy",
+       "0.633",
+       "-4.1 %",
+       "7.8",
+       "93 Hz",
+       0,
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi access point (beacons)",
+       "0.96",
+       "+45.4 %",
+       "12",
+       "29 Hz (WiFi beacon?), 39 Hz (WiFi beacon?), 49 Hz (mains), 58 Hz, 68 Hz",
+       0,
+       "WARN"
+      ],
+      [
+       500,
+       "WiFi scanning (continuous TX)",
+       "0.702",
+       "+6.4 %",
+       "9.9",
+       "none",
+       0,
+       "WARN"
+      ],
+      [
+       500,
+       "USB quiet (buffered in RAM)",
+       "0.623",
+       "-5.7 %",
+       "7.1",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "baseline (WiFi off, idle, 4 MHz, streaming)",
+       "1.11",
+       "+0.0 %",
+       "8.4",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "SPI 8 MHz",
+       "1.11",
+       "-0.3 %",
+       "8.4",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "CPU busy",
+       "1.14",
+       "+2.4 %",
+       "8.7",
+       "500 Hz (mains x10), 867 Hz",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "WiFi access point (beacons)",
+       "1.49",
+       "+34.3 %",
+       "13",
+       "39 Hz (WiFi beacon?), 88 Hz (WiFi beacon?), 98 Hz",
+       0,
+       "WARN"
+      ],
+      [
+       2000,
+       "WiFi scanning (continuous TX)",
+       "1.2",
+       "+7.5 %",
+       "14",
+       "none",
+       0,
+       "WARN"
+      ],
+      [
+       2000,
+       "USB quiet (buffered in RAM)",
+       "1.1",
+       "-1.2 %",
+       "6.9",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       4000,
+       "baseline (WiFi off, idle, 4 MHz, streaming)",
+       "1.55",
+       "+0.0 %",
+       "9.3",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       4000,
+       "SPI 8 MHz",
+       "1.54",
+       "-0.3 %",
+       "9.5",
+       "95 Hz, 865 Hz, 1350 Hz (mains x27)",
+       0,
+       "PASS"
+      ],
+      [
+       4000,
+       "CPU busy",
+       "1.58",
+       "+2.3 %",
+       "8.9",
+       "500 Hz (mains x10), 942 Hz, 1357 Hz",
+       0,
+       "PASS"
+      ],
+      [
+       4000,
+       "WiFi access point (beacons)",
+       "1.92",
+       "+24.1 %",
+       "12",
+       "39 Hz (WiFi beacon?), 58 Hz, 68 Hz",
+       0,
+       "WARN"
+      ],
+      [
+       4000,
+       "WiFi scanning (continuous TX)",
+       "814",
+       "+52477.2 %",
+       "2e+02",
+       "940 Hz",
+       0,
+       "FAIL"
+      ],
+      [
+       4000,
+       "USB quiet (buffered in RAM)",
+       "1.54",
+       "-0.3 %",
+       "8.2",
+       "871 Hz",
+       0,
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Noise change vs baseline",
+     "caption": "Mean input-referred noise of all channels, relative to the first variant at the same rate. The dashed line is the WARN limit.",
+     "light": "figures/F_aggr_light.png",
+     "dark": "figures/F_aggr_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "G",
+   "name": "Internal test signal",
+   "verdict": "FAIL",
+   "headline": "median amplitude 1.8923 mV vs 2.000 mV expected (-5.4 %)",
+   "findings": [
+    {
+     "verdict": "FAIL",
+     "text": "median amplitude 1.8923 mV vs 2.000 mV expected (-5.4 %)"
+    },
+    {
+     "verdict": "WARN",
+     "text": "Gain cross-check: amplitude spread across gains 1.056\u00d7 (1.00 ideal); log-log slope vs gain +0.02"
+    },
+    {
+     "verdict": "WARN",
+     "text": "Noise on DC test levels exceeds shorted noise in 6 cases: reference noise."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Square-wave measurements",
+     "columns": [
+      "Rate",
+      "Plan",
+      "Ch",
+      "Amplitude (mV)",
+      "Expected (mV)",
+      "Error",
+      "Midpoint (\u00b5V)",
+      "Plateau noise (\u00b5Vrms)",
+      "Period (ms)",
+      "Period jitter (samples)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "each",
+       1,
+       "1.5347",
+       "2.000",
+       "-23.3 %",
+       "-1.64e+03",
+       "0.74",
+       "510.01",
+       "0.0012",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       2,
+       "1.5193",
+       "2.000",
+       "-24.0 %",
+       "-1.62e+03",
+       "1.18",
+       "510.01",
+       "0.0016",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       3,
+       "1.5189",
+       "2.000",
+       "-24.1 %",
+       "-1.66e+03",
+       "0.542",
+       "510.00",
+       "0.0012",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       4,
+       "1.5195",
+       "2.000",
+       "-24.0 %",
+       "-1.51e+03",
+       "0.572",
+       "510.00",
+       "0.00094",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       5,
+       "1.5209",
+       "2.000",
+       "-24.0 %",
+       "-1.43e+03",
+       "0.544",
+       "510.00",
+       "0.00082",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       6,
+       "1.5168",
+       "2.000",
+       "-24.2 %",
+       "-1.45e+03",
+       "0.633",
+       "509.99",
+       "0.00065",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       7,
+       "1.5185",
+       "2.000",
+       "-24.1 %",
+       "-1.62e+03",
+       "0.693",
+       "510.00",
+       "0.0012",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       8,
+       "1.5166",
+       "2.000",
+       "-24.2 %",
+       "-1.87e+03",
+       "0.57",
+       "510.00",
+       "0.0011",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       1,
+       "2.2574",
+       "2.000",
+       "+12.9 %",
+       "-3.38e+03",
+       "2.5",
+       "509.48",
+       "0.0011",
+       "WARN"
+      ],
+      [
+       500,
+       "all",
+       2,
+       "2.2801",
+       "2.000",
+       "+14.0 %",
+       "-3.39e+03",
+       "2.27",
+       "509.48",
+       "0.0007",
+       "WARN"
+      ],
+      [
+       500,
+       "all",
+       3,
+       "2.2863",
+       "2.000",
+       "+14.3 %",
+       "-3.47e+03",
+       "2.39",
+       "509.48",
+       "0.0012",
+       "WARN"
+      ],
+      [
+       500,
+       "all",
+       4,
+       "2.2857",
+       "2.000",
+       "+14.3 %",
+       "-3.36e+03",
+       "2.33",
+       "509.48",
+       "0.001",
+       "WARN"
+      ],
+      [
+       500,
+       "all",
+       5,
+       "2.2756",
+       "2.000",
+       "+13.8 %",
+       "-3.29e+03",
+       "2.16",
+       "509.48",
+       "0.0013",
+       "WARN"
+      ],
+      [
+       500,
+       "all",
+       6,
+       "2.2814",
+       "2.000",
+       "+14.1 %",
+       "-3.14e+03",
+       "2.13",
+       "509.48",
+       "0.0011",
+       "WARN"
+      ],
+      [
+       500,
+       "all",
+       7,
+       "2.2959",
+       "2.000",
+       "+14.8 %",
+       "-3.41e+03",
+       "2.21",
+       "509.48",
+       "0.0012",
+       "WARN"
+      ],
+      [
+       500,
+       "all",
+       8,
+       "2.2805",
+       "2.000",
+       "+14.0 %",
+       "-3.69e+03",
+       "2.22",
+       "509.48",
+       "0.0013",
+       "WARN"
+      ],
+      [
+       2000,
+       "each",
+       1,
+       "1.5310",
+       "2.000",
+       "-23.5 %",
+       "-1.65e+03",
+       "3.49",
+       "510.02",
+       "0.0015",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       2,
+       "1.5180",
+       "2.000",
+       "-24.1 %",
+       "-1.63e+03",
+       "1.51",
+       "509.99",
+       "0.0022",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       3,
+       "1.5182",
+       "2.000",
+       "-24.1 %",
+       "-1.66e+03",
+       "1.02",
+       "509.99",
+       "0.0022",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       4,
+       "1.5186",
+       "2.000",
+       "-24.1 %",
+       "-1.51e+03",
+       "1.12",
+       "509.98",
+       "0.0023",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       5,
+       "1.5197",
+       "2.000",
+       "-24.0 %",
+       "-1.44e+03",
+       "1.07",
+       "509.99",
+       "0.0023",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       6,
+       "1.5158",
+       "2.000",
+       "-24.2 %",
+       "-1.45e+03",
+       "1.33",
+       "509.93",
+       "0.0031",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       7,
+       "1.5169",
+       "2.000",
+       "-24.2 %",
+       "-1.63e+03",
+       "1.04",
+       "509.93",
+       "0.0021",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       8,
+       "1.5159",
+       "2.000",
+       "-24.2 %",
+       "-1.88e+03",
+       "1.01",
+       "509.96",
+       "0.002",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       1,
+       "2.2545",
+       "2.000",
+       "+12.7 %",
+       "-3.38e+03",
+       "3.05",
+       "509.25",
+       "0.0023",
+       "WARN"
+      ],
+      [
+       2000,
+       "all",
+       2,
+       "2.2771",
+       "2.000",
+       "+13.9 %",
+       "-3.39e+03",
+       "2.73",
+       "509.25",
+       "0.0021",
+       "WARN"
+      ],
+      [
+       2000,
+       "all",
+       3,
+       "2.2833",
+       "2.000",
+       "+14.2 %",
+       "-3.47e+03",
+       "2.82",
+       "509.25",
+       "0.0025",
+       "WARN"
+      ],
+      [
+       2000,
+       "all",
+       4,
+       "2.2828",
+       "2.000",
+       "+14.1 %",
+       "-3.36e+03",
+       "2.94",
+       "509.25",
+       "0.0027",
+       "WARN"
+      ],
+      [
+       2000,
+       "all",
+       5,
+       "2.2728",
+       "2.000",
+       "+13.6 %",
+       "-3.28e+03",
+       "2.69",
+       "509.25",
+       "0.0024",
+       "WARN"
+      ],
+      [
+       2000,
+       "all",
+       6,
+       "2.2785",
+       "2.000",
+       "+13.9 %",
+       "-3.14e+03",
+       "2.62",
+       "509.25",
+       "0.0018",
+       "WARN"
+      ],
+      [
+       2000,
+       "all",
+       7,
+       "2.2930",
+       "2.000",
+       "+14.6 %",
+       "-3.4e+03",
+       "2.57",
+       "509.25",
+       "0.0026",
+       "WARN"
+      ],
+      [
+       2000,
+       "all",
+       8,
+       "2.2775",
+       "2.000",
+       "+13.9 %",
+       "-3.69e+03",
+       "2.58",
+       "509.25",
+       "0.002",
+       "WARN"
+      ],
+      [
+       4000,
+       "each",
+       1,
+       "1.5289",
+       "2.000",
+       "-23.6 %",
+       "-1.66e+03",
+       "3.73",
+       "509.96",
+       "0.0039",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       2,
+       "1.5171",
+       "2.000",
+       "-24.1 %",
+       "-1.63e+03",
+       "2.29",
+       "509.94",
+       "0.0035",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       3,
+       "1.5174",
+       "2.000",
+       "-24.1 %",
+       "-1.66e+03",
+       "1.51",
+       "509.94",
+       "0.0036",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       4,
+       "1.5176",
+       "2.000",
+       "-24.1 %",
+       "-1.51e+03",
+       "1.82",
+       "509.94",
+       "0.0043",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       5,
+       "1.5179",
+       "2.000",
+       "-24.1 %",
+       "-1.44e+03",
+       "2.12",
+       "509.94",
+       "0.0036",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       6,
+       "1.5140",
+       "2.000",
+       "-24.3 %",
+       "-1.46e+03",
+       "1.57",
+       "509.94",
+       "0.0038",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       7,
+       "1.5154",
+       "2.000",
+       "-24.2 %",
+       "-1.63e+03",
+       "1.72",
+       "509.93",
+       "0.0035",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       8,
+       "1.5136",
+       "2.000",
+       "-24.3 %",
+       "-1.88e+03",
+       "2.37",
+       "509.93",
+       "0.0024",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       1,
+       "2.2499",
+       "2.000",
+       "+12.5 %",
+       "-3.38e+03",
+       "3.45",
+       "509.23",
+       "0.0022",
+       "WARN"
+      ],
+      [
+       4000,
+       "all",
+       2,
+       "2.2725",
+       "2.000",
+       "+13.6 %",
+       "-3.38e+03",
+       "3.04",
+       "509.23",
+       "0.0029",
+       "WARN"
+      ],
+      [
+       4000,
+       "all",
+       3,
+       "2.2786",
+       "2.000",
+       "+13.9 %",
+       "-3.47e+03",
+       "3.15",
+       "509.23",
+       "0.003",
+       "WARN"
+      ],
+      [
+       4000,
+       "all",
+       4,
+       "2.2781",
+       "2.000",
+       "+13.9 %",
+       "-3.36e+03",
+       "3.3",
+       "509.23",
+       "0.0025",
+       "WARN"
+      ],
+      [
+       4000,
+       "all",
+       5,
+       "2.2680",
+       "2.000",
+       "+13.4 %",
+       "-3.28e+03",
+       "2.92",
+       "509.23",
+       "0.0029",
+       "WARN"
+      ],
+      [
+       4000,
+       "all",
+       6,
+       "2.2738",
+       "2.000",
+       "+13.7 %",
+       "-3.14e+03",
+       "2.9",
+       "509.23",
+       "0.0022",
+       "WARN"
+      ],
+      [
+       4000,
+       "all",
+       7,
+       "2.2882",
+       "2.000",
+       "+14.4 %",
+       "-3.4e+03",
+       "2.94",
+       "509.23",
+       "0.003",
+       "WARN"
+      ],
+      [
+       4000,
+       "all",
+       8,
+       "2.2729",
+       "2.000",
+       "+13.6 %",
+       "-3.69e+03",
+       "2.96",
+       "509.23",
+       "0.002",
+       "WARN"
+      ]
+     ]
+    },
+    {
+     "title": "Gain cross-check (input-referred amplitude must not depend on gain)",
+     "columns": [
+      "Gain",
+      "Median amplitude (mV)"
+     ],
+     "rows": [
+      [
+       1,
+       "2.1607"
+      ],
+      [
+       2,
+       "2.2590"
+      ],
+      [
+       4,
+       "2.2822"
+      ],
+      [
+       6,
+       "2.2816"
+      ],
+      [
+       12,
+       "2.2725"
+      ]
+     ]
+    },
+    {
+     "title": "Reference noise: noise on a DC test level vs shorted noise",
+     "columns": [
+      "Rate",
+      "TEST_AMP",
+      "Noise on DC level (\u00b5Vrms)",
+      "Shorted noise (\u00b5Vrms)",
+      "Excess (\u00b5Vrms)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       0,
+       "1.28",
+       "0.672",
+       "1.09",
+       "WARN"
+      ],
+      [
+       500,
+       1,
+       "1.11",
+       "0.672",
+       "0.878",
+       "WARN"
+      ],
+      [
+       2000,
+       0,
+       "2.01",
+       "1.11",
+       "1.67",
+       "WARN"
+      ],
+      [
+       2000,
+       1,
+       "1.78",
+       "1.11",
+       "1.39",
+       "WARN"
+      ],
+      [
+       4000,
+       0,
+       "2.71",
+       "1.54",
+       "2.23",
+       "WARN"
+      ],
+      [
+       4000,
+       1,
+       "2.47",
+       "1.54",
+       "1.93",
+       "WARN"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Test signal, example channel",
+     "caption": "500 SPS \u00b7 all 8 \u00b7 G6 \u00b7 test 2 Hz, CH1: the first ~2.5 periods.",
+     "light": "figures/G_wave_light.png",
+     "dark": "figures/G_wave_dark.png"
+    },
+    {
+     "title": "Gain cross-check",
+     "caption": "Input-referred test-signal amplitude at each PGA gain. A flat line is correct; a line falling as 1/G reproduces the 'amplitude \u2248 1/6' problem.",
+     "light": "figures/G_gaincheck_light.png",
+     "dark": "figures/G_gaincheck_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Supply measurement (MVDD)",
+   "verdict": "FAIL",
+   "headline": "WiFi off: (AVDD+AVSS)/2 = 1.410 V, DVDD/4 = 0.715 V, CH7/CH8 = 0.964 V, ripple \u2248 53.2 \u00b5Vrms",
+   "findings": [
+    {
+     "verdict": "FAIL",
+     "text": "WiFi off: (AVDD+AVSS)/2 = 1.410 V, DVDD/4 = 0.715 V, CH7/CH8 = 0.964 V, ripple \u2248 53.2 \u00b5Vrms"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "WiFi scanning (TX): (AVDD+AVSS)/2 = 1.410 V, DVDD/4 = 0.715 V, CH7/CH8 = 0.964 V, ripple \u2248 93.5 \u00b5Vrms"
+    },
+    {
+     "verdict": "WARN",
+     "text": "WiFi off: CH7/CH8 read -31.6 % vs CH1/2/5/6 (0.964 V vs 1.410 V). The registers are identical and the datasheet says all six measure (AVDD+AVSS)/2, so this is the chip or board (CH7/CH8 path), not the suite's scaling. A wrong VREF cannot cause it either: VREF scales all channels equally."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Supply rails",
+     "columns": [
+      "Rate",
+      "Variant",
+      "Ch",
+      "Measures",
+      "Mean (V)",
+      "Expected (V)",
+      "Error",
+      "Ripple (\u00b5Vrms)",
+      "Ripple lines",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "WiFi off",
+       1,
+       "(AVDD+AVSS)/2",
+       "1.4064",
+       "1.6500",
+       "-14.77 %",
+       "66.7",
+       "none",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi off",
+       2,
+       "(AVDD+AVSS)/2",
+       "1.4070",
+       "1.6500",
+       "-14.73 %",
+       "98.1",
+       "none",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi off",
+       3,
+       "DVDD/4",
+       "0.7131",
+       "0.8250",
+       "-13.56 %",
+       "26.6",
+       "58.9 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi off",
+       4,
+       "DVDD/4",
+       "0.7173",
+       "0.8250",
+       "-13.06 %",
+       "19.8",
+       "none",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi off",
+       5,
+       "(AVDD+AVSS)/2",
+       "1.4123",
+       "1.6500",
+       "-14.41 %",
+       "70.5",
+       "none",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi off",
+       6,
+       "(AVDD+AVSS)/2",
+       "1.4131",
+       "1.6500",
+       "-14.36 %",
+       "67.4",
+       "none",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi off",
+       7,
+       "(AVDD+AVSS)/2",
+       "0.9646",
+       "1.6500",
+       "-41.54 %",
+       "39.1",
+       "none",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi off",
+       8,
+       "(AVDD+AVSS)/2",
+       "0.9641",
+       "1.6500",
+       "-41.57 %",
+       "39.6",
+       "none",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       1,
+       "(AVDD+AVSS)/2",
+       "1.4065",
+       "1.6500",
+       "-14.76 %",
+       "103",
+       "49.5 Hz, 59.4 Hz, 40.2 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       2,
+       "(AVDD+AVSS)/2",
+       "1.4071",
+       "1.6500",
+       "-14.72 %",
+       "126",
+       "49.5 Hz, 59.4 Hz, 40.2 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       3,
+       "DVDD/4",
+       "0.7131",
+       "0.8250",
+       "-13.56 %",
+       "50.7",
+       "49.5 Hz, 40.2 Hz, 59.4 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       4,
+       "DVDD/4",
+       "0.7173",
+       "0.8250",
+       "-13.05 %",
+       "48.7",
+       "49.5 Hz, 59.4 Hz, 40.2 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       5,
+       "(AVDD+AVSS)/2",
+       "1.4124",
+       "1.6500",
+       "-14.40 %",
+       "108",
+       "49.5 Hz, 59.4 Hz, 40.2 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       6,
+       "(AVDD+AVSS)/2",
+       "1.4132",
+       "1.6500",
+       "-14.35 %",
+       "103",
+       "49.5 Hz, 59.4 Hz, 40.2 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       7,
+       "(AVDD+AVSS)/2",
+       "0.9643",
+       "1.6500",
+       "-41.56 %",
+       "83",
+       "9.8 Hz, 49.5 Hz, 59.4 Hz",
+       "FAIL"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       8,
+       "(AVDD+AVSS)/2",
+       "0.9638",
+       "1.6500",
+       "-41.59 %",
+       "84",
+       "9.8 Hz, 49.5 Hz, 59.4 Hz",
+       "FAIL"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Supply ripple spectrum (first channel)",
+     "caption": "Ripple on the measured rail under each variant.",
+     "light": "figures/H_ripple_light.png",
+     "dark": "figures/H_ripple_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "I",
+   "name": "Temperature & long-term drift",
+   "verdict": "WARN",
+   "headline": "temperature -5.47 \u2192 -5.24 \u00b0C over 119 s (range -5.47\u2013-5.24 \u00b0C)",
+   "findings": [
+    {
+     "verdict": "WARN",
+     "text": "temperature -5.47 \u2192 -5.24 \u00b0C over 119 s (range -5.47\u2013-5.24 \u00b0C)"
+    },
+    {
+     "verdict": "INFO",
+     "text": "longest useful averaging time \u2248 5.81 s (median over channels)"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Offset drift and Allan deviation",
+     "columns": [
+      "Ch",
+      "Offset start (\u00b5V)",
+      "Offset end (\u00b5V)",
+      "Change (\u00b5V)",
+      "Drift (\u00b5V/\u00b0C)",
+      "Min Allan dev. (\u00b5V)",
+      "at \u03c4 (s)",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       2,
+       "-105",
+       "-105",
+       "0.0237",
+       "\u2014",
+       "0.0627",
+       "29.9",
+       "INFO"
+      ],
+      [
+       3,
+       "-260",
+       "-261",
+       "-1.03",
+       "\u2014",
+       "0.135",
+       "0.611",
+       "INFO"
+      ],
+      [
+       4,
+       "17.2",
+       "16.8",
+       "-0.428",
+       "\u2014",
+       "0.122",
+       "13.2",
+       "INFO"
+      ],
+      [
+       5,
+       "-21",
+       "-21.4",
+       "-0.386",
+       "\u2014",
+       "0.136",
+       "16.2",
+       "INFO"
+      ],
+      [
+       6,
+       "173",
+       "173",
+       "-0.31",
+       "\u2014",
+       "0.111",
+       "4.74",
+       "INFO"
+      ],
+      [
+       7,
+       "-114",
+       "-115",
+       "-0.306",
+       "\u2014",
+       "0.125",
+       "5.81",
+       "INFO"
+      ],
+      [
+       8,
+       "-381",
+       "-382",
+       "-0.302",
+       "\u2014",
+       "0.121",
+       "0.922",
+       "INFO"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Temperature and offset over time",
+     "caption": "Top: die temperature from the on-chip sensor. Bottom: per-channel offset change from its first second.",
+     "light": "figures/I_time_light.png",
+     "dark": "figures/I_time_dark.png"
+    },
+    {
+     "title": "Allan deviation",
+     "caption": "Shorted channels. Dashed: slope \u2212\u00bd reference.",
+     "light": "figures/I_adev_light.png",
+     "dark": "figures/I_adev_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Bluetooth (BLE) radio and link",
+   "verdict": "PASS",
+   "headline": "The Bluetooth radio did not change the noise beyond the thresholds.",
+   "findings": [
+    {
+     "verdict": "PASS",
+     "text": "The Bluetooth radio did not change the noise beyond the thresholds."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Noise with the Bluetooth radio in each state",
+     "columns": [
+      "Rate",
+      "Variant",
+      "Mean noise (\u00b5Vrms)",
+      "Change vs BLE off",
+      "Max pp/rms",
+      "New lines (CH1)",
+      "Missed on USB",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "BLE off (baseline)",
+       "1.08",
+       "+0.0 %",
+       "7.8",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "BLE off (baseline)",
+       "1.19",
+       "+0.0 %",
+       "8",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       4000,
+       "BLE off (baseline)",
+       "1.73",
+       "+0.0 %",
+       "9",
+       "none",
+       0,
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Noise change vs BLE off",
+     "caption": "Mean input-referred noise of all channels relative to BLE off at the same rate. Dashed: WARN limit.",
+     "light": "figures/K_noise_light.png",
+     "dark": "figures/K_noise_dark.png"
+    }
+   ]
+  }
+ ]
+}

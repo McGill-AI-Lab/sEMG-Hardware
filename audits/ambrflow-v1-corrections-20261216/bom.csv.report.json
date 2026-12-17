@@ -1,0 +1,25 @@
+{
+ "input": "/Users/home/Documents/Projects/Hardware/sEMG-Hardware/open-semg-16-v1-ambrflow-corrections/open-semg-16-v1.kicad_sch",
+ "format": "kicad schematic",
+ "sheets": [
+  "kicad schematic"
+ ],
+ "warnings": [],
+ "sheet": "kicad schematic",
+ "header_row": 1,
+ "columns": {
+  "Reference": "Reference",
+  "Value": "Value",
+  "Footprint": "Footprint",
+  "MPN": "MPN",
+  "Manufacturer": "Manufacturer",
+  "Description": "Description",
+  "DNP": "DNP"
+ },
+ "unused_columns": [
+  "Symbol"
+ ],
+ "references": 111,
+ "with_mpn": 0,
+ "dnp": 0
+}

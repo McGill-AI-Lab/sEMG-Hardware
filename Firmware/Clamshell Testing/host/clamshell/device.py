@@ -20,6 +20,13 @@ LIBRARIES USED
   once with array operations instead of a slow Python loop per byte.
 - dataclasses: `@dataclass` auto-writes the boring `__init__` for classes that
   mostly hold data.
+- threading + queue: during a capture a second THREAD (`SerialPump`) does
+  nothing but read the port and put the bytes on a `queue.Queue`. The main
+  thread decodes them and feeds the live display. If the main thread is slow
+  for a moment, the bytes wait safely in the queue instead of overflowing the
+  small buffer in the operating system / USB-UART bridge. (Before this, run
+  2026-11-16_013247 lost 1036 frames in one 4 kSPS capture because the PC did
+  not read for ~0.26 s.)
 
 THE PACKET (must match firmware/src/main.cpp)
 ---------------------------------------------
@@ -35,7 +42,9 @@ THE PACKET (must match firmware/src/main.cpp)
 from __future__ import annotations
 
 import glob                                   # find files/devices matching a pattern, e.g. /dev/cu.usbserial*
+import queue                                  # thread-safe FIFO between the reader thread and the main thread
 import re                                     # regular expressions, used to pick numbers out of reply text
+import threading                              # the reader thread used during captures
 import time                                   # time.monotonic() for timeouts, time.sleep() for short waits
 from dataclasses import dataclass, field      # @dataclass decorator, field(default_factory=...) for mutable defaults
 
@@ -175,6 +184,55 @@ def decode_packets(block: np.ndarray):
 
 
 # ---------------------------------------------------------------------------
+# Reader thread used during captures
+# ---------------------------------------------------------------------------
+class SerialPump(threading.Thread):
+    """
+    Reads the serial port continuously and puts every chunk on `self.chunks`.
+
+    A `threading.Thread` subclass runs its `run()` method in parallel with the
+    rest of the program once `.start()` is called. Python lets only one thread
+    run Python code at a time (the "GIL"), but a thread that is waiting inside
+    `port.read()` does not hold it, so this thread wakes up as soon as bytes
+    arrive even while the main thread is busy decoding or computing spectra.
+
+    `daemon=True` means the thread never keeps the program alive on its own.
+    `threading.Event` is a thread-safe on/off flag used to ask it to stop.
+    """
+
+    def __init__(self, port):
+        super().__init__(daemon=True)                 # set up the Thread part
+        self.port = port                              # the serial port (or simulator) to read
+        self.chunks: queue.Queue = queue.Queue()      # unlimited FIFO of bytes objects
+        self._stop_flag = threading.Event()           # set() = please stop
+        self.error: Exception | None = None           # a read error, if one happened
+
+    def run(self):
+        """Read whatever is waiting (or wait up to port.timeout for 1 byte), forever until stopped."""
+        while not self._stop_flag.is_set():           # until stop() is called
+            try:
+                n = getattr(self.port, "in_waiting", 0) or 0   # bytes already waiting in the OS buffer
+                chunk = self.port.read(n if n else 1)          # take them all (or wait briefly for one)
+            except Exception as err:                  # port unplugged, closed, ...
+                self.error = err                      # remember why
+                break                                 # and end the thread
+            if chunk:                                 # something arrived
+                self.chunks.put(chunk)                # hand it to the main thread
+
+    def stop(self) -> bytes:
+        """Stop reading and return every byte read but not yet taken from the queue."""
+        self._stop_flag.set()                         # ask run() to finish
+        self.join(timeout=2.0)                        # wait for it (one read lasts at most port.timeout)
+        rest = []                                     # whatever is still queued
+        while True:
+            try:
+                rest.append(self.chunks.get_nowait()) # take without waiting
+            except queue.Empty:                       # nothing left
+                break
+        return b"".join(rest)                         # all leftovers as one bytes object
+
+
+# ---------------------------------------------------------------------------
 # Result of one capture, straight from the wire
 # ---------------------------------------------------------------------------
 @dataclass
@@ -204,7 +262,7 @@ class Board:
         self.log = log                         # function used for status messages
         self._rx = bytearray()                 # received bytes not yet consumed as text lines
         self.info: dict = {}                   # facts from PING (fw version, heap, ...)
-        self.state = {"sclk": None, "wifi": None, "load": None}   # last aggressor settings we sent
+        self.state = {"sclk": None, "wifi": None, "load": None, "ble": None}   # last aggressor settings we sent
 
     # -------- opening -----------------------------------------------------
     @classmethod
@@ -308,6 +366,22 @@ class Board:
         return False                                          # never answered
 
     # -------- commands -------------------------------------------------------
+    def probe_drdy(self) -> dict:
+        """
+        Ask the firmware to test the DRDY wire again ("DRDYPROBE").
+        Returns e.g. {"edges": 50, "expected": 50, "drdy": "pin"} and updates
+        self.info["drdy"]. Older firmware without this command: returns {}.
+        """
+        try:
+            reply = self.command("DRDYPROBE", timeout=3.0)                # firmware converts for 0.1 s and counts edges
+        except DeviceError:                                               # unknown command (old firmware)
+            return {}
+        res = dict(kv.split("=", 1) for kv in reply.split()[1:] if "=" in kv)   # "edges=50 expected=50 drdy=pin"
+        if "drdy" in res:                                                 # keep the PING info in step
+            self.info["drdy"] = res["drdy"]
+            self.info["drdy_edges"] = res.get("edges", "?")
+        return res
+
     def read_id(self) -> int:
         """Read the ADS1298 ID register (expect 0x92)."""
         return int(self.command("ID").split()[1], 16)         # "ID 92" -> 0x92
@@ -340,8 +414,8 @@ class Board:
                 raise DeviceError(line)
         raise DeviceError("no reply to CFG")
 
-    def set_aggressors(self, sclk: int, wifi: str, load: str):
-        """Apply SPI clock / WiFi / CPU-load settings, skipping ones already set."""
+    def set_aggressors(self, sclk: int, wifi: str, load: str, ble: str = "off"):
+        """Apply SPI clock / WiFi / CPU-load / Bluetooth settings, skipping ones already set."""
         if self.state["sclk"] != sclk:                        # SPI clock changed?
             self.command(f"SCLK {int(sclk)}")                 # apply
             self.state["sclk"] = sclk                         # remember
@@ -351,6 +425,25 @@ class Board:
         if self.state["load"] != load:                        # CPU load changed?
             self.command(f"LOAD {load.upper()}")
             self.state["load"] = load
+        # Bluetooth is off after boot, so "off" is never sent until BLE was used:
+        # older firmware without the BLE command then keeps working for A-J.
+        if self.state["ble"] != ble and not (self.state["ble"] is None and ble == "off"):
+            self.command(f"BLE {ble.upper()}", timeout=5.0)   # the first BLE command starts the BLE stack (~0.5 s)
+            self.state["ble"] = ble
+
+    def ble_status(self) -> dict:
+        """
+        Ask the firmware for its Bluetooth state and per-capture counters
+        ("BLESTAT"). Numbers come back as int, e.g.
+        {"mode": "STREAM", "connected": 1, "subscribed": 1, "mtu": 185, "queued": 5000, ...}.
+        """
+        reply = self.command("BLESTAT", timeout=3.0)          # "BLESTAT mode=STREAM connected=1 ..."
+        out = {}
+        for kv in reply.split()[1:]:                          # every key=value word
+            if "=" in kv:
+                k, v = kv.split("=", 1)
+                out[k] = int(v) if re.fullmatch(r"-?\d+", v) else v   # numbers -> int, the rest stays text
+        return out
 
     def capture(self, n: int, discard: int, buffered: bool, rate: float, on_data=None) -> RawCapture:
         """
@@ -380,9 +473,20 @@ class Board:
         self._rx.clear()                                      # (they are binary, not text)
         end_text = None                                       # the END line, once found
         tail = b""                                            # last bytes seen, to spot "END" split across chunks
+        pump = SerialPump(self.port)                          # reader thread: the port is read even while we compute
+        pump.start()                                          # from here on ONLY the pump touches the port
+        max_backlog = 0                                       # most chunks ever waiting in the queue (diagnostic)
         while received < n and time.monotonic() < limit:      # until done or out of time
-            chunk = pending or self.port.read(max(PACKET_BYTES, getattr(self.port, "in_waiting", 0) or 0))   # next bytes
-            pending = b""                                     # only use the leftover once
+            if pending:                                       # leftover from the OK line first
+                chunk, pending = pending, b""
+            else:
+                max_backlog = max(max_backlog, pump.chunks.qsize())   # how far behind the main thread is
+                try:
+                    chunk = pump.chunks.get(timeout=0.05)     # next chunk from the reader thread
+                except queue.Empty:                           # nothing in 50 ms
+                    if pump.error is not None:                # the reader died (port gone)
+                        break
+                    continue                                  # keep waiting
             if not chunk:                                     # nothing this time
                 continue                                      # try again
             window = tail + chunk                             # include the previous tail
@@ -399,9 +503,10 @@ class Board:
                     on_data(received, codes)                  # hand them over
             if end_text is not None:                          # firmware stopped early
                 break                                         # stop waiting for packets
+        leftover = pump.stop()                                # stop the reader; keep what it read beyond our loop
         # ---- collect the END line --------------------------------------------
         rest = bytes(parser.buf) if end_text is None else end_text   # bytes after the last packet
-        self._rx = bytearray(rest)                            # put them back as text input
+        self._rx = bytearray(rest + leftover)                 # put them back as text input (the END line is in there)
         fw = {}                                               # parsed END counters
         line = None                                           # the END line text
         deadline = time.monotonic() + 3.0                     # it should follow immediately
@@ -423,5 +528,6 @@ class Board:
             "skipped_bytes": parser.skipped_bytes,            # junk bytes between packets
             "end_line_seen": bool(fw),                        # did we get the END line?
             "wall_time_s": time.monotonic() - t_start,        # how long it took on the PC
+            "max_backlog_chunks": int(max_backlog),           # how far the main thread fell behind the reader
         }
         return RawCapture(seq=seq, status=status, codes=codes, fw=fw, host=host)

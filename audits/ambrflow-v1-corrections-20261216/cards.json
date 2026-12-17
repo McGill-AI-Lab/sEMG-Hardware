@@ -1,0 +1,276 @@
+{
+ "mode": "local harness: catalogue cards",
+ "parts": [
+  {
+   "refs": [
+    "U4"
+   ],
+   "mpn": "LP2985-3.3",
+   "maker": "",
+   "class": "ldo",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no exact catalogue match and no sourcing LLM (--llm none)",
+    "sequencing row: soft-start time, UVLO and enable thresholds are not catalogue parameters; the power-up model keeps this regulator unmodeled (mode 1 fills the row from the datasheet)"
+   ],
+   "_source": {
+    "identity": "not identified",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "U5"
+   ],
+   "mpn": "TLV75533PDBV",
+   "maker": "",
+   "class": "ldo",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no exact catalogue match and no sourcing LLM (--llm none)",
+    "sequencing row: soft-start time, UVLO and enable thresholds are not catalogue parameters; the power-up model keeps this regulator unmodeled (mode 1 fills the row from the datasheet)"
+   ],
+   "_source": {
+    "identity": "not identified",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C21",
+    "C22",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C47",
+    "C48"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C6",
+    "C9",
+    "C24",
+    "C25",
+    "C26",
+    "C32",
+    "C35",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C56"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C7",
+    "C8",
+    "C19",
+    "C33",
+    "C34",
+    "C45"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C20",
+    "C46"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C23",
+    "C49"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C54"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C55"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  },
+  {
+   "refs": [
+    "C57"
+   ],
+   "mpn": "",
+   "maker": "",
+   "class": "passive_c",
+   "datasheet": {
+    "url": null,
+    "doc": "DigiKey product record"
+   },
+   "dc_fields": {},
+   "seq_row": null,
+   "proposals": {},
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "_source": {
+    "identity": "none",
+    "records": []
+   }
+  }
+ ]
+}

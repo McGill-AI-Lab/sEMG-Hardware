@@ -42,6 +42,8 @@
  *  COMMANDS (one per line, terminated by '\n'; replies start with OK or ERR)
  *  ------------------------------------------------------------------------
  *    PING                      -> OK PONG fw=<version> heap=<bytes> maxalloc=<bytes> baud=<baud>
+ *                                 drdy=<pin|dout> drdy_edges=<n> ble=<mode>
+ *    DRDYPROBE                 -> OK DRDYPROBE edges=<n> expected=50 drdy=<pin|dout>
  *    ID                        -> OK ID <hex>
  *    REGS                      -> OK REGS <26 hex bytes: register 0x00..0x19>
  *    CFG c1 c2 c3 c4 s1..s8    -> OK CFG <12 hex readback bytes>   (ERR CFG ... if any byte differs)
@@ -49,10 +51,14 @@
  *    SCLK <hz>                 -> OK SCLK <hz>                     (frame-read SPI clock)
  *    WIFI OFF|AP|SCAN          -> OK WIFI <mode>
  *    LOAD IDLE|BUSY            -> OK LOAD <mode>
+ *    BLE OFF|ADV|STREAM        -> OK BLE <mode>                    (Bluetooth, see ble_link.h)
+ *    BLESTAT                   -> OK BLESTAT mode=... connected=... queued=... sent=... (key=value)
  *    CAP <n> <discard> <S|B>   -> OK CAP n=<n> bytes=34, then n binary packets, then END line
  *                                 S = stream each packet immediately
  *                                 B = buffer all packets in RAM first, send after the
  *                                     capture (USB idle during the capture)
+ *                                 In BLE STREAM mode (PC subscribed) every kept frame is
+ *                                 also sent over Bluetooth; the UART stream is unchanged.
  *
  *  BINARY PACKET (34 bytes, one per conversion)
  *  --------------------------------------------
@@ -71,13 +77,32 @@
 #include <Arduino.h>                       // Arduino core API
 #include "ads1298.h"                       // our ADS1298 driver
 #include "aggressors.h"                    // WiFi / CPU-load aggressors
+#include "ble_link.h"                      // Bluetooth advertising / streaming (Experiment K)
 
 /*
  * -----------------------------------------------------------------------------
  *  CONSTANTS
  * -----------------------------------------------------------------------------
+ *  CAPTURE_PRIORITY: FreeRTOS runs the highest-priority READY task on each
+ *  core. Arduino's loop() task normally has priority 1, so any busier task on
+ *  core 1 can pause the capture for milliseconds. That is what made Experiment
+ *  F miss 1-3 conversions during WiFi scanning at 4 kSPS in every full run:
+ *  Arduino's WiFi event task (priority 19) ran on core 1 and handled each
+ *  "scan finished" event in the middle of a capture. Two fixes:
+ *    - platformio.ini moves that event task to core 0 (ARDUINO_EVENT_RUNNING_CORE=0),
+ *    - during a capture loop() is raised to CAPTURE_PRIORITY and put back after.
+ *
+ *  TORN_MARGIN_US: a frame must be clocked out completely before the NEXT
+ *  conversion finishes, or the chip starts overwriting it while we read
+ *  (datasheet, "RDATAC"). If the loop starts reading very late (a stall),
+ *  the read straddles the next DRDY and returns half old / half new bytes:
+ *  that produced the single −400 mV sample behind F's "+15867 %" result.
+ *  Such a frame is now DROPPED and counted ("torn"), so the PC sees an honest
+ *  gap instead of a garbage value.
  */
-static const char    *FW_VERSION       = "clamshell-suite-1.0";   // reported by PING so the PC can log it
+static const char    *FW_VERSION       = "clamshell-suite-1.1";   // reported by PING so the PC can log it
+constexpr UBaseType_t CAPTURE_PRIORITY = 18;        // loop() priority while capturing (normal: 1)
+constexpr int64_t     TORN_MARGIN_US   = 5;         // read must end at least this long before the next DRDY
 constexpr uint32_t    SERIAL_BAUD      = 2000000;   // UART speed; must equal "baud" in host/test_plan.toml
 constexpr size_t      SERIAL_TX_BUFFER = 16384;     // bytes the UART driver can queue before Serial.write() blocks
 constexpr size_t      CMD_LINE_MAX         = 160;       // longest command line we accept
@@ -230,9 +255,14 @@ static void cmdCapture() {
   uint8_t  frame[ADS_FRAME_BYTES];                    // one raw frame from the ADS1298
   uint8_t  packet[PACKET_BYTES];                      // one packet to the PC
   uint32_t sent = 0, missed = 0, timeouts = 0;        // counters reported in the END line
+  uint32_t torn = 0;                                  // frames dropped because their read straddled the next DRDY
   uint32_t discarded = 0;                             // frames thrown away so far
   uint32_t firstSeq = 0, lastSeq = 0;                 // seq of first/last packet kept
   int64_t  firstUs = 0, lastUs = 0;                   // DRDY time of first/last packet kept
+
+  UBaseType_t normalPriority = uxTaskPriorityGet(NULL);   // loop()'s usual priority (NULL = "this task")
+  vTaskPrioritySet(NULL, CAPTURE_PRIORITY);           // nothing else on core 1 may interrupt the capture now
+  bleCaptureBegin();                                  // fresh Bluetooth counters for this capture
 
   adsStartConversions();                              // RDATAC + START pin HIGH
   uint32_t startCount, lastCount;                     // DRDY counter at the start / last handled
@@ -266,7 +296,7 @@ static void cmdCapture() {
     // the previous edge, divided by the sample period, says how many
     // conversions really happened. If that is more than the counter says, the
     // difference is added to seq, so the PC sees an honest gap (= missed).
-    if (DRDY_VIA_DOUT && prevEdgeUs != 0) {           // only in DOUT mode, and only once we have a previous edge
+    if (adsDrdyViaDout() && prevEdgeUs != 0) {           // only in DOUT mode, and only once we have a previous edge
       uint32_t byClock = uint32_t((tNow - prevEdgeUs + periodUs / 2) / periodUs);   // rounded number of periods elapsed
       if (byClock > newEvents) {                      // the clock saw more conversions than the counter
         seqExtra  += byClock - newEvents;             // shift all later seq numbers by the hidden ones
@@ -276,12 +306,33 @@ static void cmdCapture() {
     prevEdgeUs = tNow;                                // this edge is the reference for the next check
     adsReadFrame(frame);                              // clock the 27 bytes out of the ADS1298
 
+    // Torn-frame check: did the next conversion finish while we were still
+    // reading? Two independent signs:
+    //   - the clock: the read ended less than TORN_MARGIN_US before the next
+    //     DRDY was due (tNow = time of THIS frame's DRDY edge),
+    //   - pin mode only: the DRDY counter moved during the read (in DOUT mode
+    //     the interrupt is paused during the read, so only the clock works).
+    int64_t  readEndUs = esp_timer_get_time();        // microseconds since boot, right after the read
+    uint32_t countAfter;                              // DRDY counter after the read
+    int64_t  unusedUs;                                // (its timestamp is not needed)
+    adsDrdySnapshot(countAfter, unusedUs);
+    bool late    = readEndUs - tNow > int64_t(periodUs) - TORN_MARGIN_US;   // read ran into the next conversion
+    bool overrun = !adsDrdyViaDout() && countAfter != count;               // a DRDY edge arrived mid-read
+    bool isTorn  = late || overrun;                   // either sign = the bytes cannot be trusted
+
     if (discarded < discard) {                        // still in the settling period?
       discarded++;                                    // count it
       continue;                                       // and drop this frame
     }
     if (sent > 0 && newEvents > 1) {                  // we skipped one or more conversions
       missed += newEvents - 1;                        // (only counted after the first kept packet)
+    }
+    if (isTorn) {                                     // never send half-overwritten data
+      torn++;                                         // reported separately in the END line
+      if (sent > 0) {                                 // a gap after the first packet ...
+        missed++;                                     // ... is also a missed conversion for the PC
+      }
+      continue;                                       // drop it: its seq number simply never arrives
     }
 
     uint32_t seq = count - startCount + seqExtra;     // 1, 2, 3, ... counted in DRDY pulses (+ any found by the clock check)
@@ -303,6 +354,7 @@ static void cmdCapture() {
     } else {                                          // stream mode
       Serial.write(packet, PACKET_BYTES);             // queue for transmission (blocks only if the queue is full)
     }
+    blePush(seq, frame);                              // Bluetooth copy (does nothing unless BLE STREAM is subscribed)
 
     if (sent == 0) {                                  // first kept packet?
       firstSeq = seq;                                 // remember its seq ...
@@ -314,6 +366,7 @@ static void cmdCapture() {
   }
 
   adsStopConversions();                               // START LOW + SDATAC
+  vTaskPrioritySet(NULL, normalPriority);             // back to the usual priority
 
   if (buffered) {                                     // buffer mode: now send everything
     Serial.write(ram, size_t(sent) * PACKET_BYTES);   // the whole buffer in one call
@@ -321,11 +374,12 @@ static void cmdCapture() {
   }
 
   Serial.printf("\nEND sent=%lu missed=%lu timeouts=%lu first_seq=%lu last_seq=%lu "
-                "first_us=%lld last_us=%lld sclk=%lu wifi=%s load=%s\n",   // all counters in one line
+                "first_us=%lld last_us=%lld sclk=%lu wifi=%s load=%s torn=%lu ble=%s\n",   // all counters in one line
                 (unsigned long)sent, (unsigned long)missed, (unsigned long)timeouts,
                 (unsigned long)firstSeq, (unsigned long)lastSeq,
                 (long long)firstUs, (long long)lastUs,
-                (unsigned long)adsGetDataClock(), aggressorWifiName(), aggressorLoadName());
+                (unsigned long)adsGetDataClock(), aggressorWifiName(), aggressorLoadName(),
+                (unsigned long)torn, bleModeName());
 }
 
 /*
@@ -344,11 +398,19 @@ static void handleLine(char *line) {
   }
 
   if (strcmp(cmd, "PING") == 0) {                     // ---- PING ----
-    Serial.printf("OK PONG fw=%s heap=%u maxalloc=%u baud=%lu drdy=%s\n",
+    Serial.printf("OK PONG fw=%s heap=%u maxalloc=%u baud=%lu drdy=%s drdy_edges=%lu ble=%s\n",
                   FW_VERSION, (unsigned)ESP.getFreeHeap(),        // free RAM in bytes
                   (unsigned)ESP.getMaxAllocHeap(),                // biggest single block malloc can give
                   (unsigned long)SERIAL_BAUD,                     // the baud rate we are using
-                  DRDY_VIA_DOUT ? "dout" : "pin");                // where "data ready" comes from (see ads1298.h)
+                  adsDrdyViaDout() ? "dout" : "pin",              // where "data ready" comes from (see ads1298.h)
+                  (unsigned long)adsDrdyProbeEdges(),             // what the last DRDY probe counted (~50 = wire OK)
+                  bleModeName());                                 // Bluetooth mode (OFF / ADV / STREAM)
+  } else if (strcmp(cmd, "DRDYPROBE") == 0) {         // ---- DRDYPROBE ----
+    bool ok = adsProbeDrdyPin();                      // test the DRDY wire again and switch mode accordingly
+    Serial.printf("OK DRDYPROBE edges=%lu expected=%lu drdy=%s\n",
+                  (unsigned long)adsDrdyProbeEdges(),             // edges seen on GPIO15
+                  (unsigned long)DRDY_PROBE_EXPECTED,             // what a working wire gives
+                  ok ? "pin" : "dout");                           // mode now in use
   } else if (strcmp(cmd, "ID") == 0) {                // ---- ID ----
     adsStopConversions();                             // registers are only readable when stopped
     Serial.printf("OK ID %02X\n", adsReadRegister(REG_ID));   // read and report the ID register
@@ -376,6 +438,14 @@ static void handleLine(char *line) {
     const char *a = strtok(nullptr, " ");             // the mode argument
     aggressorSetLoad(a ? a : "IDLE");                 // apply (missing -> IDLE)
     Serial.printf("OK LOAD %s\n", aggressorLoadName());   // confirm
+  } else if (strcmp(cmd, "BLE") == 0) {               // ---- BLE OFF|ADV|STREAM ----
+    const char *a = strtok(nullptr, " ");             // the mode argument
+    bleSetMode(a ? a : "OFF");                        // apply (missing -> OFF); the first call starts the BLE stack
+    Serial.printf("OK BLE %s\n", bleModeName());      // confirm the mode actually set
+  } else if (strcmp(cmd, "BLESTAT") == 0) {           // ---- BLESTAT ----
+    char text[256];                                   // room for the key=value line
+    bleStatus(text, sizeof(text));                    // connection state + per-capture counters
+    Serial.printf("OK BLESTAT %s\n", text);           // one reply line
   } else if (strcmp(cmd, "CAP") == 0) {               // ---- CAP n discard S|B ----
     cmdCapture();                                     // run a capture
   } else {                                            // anything else

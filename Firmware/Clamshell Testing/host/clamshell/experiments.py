@@ -77,6 +77,7 @@ class Suite:
     expected_id: int = 0x92                # ADS1298 ID register value
     rate_tol_warn_pct: float = 1.0         # sample-rate error that triggers WARN
     rate_tol_fail_pct: float = 3.0         # sample-rate error that triggers FAIL
+    warmup_s: float = 30.0                 # convert (and throw away) this long after power-up / a power cycle
     reference_noise_uVrms: dict = field(default_factory=dict)   # datasheet table values, key "G6_500"
 
     def reference_rms(self, gain: int, rate: int) -> tuple[float | None, str]:
@@ -140,6 +141,7 @@ class CaptureSpec:
     buffered: bool = False                   # True = capture into ESP32 RAM, send afterwards
     wifi: str = "off"                        # off / ap / scan
     load: str = "idle"                       # idle / busy
+    ble: str = "off"                         # Bluetooth: off / adv / stream (Experiment K)
     vref: float = 2.4                        # reference voltage (for scaling)
     prompt: str | None = None                # message to show and wait for Enter before this capture
     power_cycle_first: bool = False          # send RESET before configuring
@@ -169,6 +171,7 @@ class Capture:
     started: str = ""                        # timestamp text
     error: str | None = None                 # set if the capture failed
     integrity: dict = field(default_factory=dict)   # result of check_integrity()
+    extra: dict = field(default_factory=dict)       # extra arrays saved with the capture, e.g. "ble_seq" (Experiment K)
 
     @property
     def valid(self) -> np.ndarray:
@@ -197,7 +200,8 @@ class Capture:
         (everything else, human-readable). --reanalyze reads them back.
         """
         folder.mkdir(parents=True, exist_ok=True)                    # make the folder if needed
-        np.savez_compressed(folder / f"{self.spec.key}.npz", seq=self.seq, status=self.status, codes=self.codes)
+        np.savez_compressed(folder / f"{self.spec.key}.npz", seq=self.seq, status=self.status, codes=self.codes,
+                            **self.extra)                            # ** unpacks the dict into keyword arguments
         meta = {"spec": asdict(self.spec), "fw": self.fw, "host": self.host, "written": self.written,
                 "readback": self.readback, "started": self.started, "error": self.error,
                 "integrity": self.integrity}                         # dataclass -> dict with asdict()
@@ -208,9 +212,10 @@ class Capture:
         """Read a capture saved by save(). @classmethod: called as Capture.load(...), returns a new Capture."""
         meta = json.loads((folder / f"{key}.json").read_text())      # the metadata
         arr = np.load(folder / f"{key}.npz")                         # the arrays
+        extra = {k: arr[k] for k in arr.files if k not in ("seq", "status", "codes")}   # any extra arrays
         return cls(spec=CaptureSpec(**meta["spec"]), seq=arr["seq"], status=arr["status"], codes=arr["codes"],
                    fw=meta["fw"], host=meta["host"], written=meta["written"], readback=meta["readback"],
-                   started=meta.get("started", ""), error=meta.get("error"))
+                   started=meta.get("started", ""), error=meta.get("error"), extra=extra)
 
 
 def _json_default(o):
@@ -262,11 +267,26 @@ def check_integrity(cap: Capture, suite: Suite) -> dict:
 
     gaps = np.diff(cap.seq.astype(np.int64)) if n > 1 else np.zeros(0, np.int64)   # seq steps (1 = no gap)
     missed_seq = int(np.sum(gaps[gaps > 1] - 1))                     # conversions skipped between packets
-    missed_fw = int(cap.fw.get("missed", 0))                         # the firmware's own count
+    missed_fw = int(cap.fw.get("missed", 0))                         # the firmware's own count (includes torn)
+    torn = int(cap.fw.get("torn", 0) or 0)                           # frames the firmware dropped as torn (fw >= 1.1)
     missed = max(missed_seq, missed_fw)                              # trust the larger
-    if missed:
+    # Say WHERE the frames were lost, because the fixes are completely different:
+    #   on the ESP32  -> the capture loop was late (firmware/timing),
+    #   torn          -> read ran into the next conversion and was dropped on purpose,
+    #   on the way    -> the ESP32 sent them but the PC never got them (USB/serial, PC busy).
+    on_esp = max(0, missed_fw - torn)                                # late loop, not counting torn frames
+    on_link = max(0, missed_seq - missed_fw)                         # gaps the firmware did not cause
+    if on_esp:
         verdicts.append(FAIL)
-        msgs.append(f"{missed} conversions missed (SPI/UART could not keep up)")
+        msgs.append(f"{on_esp} conversions missed on the ESP32 (the capture loop was late)")
+    if torn:
+        verdicts.append(FAIL)
+        msgs.append(f"{torn} frames dropped on the ESP32 because their read ran into the next conversion "
+                    "(they would have been torn: half old, half new data)")
+    if on_link:
+        verdicts.append(FAIL)
+        msgs.append(f"{on_link} frames lost between the ESP32 and the PC (sent, but not received intact: "
+                    "the PC did not read the serial port in time, or bytes were corrupted)")
 
     bad_status = int(np.sum(~cap.valid))                             # frames without the 1100 prefix (~ = NOT)
     if bad_status:
@@ -314,7 +334,8 @@ def check_integrity(cap: Capture, suite: Suite) -> dict:
         msgs.append(f"{cap.host['skipped_bytes']} stray bytes between packets")
 
     return {"verdict": an.worst(verdicts) if verdicts else PASS, "messages": msgs, "frames": n,
-            "frames_expected": n_exp, "missed": missed, "bad_status": bad_status, "zero_frames": zero_frames,
+            "frames_expected": n_exp, "missed": missed, "missed_esp32": on_esp, "torn": torn, "lost_link": on_link,
+            "bad_status": bad_status, "zero_frames": zero_frames,
             "bad_packets": int(cap.host.get("bad_packets", 0)), "rate_measured": rate, "rate_error_pct": rate_err,
             "readback_ok": not mism}
 
@@ -463,6 +484,20 @@ def _plan_label(channels: list[int], plan: str) -> str:
 def _set_key(prefix: str, rate: int, plan: str, chs: list[int]) -> str:
     """Capture key such as 'A_r500_ch3' or 'A_r500_all'."""
     return f"{prefix}_r{rate}_" + (f"ch{chs[0]}" if plan == "each" else "all")
+
+
+def _line_list(freqs, mains_hz: float, fs: float, limit: int = 5) -> str:
+    """
+    '39 Hz (WiFi beacon?), 142 Hz' for a list of line frequencies: each line
+    with its likely cause when analysis.label_line knows one. Used for the
+    'new lines' columns of F and K (WiFi beacons every 102.4 ms make a comb at
+    multiples of 9.77 Hz: 39, 49, 59, 68, 78 Hz ...).
+    """
+    out = []
+    for f in list(freqs)[:limit]:                                     # the first few lines only
+        cause = an.label_line(float(f), mains_hz, fs)                 # "mains x3", "WiFi beacon?", "unknown" ...
+        out.append(f"{f} Hz" + ("" if cause == "unknown" else f" ({cause})"))
+    return ", ".join(out) or "none"
 
 
 # ===========================================================================
@@ -1113,7 +1148,7 @@ class Aggressors(Experiment):
                 if c.integrity.get("missed"):                         # lost samples under this aggressor
                     v = an.worst([v, WARN])
                 rows.append([r, c.spec.tags["variant"], fmt(rms), f"{inc:+.1f} %", fmt(ppr, 2),
-                             ", ".join(f"{x} Hz" for x in new[:5]) or "none", c.integrity.get("missed", 0), v])
+                             _line_list(new, self.suite.mains_hz, c.fs), c.integrity.get("missed", 0), v])
                 bars.setdefault(r, []).append((c.spec.tags["variant"], inc))
                 for ch, s in zip(c.spec.channels, st):                # results-log rows
                     res.log_rows.append(dict(exp="F", condition=c.spec.tags["variant"], gain=c.spec.gains[0],
@@ -1421,17 +1456,36 @@ class Supply(Experiment):
                                 verdict_col=9, note="Expected values from avdd/avss/dvdd in test_plan.toml [H]. "
                                                     "Lines that also appear in Experiment B point to the supply as "
                                                     "the coupling path."))
+        odd_pair = []                                                 # (variant, CH7/8 mean, CH1/2/5/6 mean)
         for var in dict.fromkeys(r[1] for r in rows):                 # each variant, in order, once
             sub = [r for r in rows if r[1] == var]
-            a = [r for r in sub if r[3].startswith("(")]              # analog rail channels
+            # CH1, 2, 5, 6, 7 and 8 all measure (AVDD+AVSS)/2 (datasheet SBAS459, "Supply measurements").
+            # CH7/CH8 are averaged separately: on this board they read ~30 % lower than the other four in
+            # EVERY run (also before the rework), with identical register settings, so mixing them in
+            # would pull the headline value down and hide the real analog-rail reading.
+            a = [r for r in sub if r[3].startswith("(") and r[2] not in (7, 8)]   # CH1, 2, 5, 6
+            a78 = [r for r in sub if r[3].startswith("(") and r[2] in (7, 8)]     # CH7, 8
             d = [r for r in sub if r[3] == "DVDD/4"]                  # digital rail channels
             txt = f"{var}: "
             if a:
                 txt += f"(AVDD+AVSS)/2 = {np.mean([float(r[4]) for r in a]):.3f} V"
             if d:
                 txt += f", DVDD/4 = {np.mean([float(r[4]) for r in d]):.3f} V"
+            if a78:
+                txt += f", CH7/CH8 = {np.mean([float(r[4]) for r in a78]):.3f} V"
             txt += f", ripple ≈ {np.median([float(r[7]) for r in sub]):.3g} µVrms"
             res.findings.append((an.worst([r[-1] for r in sub]), txt))
+            if a and a78:
+                odd_pair.append((var, np.mean([float(r[4]) for r in a78]), np.mean([float(r[4]) for r in a])))
+        for var, v78, v_other in odd_pair:                            # CH7/8 vs the other analog-rail channels
+            diff = (v78 / v_other - 1) * 100                          # percent difference
+            if abs(diff) > float(self.cfg.get("warn_pct", 3)):        # beyond the WARN limit
+                res.findings.append((WARN, f"{var}: CH7/CH8 read {diff:+.1f} % vs CH1/2/5/6 ({v78:.3f} V vs "
+                                           f"{v_other:.3f} V). The registers are identical and the datasheet "
+                                           "says all six measure (AVDD+AVSS)/2, so this is the chip or board "
+                                           "(CH7/CH8 path), not the suite's scaling. A wrong VREF cannot cause "
+                                           "it either: VREF scales all channels equally."))
+                break                                                 # once is enough (same on every variant)
         res.verdict = an.worst([r[-1] for r in rows])
         res.headline = res.findings[0][1]
         if spectra:
@@ -1630,7 +1684,222 @@ class Connector(Experiment):
 
 
 # ===========================================================================
-# Registry: the order here is the order of capture and of the report
+# K — Bluetooth radio and link (section 7 radio row + todo.md Phase 7)
+# ===========================================================================
+def ble_frames_per_notify(mtu) -> int:
+    """How many 27-byte frames fit in one notification (firmware: (MTU - 3 - 5) / 27, limited to 1..9)."""
+    if not mtu:                                                       # unknown: assume what macOS usually gives
+        mtu = 185
+    return max(1, min(9, (int(mtu) - 3 - 5) // 27))
+
+
+class Bluetooth(Experiment):
+    id = "K"
+    name = "Bluetooth (BLE) radio and link"
+    section = "7 + todo Phase 7"
+    goal = ("Two questions about the radio the bracelet will use. 1: does BLE activity add noise to the ADS1298? "
+            "2: can BLE deliver every frame, and is every lost frame detectable?")
+    method = ("All channels shorted. At each data rate: BLE off (baseline), BLE advertising every 20 ms, and BLE "
+              "streaming every frame to this PC. During streaming each frame goes out over USB AND over BLE, so "
+              "the USB copy is the ground truth: BLE frames are matched to it by seq number, byte for byte. "
+              "Noise is judged like Experiment F.")
+
+    def variants(self):
+        """The variants from the TOML (each a dict with name and ble = off/adv/stream)."""
+        return list(self.cfg.get("variants") or [
+            {"name": "BLE off (baseline)", "ble": "off"},
+            {"name": "BLE advertising (20 ms)", "ble": "adv"},
+            {"name": "BLE streaming to the PC", "ble": "stream"},
+        ])
+
+    def specs(self):
+        """
+        One shorted all-channel capture per (variant, rate). The variant is the
+        OUTER loop so that all streaming captures follow each other and the PC
+        connects over BLE only once.
+        """
+        out = []
+        chs = self.cfg.get("channels") or self.suite.channels
+        g = int(self.cfg.get("gain", 6))
+        for i, var in enumerate(self.variants()):
+            mode = str(var.get("ble", "off")).lower()                 # off / adv / stream
+            for r in self.rates():
+                out.append(self.base_spec(f"K_r{r}_v{i}", f"{r} SPS · {var['name']}", r, chs, g, ads.MUX_SHORTED,
+                                          ble=mode, seconds=float(var.get("seconds", self.seconds())),
+                                          prompt=var.get("prompt"), tags={"variant": var["name"], "vi": i, "ble": mode}))
+        return out
+
+    # ---- per-capture BLE link verdict ------------------------------------------------
+    @staticmethod
+    def link_row(cap) -> dict:
+        """
+        Everything about one streaming capture's BLE delivery, plus a verdict:
+          FAIL  the BLE data differ from the USB data, or notifications are malformed,
+          PASS  every USB frame arrived over BLE, identical,
+          WARN  some frames did not arrive (link too slow for this rate). The text
+                says whether the ESP32 counted every one of them ("accounted")
+                or some vanished between the ESP32 and the PC.
+          SKIP  the link could not be tested (no bleak, not connected).
+        """
+        b = cap.host.get("ble") or {}                                 # filled in by run_suite.py
+        n = int(len(cap.seq))                                         # frames that came over USB
+        if not b or b.get("error"):
+            return dict(verdict=SKIP, n=n, text=b.get("error") or "no BLE data recorded")
+        fw, rx = b.get("fw", {}), b.get("rx", {})                     # ESP32 counters, PC-side comparison
+        matched = int(rx.get("matched", 0))
+        known_lost = int(fw.get("dropped", 0)) + int(fw.get("failed", 0)) + int(fw.get("pending", 0))   # ESP32 knows
+        missing = int(rx.get("missing", n - matched))                 # USB frames not received over BLE
+        unaccounted = max(0, missing - known_lost)                    # lost without the ESP32 noticing
+        pct = 100.0 * matched / n if n else 0.0
+        if rx.get("mismatched", 0) or rx.get("not_in_uart", 0) or rx.get("bad_notifies", 0):
+            v, text = FAIL, (f"BLE data differ from USB: {rx.get('mismatched', 0)} frames with different bytes, "
+                             f"{rx.get('not_in_uart', 0)} unknown seq numbers, {rx.get('bad_notifies', 0)} malformed "
+                             "notifications")
+        elif matched == n and n:
+            v, text = PASS, f"all {n} frames arrived over BLE, identical to USB"
+        else:
+            v = WARN
+            text = f"{matched}/{n} frames arrived ({pct:.1f} %)"
+            text += (": every missing frame was counted on the ESP32 (queue full or send failed), so the loss is "
+                     "detectable" if unaccounted == 0 else
+                     f": {unaccounted} frames vanished after the ESP32 sent them (still detectable from seq gaps)")
+        return dict(verdict=v, n=n, matched=matched, pct=pct, missing=missing, unaccounted=unaccounted,
+                    queued=fw.get("queued"), dropped=fw.get("dropped"), failed=fw.get("failed"),
+                    mtu=b.get("mtu"), interval_us=fw.get("interval_us"), phy=fw.get("phy"),
+                    kBps=rx.get("throughput_kBps"), fps=rx.get("frames_per_s"), gap_ms=rx.get("longest_gap_ms"),
+                    text=text)
+
+    def quick(self, cap):
+        """Streaming captures: the BLE delivery; the other variants: the default noise summary."""
+        if cap.spec.ble != "stream":
+            return super().quick(cap)
+        L = self.link_row(cap)
+        if L["verdict"] == SKIP:
+            return WARN, "BLE link not tested: " + L["text"]
+        rate = f", {L['kBps']:.1f} kB/s" if L.get("kBps") else ""
+        return L["verdict"], f"BLE {L['matched']}/{L['n']} frames ({L['pct']:.1f} %){rate}, MTU {L['mtu']}"
+
+    def analyze(self, ctx):
+        """Noise vs radio state (like F), BLE delivery table, capacity estimate, two charts."""
+        res = self.new_result()
+        caps = ctx.caps("K")
+        if not caps:
+            res.findings.append((SKIP, "No captures."))
+            return res
+        warn, fail = float(self.cfg.get("warn_increase_pct", 20)), float(self.cfg.get("fail_increase_pct", 50))
+        margin = float(self.cfg.get("pp_rms_margin", 1.3))
+        # ---- 1. noise with the radio in each state -------------------------------------
+        rows, bars, base_missed = [], {}, {}
+        for r in sorted({c.spec.rate for c in caps}):
+            sub = sorted([c for c in caps if c.spec.rate == r], key=lambda c: c.spec.tags["vi"])   # TOML order
+            base = None                                               # (rms, lines) of the first variant
+            for c in sub:
+                st = [an.noise_stats(c.uV(ch)) for ch in c.spec.channels]
+                rms = float(np.mean([s["rms_uV"] for s in st]))       # mean noise over channels
+                ppr = float(max(s["pp_rms"] for s in st))             # worst pp/rms
+                f, asd = an.welch_asd(c.uV(c.spec.channels[0]), c.fs)
+                lines = {round(l["f_hz"]) for l in an.find_lines(f, asd)}
+                if base is None:                                      # the baseline (BLE off)
+                    base = (rms, lines)
+                    base_missed[r] = int(c.integrity.get("missed", 0))
+                inc = (rms / base[0] - 1) * 100                       # % change vs baseline
+                v = PASS if inc <= warn else WARN if inc <= fail else FAIL
+                if any(an.is_spiky(s, margin) for s in st) and v == PASS:
+                    v = WARN
+                missed = int(c.integrity.get("missed", 0))            # acquisition loss on USB
+                if missed > base_missed[r]:                           # todo.md: "radio operation causes no acquisition loss"
+                    v = FAIL
+                rows.append([r, c.spec.tags["variant"], fmt(rms), f"{inc:+.1f} %", fmt(ppr, 2),
+                             _line_list(sorted(lines - base[1]), self.suite.mains_hz, c.fs), missed, v])
+                bars.setdefault(r, []).append((c.spec.tags["variant"], inc))
+                for ch, s in zip(c.spec.channels, st):                # results-log rows
+                    res.log_rows.append(dict(exp="K", condition=c.spec.tags["variant"], gain=c.spec.gains[0],
+                                             rate=f"HR {r}", ch=ch, offset_uV=s["offset_uV"], rms_uV=s["rms_uV"],
+                                             pp_uV=s["pp_uV"], pp_rms=s["pp_rms"], notes=v))
+        res.tables.append(Table("Noise with the Bluetooth radio in each state",
+                                ["Rate", "Variant", "Mean noise (µVrms)", "Change vs BLE off", "Max pp/rms",
+                                 "New lines (CH1)", "Missed on USB", "Verdict"], rows, verdict_col=7,
+                                note=f"WARN above +{warn:.0f} %, FAIL above +{fail:.0f} % ([K] in test_plan.toml). "
+                                     "FAIL also when the radio makes the USB capture lose conversions "
+                                     "(todo.md Phase 7: radio operation must cause no acquisition loss)."))
+        for row in rows:
+            if row[-1] in (WARN, FAIL):
+                res.findings.append((row[-1], f"{row[0]} SPS, {row[1]}: noise {row[3]}, pp/rms {row[4]}"
+                                              + (f", new lines {row[5]}" if row[5] != "none" else "")
+                                              + (f", {row[6]} conversions missed" if row[6] else "")))
+        if not any(r[-1] in (WARN, FAIL) for r in rows):
+            res.findings.append((PASS, "The Bluetooth radio did not change the noise beyond the thresholds."))
+        verdicts = [r[-1] for r in rows]
+        # ---- 2. the link ---------------------------------------------------------------
+        stream = sorted([c for c in caps if c.spec.ble == "stream"], key=lambda c: c.spec.rate)
+        links = [(c, self.link_row(c)) for c in stream]
+        if links:
+            lrows = []
+            for c, L in links:
+                mtu = L.get("mtu")
+                k = ble_frames_per_notify(mtu)                        # frames per notification
+                need = c.spec.rate * (27 + 5 / k) / 1000              # payload kB/s this rate needs
+                lrows.append([c.spec.rate, L["n"], L.get("queued", "—"), L.get("dropped", "—"), L.get("failed", "—"),
+                              L.get("matched", "—"), fmt(L.get("pct"), 4, " %"), L.get("unaccounted", "—"),
+                              fmt(need, 3), fmt(L.get("kBps"), 3), fmt(L.get("gap_ms"), 3), mtu or "—",
+                              f"{L['interval_us'] / 1000:.2f}" if L.get("interval_us") else "—",
+                              {1: "1M", 2: "2M", 3: "coded"}.get(L.get("phy"), "—"), L["verdict"]])
+            res.tables.append(Table("Bluetooth link: every frame streamed over USB and BLE at the same time", [
+                "Rate", "USB frames", "Queued for BLE", "Dropped (ESP32 queue full)", "Send failed", "Received over BLE",
+                "Delivered", "Vanished", "Needed (kB/s)", "Carried (kB/s)", "Longest gap (ms)", "MTU",
+                "Interval (ms)", "PHY", "Verdict"], lrows, verdict_col=14,
+                note="Received = BLE frames identical to the USB frame with the same seq. Dropped / failed are counted "
+                     "on the ESP32, so that loss is detectable. Vanished = missing frames the ESP32 did NOT count. "
+                     "Needed = rate × (27 + 5/k) bytes, k = frames per notification for the MTU. MTU, interval and "
+                     "PHY are what the PC agreed to (it decides; the ESP32 asks for 2M PHY and 7.5–15 ms)."))
+            for c, L in links:
+                res.findings.append((L["verdict"], f"BLE at {c.spec.rate} SPS: {L['text']}"))
+                verdicts.append(L["verdict"] if L["verdict"] != SKIP else INFO)
+            ok_rates = [c.spec.rate for c, L in links if L["verdict"] == PASS]
+            carried = [L["kBps"] for _, L in links if L.get("kBps") and L["verdict"] == WARN]   # saturated runs
+            if carried:                                               # a rate was too fast: we saw the capacity
+                cap_kBps = max(carried)
+                k = ble_frames_per_notify(links[-1][1].get("mtu"))
+                res.findings.append((INFO, f"Measured BLE capacity ≈ {cap_kBps:.1f} kB/s on this PC ≈ "
+                                           f"{cap_kBps * 1000 / (27 + 5 / k):.0f} raw 8-channel frames/s. "
+                                           + (f"Highest rate delivered completely: {max(ok_rates)} SPS. " if ok_rates
+                                              else "") + "todo.md asks for twice the sustained payload rate."))
+            elif ok_rates:
+                res.findings.append((INFO, f"Every tested rate up to {max(ok_rates)} SPS was delivered completely."))
+            if any(L["verdict"] == SKIP for _, L in links):
+                res.findings.append((SKIP, "The BLE link part did not run: " + next(
+                    L["text"] for _, L in links if L["verdict"] == SKIP)))
+            res.figures.append(dict(title="Frames delivered over BLE", caption=(
+                "Share of the USB frames that also arrived over BLE, identical, at each data rate."),
+                **plots.save_both(lambda th: self._fig_link(th, links), ctx.fig_dir, "K_link")))
+        res.verdict = an.worst(verdicts) if verdicts else SKIP
+        tested = [(c.spec.rate, L["pct"]) for c, L in links if L["verdict"] != SKIP]   # (rate, % delivered)
+        res.headline = ("BLE delivered " + ", ".join(f"{p:.1f} % at {r}" for r, p in tested) + " SPS"
+                        if tested else res.findings[0][1])             # e.g. "BLE delivered 100.0 % at 500, 62.3 % at 2000 SPS"
+        res.figures.insert(0, dict(title="Noise change vs BLE off", caption=(
+            "Mean input-referred noise of all channels relative to BLE off at the same rate. Dashed: WARN limit."),
+            **plots.save_both(lambda th: Aggressors._fig(self, th, bars, warn), ctx.fig_dir, "K_noise")))
+        return res
+
+    def _fig_link(self, th, links):
+        """Bar per data rate: % of frames delivered over BLE (rate colours), 100 % reference line."""
+        fig, (ax,) = plots.new_figure(th, height=2.6)
+        xs = list(range(len(links)))
+        for x, (c, L) in zip(xs, links):
+            pct = L.get("pct") or 0.0
+            ax.bar(x, pct, width=0.6, color=plots.rate_color(th, c.spec.rate), edgecolor=th.surface)
+            ax.text(x, pct + 2, f"{pct:.1f} %", ha="center", va="bottom", color=th.ink2, fontsize=8)
+        ax.axhline(100, color=th.muted, linestyle="--", linewidth=1)  # everything delivered
+        ax.set_xticks(xs, [f"{c.spec.rate} SPS" for c, _ in links])
+        ax.set_ylim(0, 115)
+        ax.set_ylabel("delivered (%)")
+        return fig
+
+
+# ===========================================================================
+# Registry: the order here is the order of capture and of the report.
+# K comes last: once BLE has been switched on it stays initialised until the
+# ESP32 reboots, so it must not run before the WiFi experiments (F, H).
 # ===========================================================================
 ALL_EXPERIMENTS = [Prereq, ShortedNoise, Spectrum, GainSweep, RateSweep, Correlation, Aggressors, TestSignal,
-                   Supply, Drift, Connector]
+                   Supply, Drift, Connector, Bluetooth]

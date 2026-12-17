@@ -1,0 +1,63 @@
+{
+ "design": "/Users/home/Documents/Projects/Hardware/sEMG-Hardware/open-semg-16-v1-ambrflow-corrections/open-semg-16-v1.kicad_sch",
+ "backend": "/Users/home/Documents/Projects/Hardware/Ambrflow/pcb-error-dataset/backend",
+ "engines": [
+  "pinn",
+  "block",
+  "seq"
+ ],
+ "supplies_given": {
+  "+3.7V": 3.7
+ },
+ "fields_written": {},
+ "seq_overlay": [],
+ "checkpoints": {
+  "block": "b7e1fbfc752ae662b75a75660a50185f",
+  "gnn": "485b1bc178a85ea839c25be77245c22d",
+  "seq": "ca133a03aa0ea189cb6bce7d6f4bb825"
+ },
+ "flatten_warnings": [],
+ "pinn": {
+  "items": 2,
+  "verdict": "2 parts flagged: 0 laws broken as drawn, 2 only at a tolerance corner.",
+  "states": 69,
+  "unset_nets": 85,
+  "no_card": [],
+  "s": 5.7
+ },
+ "block": {
+  "items": 2,
+  "verdict": "2 parts flagged: 0 laws broken as drawn, 2 only at a tolerance corner.",
+  "states": 69,
+  "unset_nets": 85,
+  "no_card": [],
+  "s": 8.5
+ },
+ "seq": {
+  "regulators": {
+   "U4": {
+    "part": "LP2985-3.3",
+    "in": "+3.7V",
+    "out": "AVDD",
+    "v_out": 3.3,
+    "on_s": 0.0,
+    "valid_s": 0.000925218
+   },
+   "U5": {
+    "part": "TLV75533PDBV",
+    "in": "+3.7V",
+    "out": "+3.3V",
+    "v_out": 3.3,
+    "on_s": 0.0,
+    "valid_s": 0.0010493
+   }
+  },
+  "violations": [],
+  "rows_used": [],
+  "s": 3.3
+ },
+ "device_request": [
+  "U4",
+  "U5"
+ ]
+}

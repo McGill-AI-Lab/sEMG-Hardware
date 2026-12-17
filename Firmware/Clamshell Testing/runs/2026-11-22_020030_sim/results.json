@@ -1,0 +1,194 @@
+{
+ "meta": {
+  "Run": "2026-11-22_020030_sim",
+  "Source": "simulator (clean, 5\u00d7 speed)",
+  "Captures": 6,
+  "Device ID": "0x92",
+  "Firmware": "simulator",
+  "Rates": "500, 2000, 4000",
+  "Channels": "1, 2, 3, 4, 5, 6, 7, 8",
+  "Channel plan": "each, all",
+  "Capture length (s)": 10,
+  "Mains (Hz)": 50,
+  "Experiments": "P",
+  "Registers after run": "92 86 11 C0 00 00 05 05 05 05 05 05 05 05 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ "experiments": [
+  {
+   "id": "P",
+   "name": "Prerequisites & data integrity",
+   "verdict": "PASS",
+   "headline": "6/6 captures trustworthy",
+   "findings": [
+    {
+     "verdict": "PASS",
+     "text": "ID register = 0x92 (expected 0x92)"
+    },
+    {
+     "verdict": "PASS",
+     "text": "All 6 captures passed the integrity checks."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Integrity of the prerequisite captures",
+     "columns": [
+      "Capture",
+      "Frames",
+      "Missed",
+      "Bad status",
+      "Zero frames",
+      "Rate (SPS)",
+      "Rate error",
+      "Readback OK",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "500 SPS \u00b7 all 8 \u00b7 test signal",
+       "5000/5000",
+       0,
+       0,
+       0,
+       "501.5",
+       "0.3 %",
+       "yes",
+       "PASS"
+      ],
+      [
+       "2000 SPS \u00b7 all 8 \u00b7 test signal",
+       "20000/20000",
+       0,
+       0,
+       0,
+       "2006",
+       "0.3 %",
+       "yes",
+       "PASS"
+      ],
+      [
+       "4000 SPS \u00b7 all 8 \u00b7 test signal",
+       "40000/40000",
+       0,
+       0,
+       0,
+       "4012",
+       "0.3 %",
+       "yes",
+       "PASS"
+      ],
+      [
+       "power cycle 1 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       0,
+       0,
+       "501.5",
+       "0.3 %",
+       "yes",
+       "PASS"
+      ],
+      [
+       "power cycle 2 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       0,
+       0,
+       "501.5",
+       "0.3 %",
+       "yes",
+       "PASS"
+      ],
+      [
+       "power cycle 3 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       0,
+       0,
+       "501.5",
+       "0.3 %",
+       "yes",
+       "PASS"
+      ]
+     ]
+    },
+    {
+     "title": "Integrity of every capture in this run",
+     "columns": [
+      "Exp",
+      "Capture",
+      "Frames",
+      "Missed",
+      "Bad status",
+      "Rate error",
+      "Problems",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "P",
+       "500 SPS \u00b7 all 8 \u00b7 test signal",
+       "5000/5000",
+       0,
+       0,
+       "0.3 %",
+       "\u2014",
+       "PASS"
+      ],
+      [
+       "P",
+       "2000 SPS \u00b7 all 8 \u00b7 test signal",
+       "20000/20000",
+       0,
+       0,
+       "0.3 %",
+       "\u2014",
+       "PASS"
+      ],
+      [
+       "P",
+       "4000 SPS \u00b7 all 8 \u00b7 test signal",
+       "40000/40000",
+       0,
+       0,
+       "0.3 %",
+       "\u2014",
+       "PASS"
+      ],
+      [
+       "P",
+       "power cycle 1 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       0,
+       "0.3 %",
+       "\u2014",
+       "PASS"
+      ],
+      [
+       "P",
+       "power cycle 2 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       0,
+       "0.3 %",
+       "\u2014",
+       "PASS"
+      ],
+      [
+       "P",
+       "power cycle 3 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       0,
+       "0.3 %",
+       "\u2014",
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": []
+  }
+ ]
+}

@@ -8,14 +8,18 @@ Clamshell Testing/
 ├── clamshell_validation.md   the plan (what and why)
 ├── firmware/                 ESP32-S3 firmware: flash once, never changes per test
 │   ├── platformio.ini
-│   └── src/  main.cpp        command server (CFG, CAP, WIFI, ...)
+│   ├── include/event_core.h  moves Arduino's WiFi event task to core 0 (away from the capture loop)
+│   └── src/  main.cpp        command server (CFG, CAP, WIFI, BLE, ...)
 │             ads1298.h/.cpp  SPI driver for the ADS1298
 │             aggressors.h/.cpp  WiFi / CPU-load noise sources for Experiment F
+│             ble_link.h/.cpp    Bluetooth advertising + frame streaming for Experiment K
 ├── host/                     PC side (Python)
 │   ├── run_suite.py          ← THE file you run
 │   ├── test_plan.toml        ← the file you edit to choose / limit experiments
 │   ├── requirements.txt
+│   ├── bench.py              live bench helpers (DRDY probe, VREF estimate, multimeter hold states)
 │   └── clamshell/            the package (read the files in the order listed in __init__.py)
+│                             ble.py = the PC side of the Bluetooth link (Experiment K)
 └── runs/                     one folder per run: report.html, summary.md, CSV, raw captures
 ```
 
@@ -44,7 +48,8 @@ never the firmware.
    pio run -t upload
    ```
    Use the board's **UART** USB port. Wiring is the same as for the earlier sketches (pins at the top of
-   `src/ads1298.h`).
+   `src/ads1298.h`). Re-flash whenever `firmware/` changes: `PING` reports the version (`clamshell-suite-1.1`
+   adds Bluetooth, torn-frame detection and the core-1-only capture), and every run saves it in `device.json`.
 2. **Python packages** (Python ≥ 3.11):
    ```
    cd "Clamshell Testing/host"
@@ -78,7 +83,8 @@ By default every applicable experiment runs at **500, 2000 and 4000 SPS**, first
 | Single-channel runs only / all-channel only | `--plan each` / `--plan all` | `[suite] channel_plan = ["each"]` |
 | Shorter captures | `--seconds 3` | `[suite] capture_seconds = 3` |
 | Quick smoke test | `--quick` | |
-| Redo the analysis of an old run | `--reanalyze ../runs/<folder>` | |
+| Redo the analysis of an old run | `--reanalyze ../runs/<folder>` (rewrites that folder's report files) | |
+| Bluetooth tests only | `--only K` | `[K]` table |
 
 B, D and E capture nothing. They re-analyse A's data, so `--only E` automatically adds A's captures.
 
@@ -117,9 +123,17 @@ B, D and E capture nothing. They re-analyse A's data, so `--only E` automaticall
 | Printing floats per sample | Raw 24-bit codes go out as binary packets with a checksum. Conversion to µV happens on the PC. |
 | SPI budget (1.2) | Frames are read at 4 MHz (54 µs per frame). Register access stays at 500 kHz with gaps between bytes for t_SDECODE. F's SPI-clock variants that are too slow for a rate are skipped automatically. |
 | Sanity checks (1.3) | ID check before anything else (the run stops if it is wrong), readback of every write, sample rate measured from DRDY timestamps, status-word check, 32 settling frames discarded, 200 ms reference start-up wait. |
-| No silent sample loss (todo.md) | Each packet carries its DRDY sequence number. Gaps and the firmware's missed-conversion counter are both reported, per capture. |
+| No silent sample loss (todo.md) | Each packet carries its DRDY sequence number. Gaps and the firmware's missed-conversion counter are both reported, per capture, and the message says WHERE frames went: missed on the ESP32 (capture loop late), dropped as torn (read ran into the next conversion), or lost between the ESP32 and the PC (USB/serial). |
 
 ## Things to know
+
+- **Warm-up.** Before the first measurement after a power-up (and after P's power cycles) the suite lets the
+  chip convert for `[suite] warmup_s` (30 s) and throws the data away. Without it, the first ~25 s carry a
+  ~20 µV offset ramp that made A's first captures FAIL in every run after the 2026-11-15 rework.
+- **Bluetooth (Experiment K).** Needs `bleak` (in requirements.txt) and Bluetooth permission for the app you
+  run the suite from (macOS asks once; System Settings → Privacy & Security → Bluetooth). The PC connects to
+  `clamshell-ble` by itself. Without `bleak` only K's noise part runs. K runs last because BLE stays
+  initialised until the ESP32 reboots.
 
 - **Serial speed.** The link runs at 2 Mbaud (4 kSPS × 34 bytes needs 1.36 Mbaud). The DevKitC's CP2102N or CH343
   bridge handles this. If yours cannot, lower `SERIAL_BAUD` in `firmware/src/main.cpp` **and** `baud` in

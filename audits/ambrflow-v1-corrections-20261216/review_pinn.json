@@ -1,0 +1,880 @@
+{
+ "board": {
+  "parts": 111,
+  "nets": 89,
+  "nodes": 553,
+  "edges": 704,
+  "sources": 4,
+  "amps": 0,
+  "regulators": 2,
+  "unknown_parts": [],
+  "supplies": [
+   {
+    "net": "AVDD",
+    "v": 3.3,
+    "kind": "regulator",
+    "owner": "U4",
+    "pins": 24
+   },
+   {
+    "net": "+3.3V",
+    "v": 3.3,
+    "kind": "regulator",
+    "owner": "U5",
+    "pins": 13
+   },
+   {
+    "net": "+3.7V",
+    "v": 3.7,
+    "kind": "declared",
+    "owner": null,
+    "pins": 7
+   },
+   {
+    "net": "+5V",
+    "v": 5.0,
+    "kind": "declared",
+    "owner": null,
+    "pins": 1
+   }
+  ],
+  "given": {
+   "+3.7V": 3.7
+  },
+  "rails": [
+   {
+    "net": "AVDD",
+    "v": 3.3
+   },
+   {
+    "net": "+3.3V",
+    "v": 3.3
+   },
+   {
+    "net": "+3.7V",
+    "v": 3.7
+   },
+   {
+    "net": "+5V",
+    "v": 5.0
+   }
+  ],
+  "set_nets": 5,
+  "all_nets": 90,
+  "coverage": {
+   "rows": [
+    {
+     "group": "Resistors",
+     "n": 32,
+     "refs": [
+      "R1",
+      "R2",
+      "R3",
+      "R4",
+      "R5",
+      "R6",
+      "R7",
+      "R8",
+      "R9",
+      "R10",
+      "R11",
+      "R12",
+      "R13",
+      "R14",
+      "R15",
+      "R16",
+      "R17",
+      "R18",
+      "R19",
+      "R20",
+      "R21",
+      "R22",
+      "R23",
+      "R24",
+      "R25",
+      "R26",
+      "R27",
+      "R28",
+      "R29",
+      "R30",
+      "R31",
+      "R32"
+     ],
+     "laws": "dissipation against the footprint's power rating; value at ± its tolerance; I²C pull-ups against the 3 mA a driver sinks",
+     "engine": "pinn",
+     "no_card": []
+    },
+    {
+     "group": "Capacitors",
+     "n": 57,
+     "refs": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C16",
+      "C17",
+      "C18",
+      "C19",
+      "C20",
+      "C21",
+      "C22",
+      "C23",
+      "C24",
+      "C25",
+      "C26",
+      "C27",
+      "C28",
+      "C29",
+      "C30",
+      "C31",
+      "C32",
+      "C33",
+      "C34",
+      "C35",
+      "C36",
+      "C37",
+      "C38",
+      "C39",
+      "C40"
+     ],
+     "laws": "voltage across it against the rating written in its value or a description field (none written: not read); a polarized capacitor's + below its − past the reverse voltage it takes",
+     "engine": "pinn",
+     "no_card": []
+    },
+    {
+     "group": "Regulators",
+     "n": 2,
+     "refs": [
+      "U4",
+      "U5"
+     ],
+     "laws": "input maximum, dropout headroom, enable pin; output against its rail's name, outputs tied together, enable left floating, output capacitance against the datasheet minimum, an enable that waits on another rail's power-good, a switching output straight into an amplifier's or converter's supply, a pulse-skipping converter whose set point another part moves, output ESR the part needs with only ceramics on its output (sheet)",
+     "engine": "pinn",
+     "no_card": []
+    },
+    {
+     "group": "Other ICs",
+     "n": 20,
+     "refs": [
+      "BT1",
+      "E1",
+      "E2",
+      "E3",
+      "E4",
+      "E5",
+      "E6",
+      "E7",
+      "E8",
+      "E9",
+      "E10",
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16",
+      "U1",
+      "U2",
+      "U3"
+     ],
+     "laws": "supply pins against the part number's rating (no part-number rating: not read); a split rail (+3.3VA beside +3.3V) nothing on a self-contained sheet drives (sheet); every digital edge as a boundary condition on each state: the high level against the receiver's V_IH (known input families) and against the receiving pin's input maximum on its own supply or FPGA bank (controller cards), the 30–70 % edge against the bus budget, a SAR input's settling, bus lines swapped or shorted (SDA / SCL, MOSI / MISO, SWDIO / SWCLK, D+ / D−, TX / RX, bridge phases A / B / C; sheet), an input driven by the very signal that brings up its own supply, an open-drain line nothing pulls up; each supply pin's dip under a load step and a switching spike (decoupling); an analog supply pin (AVDD, VDDA, AVCC) with no capacitor on its net (sheet)",
+     "engine": "pinn",
+     "no_card": []
+    }
+   ],
+   "unknown_parts": [],
+   "not_covered": [
+    "footprint and package",
+    "connector pin count",
+    "RF and signal integrity",
+    "thermal (junction temperature)",
+    "load-dependent dropout",
+    "two parts off at once",
+    "capacitor tolerance and DC bias"
+   ],
+   "amplifier_units": 0,
+   "regulators": 2
+  }
+ },
+ "items": [
+  {
+   "ref": "U4",
+   "law": "regulator_dropout",
+   "tier": "corner",
+   "engine": "pinn+nodal",
+   "nodal": {
+    "value": 3.3293,
+    "limit": 3.3507,
+    "unit": "V",
+    "at": "U4 · +3.7V",
+    "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.351 V (51 mV dropout at 5.1 mA)",
+    "sev": 0.02141,
+    "near": false,
+    "i_load": 0.0050779020755354
+   },
+   "pinn": {
+    "value": 3.33,
+    "limit": 3.3547,
+    "unit": "V",
+    "at": "U4 · +3.7V",
+    "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.355 V (55 mV dropout at 5.5 mA)",
+    "sev": 0.02475,
+    "near": false,
+    "i_load": 0.005499999920527142
+   },
+   "corners": [
+    "+3.7V at 3.33 V (−10 %)"
+   ],
+   "n_corners": 1,
+   "value": "LP2985-3.3",
+   "footprint": "SOT-23-5",
+   "cls": "ldo",
+   "lib_id": "Regulator_Linear:LP2985-3.3",
+   "worst": {
+    "value": 3.3293,
+    "limit": 3.3507,
+    "unit": "V",
+    "at": "U4 · +3.7V",
+    "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.351 V (51 mV dropout at 5.1 mA)",
+    "sev": 0.02141,
+    "near": false,
+    "i_load": 0.0050779020755354
+   },
+   "worst_at": "+3.7V at 3.33 V (−10 %)",
+   "near": false,
+   "fix": {
+    "kind": "replace",
+    "text": "an LDO with the same output whose dropout at 5.1 mA is under 29 mV (or a buck-boost for the input's full range)",
+    "needs": {
+     "dropout_max_v": 0.029,
+     "i_out_a": 0.0051
+    }
+   }
+  },
+  {
+   "ref": "U5",
+   "law": "regulator_dropout",
+   "tier": "corner",
+   "engine": "pinn+nodal",
+   "nodal": {
+    "value": 3.3293,
+    "limit": 3.5,
+    "unit": "V",
+    "at": "U5 · +3.7V",
+    "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.500 V (200 mV dropout)",
+    "sev": 0.17072,
+    "near": false,
+    "i_load": null
+   },
+   "pinn": {
+    "value": 3.33,
+    "limit": 3.5,
+    "unit": "V",
+    "at": "U5 · +3.7V",
+    "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.500 V (200 mV dropout)",
+    "sev": 0.17,
+    "near": false,
+    "i_load": null
+   },
+   "corners": [
+    "+3.7V at 3.33 V (−10 %)"
+   ],
+   "n_corners": 1,
+   "value": "TLV75533PDBV",
+   "footprint": "SOT-23-5",
+   "cls": "ldo",
+   "lib_id": "Regulator_Linear:TLV75533PDBV",
+   "worst": {
+    "value": 3.3293,
+    "limit": 3.5,
+    "unit": "V",
+    "at": "U5 · +3.7V",
+    "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.500 V (200 mV dropout)",
+    "sev": 0.17072,
+    "near": false,
+    "i_load": null
+   },
+   "worst_at": "+3.7V at 3.33 V (−10 %)",
+   "near": false,
+   "fix": {
+    "kind": "design",
+    "text": "the input comes within 29 mV of the output: no practical LDO holds it — a buck-boost, or a lower output voltage",
+    "needs": {}
+   }
+  }
+ ],
+ "rejected": [],
+ "predict": {
+  "n_states": 69,
+  "n_corners": 68,
+  "resistors": 32,
+  "supplies": 2,
+  "tol_supply": 0.1,
+  "tol_resistor": 0.05,
+  "steps": 416,
+  "threshold": "standard",
+  "ms": 1162,
+  "ms_per_state": 16.83,
+  "clean_err": 0.01,
+  "engine": "pinn"
+ },
+ "fields": {
+  "given": {},
+  "missing": {
+   "Voltage": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C19",
+    "C20",
+    "C21",
+    "C22",
+    "C23",
+    "C24",
+    "C25",
+    "C26",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C32",
+    "C33",
+    "C34",
+    "C35",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C45",
+    "C46",
+    "C47",
+    "C48",
+    "C49",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C54",
+    "C55",
+    "C56",
+    "C57"
+   ]
+  }
+ },
+ "seal": {
+  "n_states": 5,
+  "ms": 1327
+ },
+ "not_read": [
+  {
+   "net": "N$003",
+   "refs": [
+    "R1",
+    "U1"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$019",
+   "refs": [
+    "R12",
+    "U1"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$051",
+   "refs": [
+    "R14",
+    "U1"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$056",
+   "refs": [
+    "R18",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$002",
+   "refs": [
+    "R19",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$061",
+   "refs": [
+    "R2",
+    "U1"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$065",
+   "refs": [
+    "R20",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$010",
+   "refs": [
+    "R23",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$030",
+   "refs": [
+    "R24",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$001",
+   "refs": [
+    "R25",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$063",
+   "refs": [
+    "R29",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$036",
+   "refs": [
+    "R30",
+    "U2"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$005",
+   "refs": [
+    "R6",
+    "U1"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$012",
+   "refs": [
+    "R8",
+    "U1"
+   ],
+   "n": 2
+  },
+  {
+   "net": "N$016",
+   "refs": [
+    "R10"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$044",
+   "refs": [
+    "R11"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$040",
+   "refs": [
+    "R13"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$027",
+   "refs": [
+    "R15"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$028",
+   "refs": [
+    "R16"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$037",
+   "refs": [
+    "R17"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$032",
+   "refs": [
+    "R21"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$017",
+   "refs": [
+    "R22"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$045",
+   "refs": [
+    "R26"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$022",
+   "refs": [
+    "R27"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$043",
+   "refs": [
+    "R28"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$048",
+   "refs": [
+    "R3"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$008",
+   "refs": [
+    "R31"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$006",
+   "refs": [
+    "R32"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$049",
+   "refs": [
+    "R4"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$025",
+   "refs": [
+    "R5"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$034",
+   "refs": [
+    "R7"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$015",
+   "refs": [
+    "R9"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$021",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$026",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$031",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$039",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$041",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$042",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$053",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$055",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$057",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$071",
+   "refs": [
+    "U1"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$007",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$009",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$018",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$023",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$038",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$046",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$060",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  },
+  {
+   "net": "N$064",
+   "refs": [
+    "U2"
+   ],
+   "n": 1
+  }
+ ],
+ "no_card": [],
+ "unset_supplies": [],
+ "given": {
+  "+3.7V": 3.7
+ },
+ "firmware": {
+  "controllers": [
+   {
+    "ref": "U3",
+    "value": "ESP32-S3-DevKitC",
+    "family": "ESP32-S3",
+    "verified": true
+   }
+  ],
+  "source": null,
+  "phases": [
+   {
+    "name": "reset",
+    "pins": 0,
+    "set_nets": 5,
+    "regulators_off": [],
+    "unresolved": [],
+    "flags": 2,
+    "pinn_err_mV": 9.7
+   }
+  ],
+  "transitions": [],
+  "items": [
+   {
+    "ref": "U1",
+    "law": "input_floating",
+    "phase": "reset",
+    "phases": [
+     "reset"
+    ],
+    "engine": "pinn+nodal",
+    "text": "input ~{RESET} on RESET floats: U3.6 hiz; ~{PWDN} on PWDN floats: U3.7 hiz; START on START floats: U3.12 hiz; ~{CS} on CS_ADC1 floats: U3.16 hiz",
+    "where": "RESET",
+    "value": 0.0,
+    "limit": 0.0,
+    "fix": "a pull resistor to the inactive level, so the input is defined until the code drives the pin",
+    "value_part": "ADS1298xPAG",
+    "cls": "adc_dac"
+   },
+   {
+    "ref": "U2",
+    "law": "input_floating",
+    "phase": "reset",
+    "phases": [
+     "reset"
+    ],
+    "engine": "pinn+nodal",
+    "text": "input ~{RESET} on RESET floats: U3.6 hiz; ~{PWDN} on PWDN floats: U3.7 hiz; START on START floats: U3.12 hiz; ~{CS} on CS_ADC2 floats: U3.20 hiz",
+    "where": "RESET",
+    "value": 0.0,
+    "limit": 0.0,
+    "fix": "a pull resistor to the inactive level, so the input is defined until the code drives the pin",
+    "value_part": "ADS1298xPAG",
+    "cls": "adc_dac"
+   }
+  ],
+  "rejected": [],
+  "ms": 650,
+  "engine": {
+   "engine": "pinn"
+  },
+  "rails_dropped": [],
+  "verdict": {
+   "kind": "flags",
+   "text": "2 parts flagged: 2 at reset. Without the firmware, only the state before any code runs is read."
+  }
+ },
+ "sequence": [
+  {
+   "run": "all together",
+   "direction": "up",
+   "attempts": 385,
+   "reached_ms": 6.566,
+   "settled": true,
+   "holds": [
+    {
+     "ref": "U2",
+     "pin": "~{RESET}",
+     "hold_ms": null,
+     "min_ms": null,
+     "recommended_ms": null,
+     "settled": true
+    },
+    {
+     "ref": "U1",
+     "pin": "~{RESET}",
+     "hold_ms": null,
+     "min_ms": null,
+     "recommended_ms": null,
+     "settled": true
+    }
+   ]
+  },
+  {
+   "run": "power-down",
+   "direction": "down",
+   "attempts": 1995,
+   "reached_ms": 87.066,
+   "settled": true,
+   "holds": []
+  }
+ ],
+ "ms": 4462,
+ "verdict": {
+  "kind": "flags",
+  "text": "2 parts flagged: 0 laws broken as drawn, 2 only at a tolerance corner."
+ },
+ "_seconds": 5.7
+}

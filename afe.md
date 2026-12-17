@@ -35,7 +35,7 @@ rejection (CMRR) and the proposed active electrodes.
 
 | Topic | Decision | Why (details in section) |
 |---|---|---|
-| Electrode material for the product | **316L stainless steel, CNC-turned** dome | Proven in a cleared reusable EMG product. Cheapest at our volume. No material-cost problem (§5) |
+| Electrode material for the product | **316L stainless steel, CNC-turned** dome | Used in two FDA-cleared reusable EMG electrodes (Coapt, §5.14). Cheapest at our volume. No material-cost problem (§5). **No published sEMG measurement of bare 316L exists**, so our own A/B test has to confirm it (§5.16) |
 | Lab reference electrode | Sintered Ag/AgCl discs (a few, bought retail) | Best-behaved electrochemically. A known baseline to compare against (§5) |
 | Rejected for now | Solid silver (metal alone > $1/electrode); MIM (tooling cost); sintered Ag/AgCl for production (10–40× over budget) | §5.4 |
 | Right-leg drive (RLD) | **Will be connected.** Designed assuming only 20 dB of loop gain | §7.3 |
@@ -220,6 +220,18 @@ from the interface).
   inputs and drives the body (through one extra electrode) with the inverted version. This pushes the hum
   on the body down by the **loop gain**. Details in §7.3.
 
+### 4.9 Notation and symbols used in this document
+| Symbol | Meaning | Example |
+|---|---|---|
+| **Ø** | **Diameter** (drawing symbol, ISO 129 / ASME Y14.5). It is not the letter ø or the empty-set sign ∅, though they look alike | **Ø6 × 4 mm** = a round part 6 mm across and 4 mm tall |
+| a × b (no Ø) | A rectangle or square, width × length (× height) | 6 × 6 × 4 mm = a square head 6 mm by 6 mm, 4 mm tall |
+| R | Radius | "dome R9" = a spherical dome with a 9 mm radius |
+| M2 × 0.4 | Metric thread: 2 mm outer diameter, 0.4 mm between threads (pitch) | The electrode's stud |
+| Ra | Average surface roughness, in µm. Smaller is smoother | Ra ≤ 0.8 µm ≈ a fine machined finish |
+| ∥ | "In parallel with" | 51 kΩ ∥ 47 nF |
+| ga | Sheet gauge. A bigger number is thinner | 24 ga ≈ 0.6 mm |
+| ≈, ≤, ≥ | About, at most, at least | |
+
 ---
 
 ## 5. Electrodes: materials, comparison and decision
@@ -242,10 +254,20 @@ from the interface).
   - A 2024 *Scientific Reports* ECG study found stainless steel had the highest SNR at rest
     (platinum was best during movement).
   - Neither was an sEMG study.
-- **sEMG specifically:** Rodrigues et al. 2020 compared 16 mm 316 stainless discs with gel
-  Ag/AgCl on the biceps. Stainless impedance was "of the same order of magnitude" as Ag/AgCl, and signal
-  quality was close (median SNR at 20 % effort: Ag/AgCl 19.2 dB vs 18.3 dB for Ti-coated
-  stainless). Recordings were short (10 s), and DC offset was not reported.
+- **sEMG specifically:** Rodrigues et al. 2020 compared Ø16 mm 316 stainless discs **coated with a
+  sputtered titanium film** against gel Ag/AgCl on the biceps. **Every stainless electrode in the study
+  was Ti-coated; bare stainless was not tested.** The Ti-coated discs' impedance was "of the same order
+  of magnitude" as Ag/AgCl, and signal quality was close (median SNR at 20 % effort: Ag/AgCl 19.2 dB vs
+  18.3 dB for the 60° zigzag Ti film; from a summary of the table, verify). Recordings were short (10 s),
+  and DC offset was not reported. So this paper supports Ti-coated 316 (§5.15), not bare 316L.
+- **Titanium vs stainless, bare metals:** Goyal et al. 2022 compared solid grade 2 titanium with 304
+  stainless (not 316L) on 10 people. Ti had lower skin impedance at 10 Hz (2.06 vs 2.68 MΩ·cm²,
+  p = 0.032) and less low-frequency noise in ECG. The difference was significant only for the drier-skin
+  half of the subjects. ECG, not sEMG.
+- **Bare stainless in a working sEMG product:** the Myo armband used "8 medical grade stainless steel"
+  dry electrodes. In the Ninapro DB5 comparison (Pizzolato et al. 2017), two Myo armbands gave hand-gesture
+  classification "comparable" to the Delsys Trigno and Cometa research systems (§5.16). The steel grade
+  isn't stated.
 - **Area matters more than metal.** Huigen et al. 2002 found electrode noise ∝ 1/√area. That was
   with gel; applying it to dry electrodes is our extrapolation.
 - **Pressure and settling time** strongly affect dry-electrode impedance (Kusche et al.,
@@ -255,14 +277,14 @@ from the interface).
 
 ### 5.3 Comparison of candidate materials
 
-| | 316L stainless | Sintered Ag/AgCl | Fine silver (99.9 %) | Gold-plated (current) |
-|---|---|---|---|---|
-| Signal quality, dry | Close to gel Ag/AgCl in one sEMG study | Best in theory (non-polarizable) | Good: used by Delsys Trigno research sensors | OK, but polarizable |
-| Offset / motion stability | Worse (polarizable) | Best | Middle *(est.)* | Worse |
-| 2-year durability | Strong precedent (Coapt FDA-cleared reusable 316L dome) | Unknown. Brittle, porous, AgCl depletes *(est.)* | Unknown. Soft, tarnishes | Plating wears; nickel pores corrode |
-| Skin safety | Very low nickel release if low-sulfur (316L/304/430 all < 0.03 µg/cm²/week vs the EU limit of 0.5) | Fine | Silver allergy exists (Delsys warns) | Nickel exposure if worn |
-| Cost per electrode | Material ≈ $0.03; machining needs a quote | $11–42 retail; volume needs a quote | Metal alone $1.9–2.4 at spot | — |
-| Verdict | **Product** | **Lab reference** | Too expensive solid | Replace |
+| | 316L stainless | 316L + Ti film (PVD) | Sintered Ag/AgCl | Fine silver (99.9 %) | Gold-plated (current) |
+|---|---|---|---|---|---|
+| Signal quality, dry | No published sEMG data for bare 316L. Bare stainless works in the Myo armband (§5.16); slightly worse than Ti in one ECG study (Goyal 2022) | Close to gel Ag/AgCl in one sEMG study (Rodrigues 2020) | Best in theory (non-polarizable) | Good: used by Delsys Trigno research sensors | OK, but polarizable |
+| Offset / motion stability | Worse (polarizable) | Unknown; Ti is also polarizable *(est.)* | Best | Middle *(est.)* | Worse |
+| 2-year durability | Strong precedent (two Coapt FDA-cleared reusable 316L domes, §5.14) | **Unknown.** Thin film can wear through to steel; no adhesion or wear data in Rodrigues | Unknown. Brittle, porous, AgCl depletes *(est.)* | Unknown. Soft, tarnishes | Plating wears; nickel pores corrode |
+| Skin safety | Very low nickel release if low-sulfur (316L/304/430 all < 0.03 µg/cm²/week vs the EU limit of 0.5) | Nickel-free surface while intact. New patient-contact material, so Coapt's biocompatibility precedent no longer applies | Fine | Silver allergy exists (Delsys warns) | Nickel exposure if worn |
+| Cost per electrode | Material ≈ $0.03; machining needs a quote | 316L part + coating: a $25 shop minimum up to quote-only; per part probably cents at volume *(est.)* (§5.15) | $11–42 retail; volume needs a quote | Metal alone $1.9–2.4 at spot | — |
+| Verdict | **Product** | **Option if tests show Ti helps** — but solid Ti is likely the better way to get a Ti surface (§5.15) | **Lab reference** | Too expensive solid | Replace |
 
 ### 5.4 Cost arithmetic (why silver and MIM are out)
 - **Silver** at ≈ $49.5/troy oz ≈ $1.59/g (Nov 2026):
@@ -292,7 +314,8 @@ It isn't ruled out. In order of how solid the evidence is:
 2. **Its advantage on dry skin is thin.** Its strength is a stable interface with *gel*. On dry
    skin, the skin itself dominates, and the head-to-head evidence is mixed (§5.2).
 3. **Durability is unknown** (brittle, porous, AgCl gets used up) *(est.)*.
-4. **Precedent:** commercial reusable dry EMG products use 316L (Coapt) or silver (Delsys).
+4. **Precedent:** commercial reusable dry EMG products use 316L (Coapt, §5.14), unspecified stainless
+   (Myo armband), pure titanium (Ottobock 13E200 myoelectric electrode) or silver (Delsys).
 
 If a quote comes in near budget **and** our tests show clearly less motion artifact than 316L, choose
 Ag/AgCl.
@@ -308,7 +331,7 @@ Ag/AgCl.
 - **Material certificates** for every lot. Specify 316L in writing. **Never accept 303**, the
   free-machining grade with high sulfur and worse corrosion and nickel behaviour.
 - **Surface finish:** passivated or electropolished. Finish changes nickel release even for the
-  same alloy.
+  same alloy. Parts are **not** passivated unless the drawing asks for it (§5.12).
 - **Pogo-pin mechanism life:** sweat getting into the barrel and the spring's cycle rating can
   limit life as much as the contact surface does.
 
@@ -317,12 +340,12 @@ Files are in `electrode-characteristics/316L-dome-electrode/`.
 
 | Feature | Value | Reason |
 |---|---|---|
-| Head | Ø6.0 × 4.0 mm | Round is cheaper to turn than square and has no corners |
+| Head | Ø6.0 × 4.0 mm (Ø = diameter, §4.9) | Round is cheaper to turn than square and has no corners. A 6 × 6 mm square is a valid alternative with 27 % more face area (§5.13) |
 | Top | Spherical dome, radius 9 mm (center rises 0.51 mm) | Pushes into the skin with even pressure |
 | Edge | 0.5 mm round | Comfort |
 | Back | M2 × 0.4 stud, 4 mm, thread runout ≤ 0.8 mm allowed | Stainless doesn't solder with normal flux, so it mounts mechanically |
 | Material | 316L with mill certificate; implant-grade (ASTM F138) optional | §5.6 |
-| Finish | Passivated or electropolished, skin face Ra ≤ 0.8 µm | §5.6 |
+| Finish | Passivated or electropolished, skin face Ra ≤ 0.8 µm | §5.6. Recommended wording for the drawing in §5.12 |
 | Tolerance | ±0.1 mm general | Tighter costs more |
 
 **Size limits:**
@@ -331,14 +354,15 @@ Files are in `electrode-characteristics/316L-dome-electrode/`.
 - **Pitch limits width:** pitch = circumference ÷ electrodes per ring. On a 160 mm wrist, 16 per
   ring gives a 10 mm pitch (Ø8 fits); 32 per ring gives 5 mm (only about Ø4 fits).
 - **Bigger is quieter:** if Huigen's √area rule carries over to dry electrodes, Ø8 would be about
-  25 % quieter than Ø6.
+  25 % quieter than Ø6, and a 6 × 6 mm square about 11 % quieter (§5.13).
 - **Fit problem:** a Ø6 head **does not fit** the existing sleeve bores (3.2 / 4.8 mm). The head
   diameter and stud are one-line changes in `make_electrode.py` (§13).
 
 ### 5.8 Expected mismatch between two 316L electrodes
 I found no published measurement of dry-electrode mismatch. This is reasoning only:
-- **From area:** 16 mm stainless discs are about 10 kΩ at higher frequency (Rodrigues 2020). Our
-  Ø6 dome has ≥ 7× less face area, and less still in actual contact, so expect **tens to hundreds of kΩ
+- **From area:** Ø16 mm Ti-coated stainless discs were the same order as gel Ag/AgCl, about 10 kΩ at
+  higher frequency (Rodrigues 2020; bare steel wasn't measured, and Goyal 2022 suggests bare stainless is
+  somewhat higher than Ti). Our Ø6 dome has ≥ 7× less face area, and less still in actual contact, so expect **tens to hundreds of kΩ
   per electrode at 60 Hz**, highest in the first minutes.
 - **Mismatch** is driven mostly by skin and pressure, not metal. Plan for **ΔZ ≈ 20–50 % of |Z|**,
   and worse if an electrode sits poorly *(est.)*.
@@ -449,7 +473,9 @@ Quote status is tracked in `electrode-characteristics/quote_requests.md`.
 
 | Material | Paper | Size | DC offset | Skin–electrode impedance | Polarization / drift over time | Other notes | Evidence |
 |---|---|---|---|---|---|---|---|
-| 316 stainless, bare and Ti-film-coated; vs gel Ag/AgCl | Rodrigues et al. 2020, *Materials* 13:2135 | Ø16 mm discs, 1.0 mm thick | NR | "Same order of magnitude" as the gel Ag/AgCl reference, which tended to about 10 kΩ at higher frequency (measured 10–1000 Hz) | NR (recordings only 10 s) | **sEMG**, biceps. Median SNR at 20 % effort: Ag/AgCl 19.2 dB vs Ti-coated stainless 18.3 dB (from a summary of the table; verify). The authors note stainless is common in consumer dry electrodes | Full text (partly) |
+| 316 stainless **with a sputtered Ti film only** (0° and 60° zigzag films; **no bare-steel electrode tested**); vs gel Ag/AgCl | Rodrigues et al. 2020, *Materials* 13:2135 | Ø16 mm discs, 1.0 mm thick | NR | Ti-coated discs: "same order of magnitude" as the gel Ag/AgCl reference, which tended to about 10 kΩ at higher frequency (measured 10–1000 Hz). No difference between the two film types | NR (recordings only 10 s) | **sEMG**, biceps, 20 subjects, 20 % and 40 % effort. Median SNR at 20 %: Ag/AgCl 19.2 dB vs Ti-coated stainless (60°) 18.3 dB; at 40 %: 22.8 vs 20.7 dB (from a summary of the table; verify). Zigzag films gave higher SNR than plain films. One reusable set was used on all volunteers | Full text (methods); results from a summary |
+| Solid 304 stainless vs solid grade 2 titanium | Goyal, Borkholder, Day 2022, *Sensors* 22:8510 | 9 cm² sheet (impedance); 6 and 90 cm² (ECG) | NR | Thigh, 10 Hz: **SS 2.68 vs Ti 2.06 MΩ·cm²** (p = 0.032, 10 subjects). Phantom: SS 2.40 vs Ti 1.70 MΩ·cm² | NR | ECG. More low-frequency (1–40 Hz) noise on SS. Ti better mainly for drier skin (post-hoc split, 5 vs 5). 6 cm² dry electrodes gave no usable ECG in 7 of 10 subjects. 304, not 316L | Full text |
+| Myo armband, "medical grade stainless steel" dry electrodes (8 channels) | Pizzolato et al. 2017, *PLoS One* 12:e0186132 (Ninapro DB5) | NR | NR | NR | NR | **sEMG gesture classification**, 41 movements, 10 subjects. Two Myos gave results "comparable" to Delsys Trigno and Cometa. Myo samples at 200 Hz, 8-bit, with its own built-in amplifiers. Grade not stated | Full text (methods); results from a summary |
 | Stainless steel (plus platinum, silver, conductive polymer, fabrics) | *Sci. Rep.* 2024, "ECG signal quality in intermittent long-term dry electrode recordings with controlled motion artifacts" | NR | NR | Stainless had the **lowest impedance of the solid materials after 10 min** | NR | ECG. Stainless gave the **best SNR at rest**; platinum was best during movement, stainless second | Abstract |
 | Stainless steel (vs disposable wet electrodes) | "The electrical characteristics of some commercial ECG electrodes" (PubMed 621452) | NR | Wet electrodes: median 0.5–4 mV | Wet electrodes: median 1.5–3.25 kΩ | **100 nA DC through stainless → about 0.5 V of polarization in about 25 min** | Classic evidence that stainless polarizes badly under DC current | Abstract |
 | Stainless steel, silver, dry AgCl, polyurethane | EMBC 2017, "Performance assessment of dry electrodes for wearable long term cardiac rhythm monitoring: skin-electrode impedance spectroscopy" | NR | NR | **500 kΩ – 1 MΩ** across 1–100 Hz for all four dry types | NR | ECG. Conclusions favoured dry AgCl for trace quality | Abstract |
@@ -492,8 +518,408 @@ Quote status is tracked in `electrode-characteristics/quote_requests.md`.
    - keep any DC current through them to picoamps (buffer bias current is fine, §9.4);
    - prefer AC or firmware-based lead-off detection.
 5. **Dry impedance on skin is typically 0.5–6 MΩ at 10 Hz and falls with frequency, area and settling
-   time.** Large stainless discs (16 mm) can approach gel levels. This supports the 100 Hz impedance
+   time.** Large Ti-coated stainless discs (16 mm) can approach gel levels; bare stainless has not been
+   measured that way. This supports the 100 Hz impedance
    spec in §3 and the active-electrode plan in §9.
+
+### 5.11 Keeping 316L polarization low, and depolarizing an electrode (2026-11-18)
+316L is polarizable (§4.3), and nothing will make it behave like Ag/AgCl. Polarization shows up
+in three ways, and each has its own fix:
+
+| Symptom | Cause | Main fix |
+|---|---|---|
+| **DC offset** between the two electrodes of a pair | The two surfaces aren't identical, so their half-cell potentials differ | Make every electrode's surface the same (items 2–4 below) |
+| **Slow drift** of that offset over minutes to hours | The passive film and the sweat layer under the electrode are still changing | Condition the electrodes and let them settle (items 4, 6) |
+| **Motion artifact** (sudden jumps) | Movement disturbs the charge layer at the surface and the skin under it | Stable contact pressure and more area (items 5, 7) |
+| **Large polarization (hundreds of mV)** | DC current forced through the electrode | Never push DC current through it (item 1) |
+
+**Why 316L can't be "depolarized" for good.** Ag/AgCl has a reversible reaction (Ag ⇌ AgCl + e⁻),
+so charge crosses its surface easily and its potential stays put. 316L is covered by a thin chromium-oxide
+**passive film**, which is what makes it corrosion-resistant. Charge can barely cross that film, so it piles
+up at the surface like on a capacitor, and the voltage moves whenever current flows, the electrode moves, or
+the sweat changes. No coating or treatment gives steel a reversible reaction, so the goal is to **avoid
+polarizing it**, **drain any charge that builds up**, and **filter out what's left**.
+
+#### How polarizable 316L is: numbers
+
+| Quantity | 316L / stainless | Ag/AgCl | Source / evidence |
+|---|---|---|---|
+| Charge-transfer resistance in salt water (how hard it is for charge to cross the metal surface) | **3.2–51 kΩ·cm²**, falling with immersion time | Sintered: **≤ 25 Ω·cm²** at 10 Hz | 316L: injection-molded 316L in 3 % NaCl (full text not read). Ag/AgCl: BESDATA (vendor). **316L ≈ 130–2,000× more polarizable** |
+| Surface (double-layer) capacitance in salt water | **19.6–31.6 µF/cm²** | — | Same 316L study |
+| On skin, dry, fitted to the R_s + R_d ∥ C_d model of §4.2 | Ø14.2 mm stainless disc: R_d **3.29 MΩ**, C_d **4.9 nF** (time constant 16 ms, corner ≈ 10 Hz) | Ø1 cm **gel** Ag/AgCl: R_d **216 kΩ**, C_d **18.9 nF** (4 ms, ≈ 39 Hz) | Albulbul 2016 (full text): forearm, 5 subjects, no skin prep. Stainless R_d about 15× higher. The paper's per-area columns are internally inconsistent, so use the raw values |
+| DC current → polarization | **100 nA → ≈ 0.5 V in ≈ 25 min** (acts like ≈ 5 MΩ) | — | PubMed 621452 (abstract) |
+| Offset stability and drift | Stainless: "substantially higher low-frequency noise and OCP drift rate" (no values in the abstract) | Sintered: ≈ 150–180 µV offset, **≈ 25 µV/h** drift in saline | Alves et al. 2026, *Coatings* 16:781 (abstract); Harvard Apparatus / Cortech / BESDATA (vendor) |
+| Temperature | Polarization resistance at 40 °C ≈ half its 20 °C value (0.9 % NaCl) | — | Hunedoara 2015 (abstract) |
+
+**What that means for our Ø6 mm dome on skin** *(model)*. Scaling the Albulbul stainless values by area
+(0.283 cm² vs 1.58 cm²) gives about **18 MΩ ∥ 0.9 nF** (the same 16 ms time constant). Below about 10 Hz the
+electrode looks mostly resistive, so a DC current I produces a steady offset of about I × 18 MΩ:
+
+| DC current source in our system | Current | Steady offset on one electrode *(model)* |
+|---|---|---|
+| Active-electrode op-amp bias (§9.3) | 5 pA | **0.09 mV**: harmless |
+| ADS1298 input bias, typical / max (0–70 °C) | 200 pA / 1 nA | **3.7 / 18 mV**: tolerable |
+| ADS1298 DC lead-off, lowest setting | 6 nA | **110 mV** |
+| ADS1298 DC lead-off, highest setting | 24 nA | **440 mV**: beyond the **±400 mV** input range at gain 6 |
+
+Treat these as order-of-magnitude. Skin, sweat and contact pressure change R_d by large factors. They are
+the quantitative reason for item 1 below.
+
+**Design and handling measures, roughly in order of importance:**
+1. **No DC current through the electrodes.** 100 nA of DC polarized stainless by about 0.5 V in
+   25 minutes (§5.10A). Keep electrode currents at picoamps:
+   - no DC lead-off (6–24 nA) and no pull-up lead-off;
+   - the ADS1298's **AC lead-off** has no net DC, but its frequency is f_DR/4 (datasheet §9.3.1.7.4.2),
+     which is 250 Hz at 1 kSPS, **inside the sEMG band**. Usable only at ≥ 4 kSPS (1 kHz excitation) with
+     a digital filter. With active electrodes, lead-off is done in firmware anyway (§9.6);
+   - for impedance tests, ≤ 50 mV AC test level and DC bias off (§10.1).
+2. **Make every electrode's surface the same.** Same alloy lot (one mill certificate), same machining
+   run, same finish batch. Electropolishing gives the most uniform surface (§5.12). Build each pair from
+   electrodes of the same batch.
+3. **One metal everywhere, and seal the back.** All 33 electrodes are 316L, and no other metal touches sweat
+   (§5.6). Two metals in sweat form a battery: that's a fixed offset plus corrosion.
+4. **Condition (pre-age) new electrodes before first use** *(est., common practice for Ag/AgCl, untested
+   on our 316L)*:
+   1. after finishing, tie all electrodes of a batch together with a bare 316L or titanium wire, so they
+      are electrically shorted;
+   2. soak them together for **24 h** in 0.9 % saline (9 g NaCl per litre of distilled water) or artificial
+      sweat (EN 1811 recipe);
+   3. rinse in distilled water, dry, and **store shorted together**;
+   4. check: pair offset measured in saline should fall to a few mV. Compare conditioned and unconditioned
+      pairs in the §10.1 offset test to see whether this step is worth keeping.
+   
+   Why it should help: shorting makes all surfaces reach the same potential while their passive films
+   finish forming, so they start out matched. For Ag/AgCl, storing electrodes in 0.9 % NaCl **with their
+   leads shorted** gave the lowest offsets and best stability (Tassinary et al. 1990). Applying this to 316L
+   is our extrapolation. Corrosion studies also let 316L settle for about 1 h at open circuit before
+   measuring, because the passive film keeps changing at first.
+5. **Stable mechanics.** A constant spring force, a dome that presses slightly into the skin, and a snug
+   strap. A thesis on dry-electrode motion artifact (Cömert, Tampere) found that **trapping the skin under the
+   electrode** reduces artifact, and that **mounting force affects it**. Equal force on all electrodes also
+   reduces mismatch (§5.8).
+6. **Let it settle.** Dry electrodes are noisiest in the first minutes. Searle & Kirkup found dry electrodes
+   worse than gel at the start of a trial but 8.2 dB better by the end. Plan a 2–5 min settle before
+   calibration.
+7. **More area** *(est.)*. A larger surface has a larger double-layer capacitance, so the same disturbance
+   of charge gives a smaller voltage jump (ΔV = ΔQ / C). Another argument for the square head (§5.13).
+8. **Keep cleaning consistent.** Mild soap, water, rinse, air dry. **No bleach or chlorine cleaners**
+   (chlorides pit stainless) and no abrasive pads (they scratch away the passive film unevenly).
+9. **Let the electronics tolerate what remains.** The input is DC-coupled with a ±400 mV range at gain 6
+   (§4.3), so offsets of tens of mV are fine. A 20 Hz digital high-pass removes the slow drift and most
+   motion artifact: De Luca et al. 2010 recommend a Butterworth high-pass with a **20 Hz corner** for sEMG,
+   and Noraxon suggests raising it to **30–50 Hz** for high-motion tasks, at some cost to low-level muscle
+   signal. The active-electrode op-amp must have rail-to-rail input, and RLD must hold the body at
+   mid-supply (§9.4).
+10. **Coatings (not for V1).** TiN, iridium oxide or PEDOT coatings lower polarization a lot, but a coating's
+    2-year wear on skin is the risk. Coapt's cleared products use bare 316L. Revisit only if tests show bare
+    316L is not good enough. The titanium-film option, its cost and what it takes are in §5.15.
+11. **Optional in-circuit discharge ("baseline restore") switch** *(est., not yet designed)*. A low-leakage
+    analog switch across each pair's inputs, or from each input to the RLD reference, briefly closed at power-up
+    or after a channel saturates. It drains charge that has built up on the electrodes and re-centres the
+    baseline, the same idea stimulator circuits use when they short electrodes between pulses. Requirements:
+    - the switch's off-state leakage must stay at picoamps (it adds DC current, see the table above);
+    - its off-capacitance counts against the common-mode capacitance budget (§7.4);
+    - close it only while not recording.
+
+    Decide after the §10.1 offset and drift tests show whether slow baseline recovery is actually a problem.
+
+**Depolarizing an electrode that is already polarized** (e.g., after DC lead-off, a 1 V LCR test, or
+when one electrode reads a much larger offset than the rest) *(est.)*:
+1. Disconnect it from the circuit.
+2. Short it to its partner (or to the whole batch) and soak them together in 0.9 % saline for 30 min to a
+   few hours, until the pair offset in saline is a few mV.
+3. Rinse in distilled water and dry.
+4. If the surface is scratched, stained or rusty, clean and **re-passivate** it (§5.12) first, then
+   condition it again.
+
+Don't try to "cancel" polarization by passing a reverse current. It's hard to get right and easily
+leaves the electrode worse than before.
+
+### 5.12 Surface finish: is 316L passivated or electropolished, and how to make it so (2026-11-18)
+**Short answer: not unless we ask for it.**
+- All stainless steel forms a thin chromium-oxide film in air by itself. That's not the same as being
+  **passivated**. Machining smears free iron from the tools into the surface and exposes sulfide inclusions,
+  and cutting oil stays behind. That surface can show rust spots, releases more nickel, and varies from
+  part to part, which is exactly what we don't want for matched half-cell potentials (§5.11).
+- **Rod as bought** is "cold finished, annealed" (e.g., the Speedy Metals listing in §15). It's not passivated.
+- **CNC services** deliver parts as-machined unless a finish is selected. Xometry lists both passivation
+  and electropolishing for stainless; confirm in the quote.
+- Our drawing currently says "passivated **or** electropolished". Unless we name one and its standard, the
+  shop chooses, or does nothing.
+
+**The two treatments**
+
+| | Passivation (chemical) | Electropolishing (electrochemical) |
+|---|---|---|
+| What it does | An acid bath dissolves free iron from the surface and lets a chromium-rich oxide film form | The part is the anode in an acid bath. Current dissolves a thin surface layer, peaks first. It passivates at the same time |
+| Standard | **ASTM A967** (methods Citric 1–5, Nitric 1–5), ASTM A380, AMS 2700 | **ASTM B912** (passivation by electropolishing) |
+| Dimensions | No change | Removes a few to ~25 µm *(typical, confirm with the finisher)*. Fine M2 threads can loosen: a uniform removal t shrinks the thread's pitch diameter by about 4t |
+| Roughness (Ra) | Unchanged. Burrs stay | Smoother, burrs and embedded particles removed |
+| Uniformity between parts | Good | Best (removes the machined skin itself) |
+| Cr/Fe ratio at the surface | Raised above bulk (bulk ≈ 0.25). One vendor says chemical passivation exceeds 1.0 | Raised. Sources disagree on whether it beats chemical passivation |
+| DIY? | **Yes**, with citric acid (below) | Possible, but uses hot concentrated phosphoric/sulfuric acid and a high-current supply. Outsource |
+| Cost | Cents per part in batches *(est.)* | More than passivation; quote needed |
+
+**Recommendation**
+- **Prototypes:** passivate them ourselves with citric acid (below).
+- **Production:** electropolish per ASTM B912, optionally followed by citric passivation per ASTM A967
+  (electropolishing comes first). Mask the M2 stud or ask the finisher to limit removal on it.
+
+**Wording for the drawing and purchase order** (replaces "passivated or electropolished"):
+> MATERIAL: 316L stainless (UNS S31603), bar per ASTM A276, mill certificate required. 303 not acceptable.
+> FINISH: Electropolish per ASTM B912. Skin face Ra ≤ 0.8 µm after finishing. Protect M2 thread from
+> electropolishing, or gauge thread after finishing. Supply a certificate of conformance.
+> ALTERNATE FINISH (prototypes): Passivate per ASTM A967, Citric 2, verified by the high-humidity test.
+
+**DIY citric-acid passivation (follows ASTM A967 Citric 2 / Citric 3)**
+
+*You need:* a glass or polypropylene beaker, a hot plate with a thermometer (or a sous-vide water bath),
+citric acid powder, distilled water, a plastic basket or nylon thread to hold the parts, plastic tweezers,
+nitrile gloves and safety glasses. An ultrasonic cleaner helps. About $50–150 in total *(est.)*, and the
+per-part cost is effectively zero.
+
+1. **Finish all machining, deburring and polishing first.** Any abrasion after passivation removes it at that spot.
+2. **Degrease:** warm water with lab detergent (e.g., Alconox), 10 min, ultrasonic if available. Rinse in
+   distilled water. *Water-break test:* water should sheet evenly over the part without beading. If it beads,
+   clean again.
+3. **Make the bath:** 4–10 % citric acid by weight. 70 g per litre of distilled water (7 %) is a good middle.
+4. **Immerse,** with the parts not touching each other:
+   - **Citric 2:** 49–60 °C for **at least 10 min** (we suggest 20–30 min);
+   - or **Citric 3:** 21–49 °C for **at least 20 min**. Room temperature works, so no heater is needed. Use 30–60 min.
+5. **Rinse straight away** in distilled water, twice. Don't let the acid dry on the parts.
+6. **Dry,** then leave them in clean air for about 24 h before use *(est.)* so the film finishes forming.
+7. **From here on, handle with gloves and plastic tweezers only.** Steel tweezers or tools put free iron
+   back on the surface.
+8. **Verify one or two parts per batch** (ASTM A967 tests):
+   - *water immersion:* 1 h in distilled water, then 1 h drying in air, repeated for 24 h, and no rust spots;
+   - or *high humidity:* 24 h at 35 °C and 95 % relative humidity, and no rust.
+9. Then condition the batch as in §5.11 item 4.
+
+Citric acid is mild, but wear glasses and gloves. Don't try DIY nitric-acid passivation.
+
+### 5.13 Why round, and the 6 × 6 mm square option (2026-11-18)
+**Why the draft is round:** it's turned from round rod in one lathe setup, it has no corners to dig into
+the skin, it doesn't care which way it is rotated when screwed onto its M2 stud, and its dome presses evenly
+all round.
+
+**Is 6 × 6 mm valid? Yes.**
+- **SENIAM:** 6 mm along the fibers is ≤ 10 mm. Even the diagonal (8.5 mm) is under 10 mm.
+- **Pitch:** a 6 mm square is exactly as wide as Ø6, so it fits wherever Ø6 fits. At 16 per ring on a
+  160 mm wrist (10 mm pitch), the gap between neighbours is 4 mm, and with a square that gap is even along the whole
+  edge. At 32 per ring (5 mm pitch) neither fits.
+- **Wrist curvature:** across 6 mm on a 160 mm wrist (radius 25.5 mm), the skin curves away by only
+  0.18 mm, so the dome takes care of it.
+- **It doesn't fit the current 3.2 / 4.8 mm sleeve bores either** (same as Ø6, §13).
+
+**The main gain: 27 % more face area for the same width.** A square fills the space between neighbours that
+a circle leaves empty.
+
+| Head | Face area | Area vs Ø6 | Impedance (∝ 1/area) | Noise (∝ 1/√area, Huigen) |
+|---|---|---|---|---|
+| Ø6 (current draft) | 28.3 mm² | 1.00 | 1.00 | 1.00 |
+| **6 × 6 mm square** | **36.0 mm²** (35.8 with 0.5 mm corner radii) | **1.27** | **0.79 (−21 %)** | **0.89 (−11 %)** |
+| 1/4" square bar as-is (6.35 × 6.35 mm) | 40.3 mm² | 1.43 | 0.70 | 0.84 |
+| Ø8 | 50.3 mm² | 1.78 | 0.56 | 0.75 |
+| 8 × 8 mm square | 64.0 mm² | 2.26 | 0.44 | 0.66 |
+
+The fair comparison is **at equal width**: 6 × 6 beats Ø6, and 8 × 8 beats Ø8, by the same 27 %. If the pitch
+allows 8 mm, Ø8 still has more area than a 6 mm square. The impedance and noise columns are *(model)*:
+they assume the whole face touches the skin and that Huigen's gel rule carries over to dry contact.
+
+**The catch: with the current R9 dome, the square's corners don't touch the skin.** A dome drops away from its
+centre with distance r as R − √(R² − r²) *(model, geometry only)*:
+
+| Head and dome | Drop at the edge midpoint (r = 3 mm) | Drop at the corner (r = 4.24 mm) | Skin must be pressed in by... |
+|---|---|---|---|
+| Ø6, R9 dome (draft) | 0.51 mm | — | 0.51 mm for full contact |
+| 6 × 6, R9 dome | 0.51 mm | **1.06 mm** | 1.06 mm for the corners to touch |
+| **6 × 6, R18 dome** | 0.25 mm | **0.51 mm** | 0.51 mm, the same as the Ø6 draft |
+
+Under light pressure the contact patch of a dome is roughly a circle of radius √(2·R·depth), whatever the
+outline. With R9 at 0.3 mm depth, that's a Ø4.6 mm patch (17 mm²) for *both* shapes. So **a square head only
+pays off with a flatter dome, about R18**, which gives it the same 0.51 mm corner drop the Ø6 has at its edge.
+
+**Recalculating with the 6 × 6 mm square (R18 dome, full contact)**
+
+*Expected impedance (§5.8 redone).* The 16 mm Ti-coated discs in Rodrigues 2020 (201 mm²) were about
+10 kΩ at higher frequency (bare 316L is probably somewhat higher, §5.8). The square has 5.6× less area (Ø6: 7.1×), so expect **≥ 56 kΩ** instead of ≥ 71 kΩ, and more
+until the skin settles. It's still tens to hundreds of kΩ at 60 Hz.
+
+*Mismatch.* If ΔZ also scales with 1/area *(assumption)*, the square's ΔZ is 0.79× what a Ø6 would give on the
+same skin. The §5.8 planning range of 20 kΩ to a few hundred kΩ becomes **≈ 16 kΩ to a few hundred kΩ**.
+
+*CMRR (§7.4 redone).* 1/0.785 → **+2.1 dB at every point**. System CMRR at 60 Hz with 20 dB of RLD *(model)*,
+for skin on which a Ø6 would show ΔZ = 100 kΩ or 200 kΩ:
+
+| Front end | Ø6, ΔZ 100 kΩ | **Square, ΔZ 78.5 kΩ** | Ø6, ΔZ 200 kΩ | **Square, ΔZ 157 kΩ** |
+|---|---|---|---|---|
+| Current 620 pF | 52 ✗ | 54 ✗ | 46 ✗ | 48 ✗ |
+| No external cap (chip's 20 pF) | 83 ✗ | 85 ✗ | 76 ✗ | 78.5 ✗ |
+| Active electrode, 4 pF (OPA2333) | 96 ✓ | 98.5 ✓ | 90 ✗ | 92.5 ✗ |
+| Active electrode, 3 pF | 99 ✓ | 101 ✓ | 93 ✗ | **95.0 ✓ (marginal)** |
+| Active + guard/bootstrap, 1 pF | 109 ✓ | 111 ✓ | 103 ✓ | 105 ✓ |
+
+Largest ΔZ that still meets 95 dB (front end ≥ 75 dB) is 157 kΩ with a 3 pF buffer, 118 kΩ with 4 pF and
+472 kΩ with 1 pF. These limits are the same for both shapes. The square just keeps ΔZ under them on worse skin:
+with 3 pF it passes on skin where a Ø6 would show up to **200 kΩ**, instead of 157 kΩ.
+
+*Material and cost.*
+
+| | Ø6 × 4 mm head | 6 × 6 × 4 mm head |
+|---|---|---|
+| Head volume | 113 mm³ | 144 mm³ |
+| 316L (8.0 g/cm³) | 0.90 g | 1.15 g. Still cents; square bar costs more per foot than round *(est.)* |
+| Fine silver (§5.4) | 1.19 g ≈ $1.89 | 1.51 g ≈ $2.40 |
+| Sintered Ag/AgCl pellet, 2 mm thick (§5.9) | 0.33 g ≈ $2.00 | 0.42 g ≈ **$2.52**, plus silver wire |
+| Pellet pressing force at 10 MPa | 283 N | **360 N** (37 kg) |
+| Blanks from one 12" × 12" sheet (§5.9) | over 1,000 discs | ≈ 1,800 squares on a 7 mm grid *(est.)*. Cut with a shear, no disc cutter needed |
+
+**What changes in making and mounting it**
+- **Machining:** turn it from **square bar** held in a square collet or 4-jaw chuck. The dome and the stud are still
+  lathe operations, so the cost should be close to the round part's *(est.)*. Milling a square from round rod
+  would cost more. 6 mm square 316L bar is less common than **1/4" (6.35 mm)**; using 1/4" bar as-is gives
+  40.3 mm² and leaves the sides untouched.
+- **Corners:** round the corners in plan view (R0.5–1 mm) and keep the 0.5 mm edge round, or the corners will
+  mark the skin.
+- **Orientation:** a square head must line up with the ring, but an M2 stud screwed in can stop at any angle.
+  Seat the head in a **square pocket** in the sleeve module (that also stops it turning), and tighten a nut
+  from behind instead of turning the head.
+- **Pressure:** the same spring force over 27 % more area is 21 % less pressure, and dry-electrode impedance
+  rises as pressure falls (Kusche). To keep the same pressure, raise the spring force by about 27 %, or accept
+  that part of the gain is lost.
+- **Sheet route:** flat squares are easy. Doming a square blank in a dapping block wrinkles the corners, so
+  keep sheet squares flat or only gently curved.
+
+**Verdict.** 6 × 6 mm is valid and, with an R18 dome, probably slightly better: about 21 % lower impedance,
+11 % lower noise and +2 dB CMRR *(model)*. That gain is modest and depends on the skin really reaching the corners, so
+**let the measurement decide**: machine a few of each (Ø6/R9 and 6 × 6/R18) and compare |Z| and ΔZ in the
+§10.2 test. If the square measures ≥ 15 % lower ΔZ, switch the design. The round part remains the draft
+in `make_electrode.py` until then.
+
+### 5.14 Coapt's 316L electrodes: what the FDA filings actually say (2026-11-20)
+Coapt (Chicago) makes **COMPLETE CONTROL**, a pattern-recognition controller for upper-limb myoelectric
+prostheses. Its electrodes sit dry in the prosthetic socket, against the skin of the residual limb. Two of them are FDA-cleared, and both 510(k) summaries name **316L** as the skin-contact metal.
+
+| | Dome Electrode | ControlSeal Electrode (ELSB) |
+|---|---|---|
+| 510(k) | **K190416**, cleared 2019-04-04 (abbreviated 510(k)) | **K223605**, cleared 2022-12-30 (special 510(k)) |
+| Predicate | Technomed Cup Electrode, K072016 (gold or silver, EEG/EMG/EP) | Coapt's own Dome Electrode, K190416 |
+| Class / code | Class II, 21 CFR 882.1320 (cutaneous electrode), product code GXY, **prescription use** | Same |
+| Indication | "non-invasive use with recording and monitoring equipment of Electromyography (EMG)" | Same |
+| Contact | "316L Stainless Steel Dome Electrode" | "316L Stainless Steel ControlSeal Electrode Dome" |
+| Size | Ø9.525 mm (3/8"), "surface area 2.80 cm²", semi-spherical | Ø9.906 mm, 2.73 cm²; GUDID lists a standard and a large size |
+| Mounting | 4-40 threaded stud, stainless nut, flat washer and split lock washer | 2-56 passivated 18-8 stainless screw, tooth lock washer, protective cap, conducting ring terminal, **Buna-N O-ring** (the "seal") |
+| Biocompatibility | Tested: ISO 10993-5 cytotoxicity, ISO 10993-10 sensitization and irritation. Classed as prolonged skin contact | No new tests. Same material and "passivation standard" as the Dome, and "there have not been any adverse events in relation to biocompatibility reported" for the Dome |
+| Performance tests listed | Mechanical fit, voltage continuity, **signal detection**, validation with COMPLETE CONTROL — all "Pass" | The same plus mechanical strength, **sealing**, and validation with COMPLETE CONTROL Gen2 and the Coapt Evaluation Kit |
+| Clinical data | None required | None required |
+| Why 316L (their words) | "reusable, biocompatible, low-cost EMG surface electrode" | Same, plus "stainless steel is widely used in the prosthetic industry" |
+
+**What this proves and what it doesn't**
+- **It proves:** 316L passed the three biocompatibility tests we will also need. A 316L EMG dome has been
+  sold for about 7 years with no reported biocompatibility adverse events (by Coapt's 2022 statement).
+  The O-ring "ControlSeal" redesign shows that **sealing the back from sweat** mattered enough to Coapt to
+  re-file, which matches our §5.6 rule.
+- **It doesn't prove signal quality.** The filings report pass/fail only. There are no impedance, noise,
+  offset or SNR numbers, and the "electrode resistivity" row compares bulk-metal resistance to skin, which
+  says nothing about the interface.
+- **Their electrode is bigger than ours.** Ø9.5–9.9 mm against our Ø6 dome: about **2.5× the projected
+  area** (0.71 vs 0.28 cm²). Small dry electrodes are noisier (§5.7), so their precedent doesn't cover our
+  size. In Goyal 2022, 6 cm² dry electrodes failed for 7 of 10 people while 90 cm² worked, so area matters a
+  lot on dry skin.
+- **Prescription use, prosthetic socket.** A socket presses the dome into skin that is often sweaty. A
+  bracelet has less pressure and drier skin, which is the harder case.
+
+### 5.15 Option: 316L with a titanium coating (2026-11-20)
+**What it is.** A thin film of titanium metal deposited on the finished 316L dome by physical vapour
+deposition (PVD), usually magnetron sputtering in a vacuum chamber. The steel gives the shape and
+strength; the skin touches titanium. It's the only configuration with published sEMG data close to gel
+Ag/AgCl (Rodrigues 2020, §5.2).
+
+**Why it might help**
+- Titanium had **about 23 % lower skin impedance** than stainless at 10 Hz and less low-frequency noise,
+  mainly on drier skin (Goyal 2022, solid metals). The authors suggest titanium's native oxide (TiO₂) has a
+  higher permittivity, so the electrode–skin interface has more capacitance.
+- In Rodrigues, the **porous "zigzag" film** (sputtered at 60°) gave higher SNR than a plain film. Surface
+  structure, not just the metal, helped.
+- The skin sees no nickel while the film is intact.
+
+**Why it is not the default**
+- **Durability is the big unknown.** Rodrigues reports no adhesion or wear test. A worn spot exposes steel,
+  and then each electrode becomes a mixed Ti/steel surface with its own offset (§5.6, "one material
+  everywhere").
+- **Ti is still polarizable.** It doesn't fix DC offset or drift the way Ag/AgCl would *(est.)*.
+- **Regulatory precedent is lost.** A coated electrode is a new skin-contact material: Coapt's 316L history
+  no longer covers it, and biocompatibility testing must be done on the coated part.
+- **Extra supplier and process step** between the machine shop and assembly.
+
+**How Rodrigues made theirs** (for reference): custom DC magnetron sputtering system, base pressure
+3 × 10⁻⁴ Pa, argon at 0.35 Pa, current density 75 A/m², 99.99 % Ti target (200 × 100 × 6 mm). The
+substrates were cleaned in ethanol and then plasma-activated in a low-pressure plasma unit. The zigzag
+films used a glancing-angle deposition (GLAD) holder that tilts the part. The film thickness is only in a
+figure, not the text.
+
+#### Ways to get it done
+
+| Route | Up-front cost | Cost per batch / part | Equipment we need | Turnaround | Know-how needed |
+|---|---|---|---|---|---|
+| **A. Commercial PVD shop** (TiN or Ti) | ≈ 0; maybe a fixture charge | One shop publishes a **$25 minimum** (Surface Solutions); others say sample lots are "prohibitively expensive". Per part at volume: cents *(est.)* | None | 1–3 weeks *(est.)* | Low–medium: write a spec (coating, thickness, mask the thread, pre-polish, adhesion test such as a Rockwell indent per VDI 3198 *(est.)*). Most shops sell **TiN**, not pure Ti; ask |
+| **B. University cleanroom sputter tool** | Training and access fees | **$40–105/h** tool time for external users (Boston College $95/h commercial; U. Florida $105/h commercial), plus staff time $55–100/h. A batch of ~100 domes in one half-day run *(est.)* | None; we bring a fixture | Days, once trained | Medium–high: vacuum practice, tool training, a Ti recipe, a fixture that holds 100 domes face-up and masks the threads. Zigzag (GLAD) films need a tilting holder that most shared tools lack, so expect a plain (0°) film. Local candidates: Polytechnique Montréal and McGill cleanrooms *(not checked)* |
+| **C. Our own sputter coater** | Chinese desktop DC magnetron units list at **$1k–6.5k**, quality unknown. A turbo-pumped lab coater (Quorum Q150T ES) is **AU $61k** (≈ US $40k *(est.)*), and Ti support isn't confirmed | Ti target + argon; tens of dollars per run *(est.)* | Coater with **turbo pump** (Ti oxidizes, so it needs a high vacuum), argon, a thickness check | Weeks–months to set up | High: as B, plus maintenance and process development. **Not worth it for V1** |
+| **D. Skip the coating: solid grade 2 titanium** | ≈ 0 | 1/4" grade 2 Ti rod from **$21.33** (Alcobra; length not stated) — still well under $1 of metal per part *(est.)*. Machining costs more than 316L (Ti is harder on tools) *(est.)* | None (CNC shop) | Same as the 316L quote | Low: just a different material on the drawing |
+
+**Recommendation.** Keep bare 316L for V1, but **test titanium in the same A/B run (§5.16)** using
+solid-Ti parts. If titanium clearly wins on our board, **solid titanium (route D) beats Ti-coated 316L for a
+2-year product**: no film to wear through, nickel-free all the way through, and it's what Ottobock uses
+in its 13E200 myoelectric electrode (pure titanium contacts, per Ottobock). Choose Ti-coated 316L only if
+solid-Ti machining quotes come in far above 316L, and then only after a wear test (e.g. thousands of
+skin-pad rub cycles in artificial sweat, then re-measure offset) *(est.)*. If we ever want the porous
+zigzag film, route B with a GLAD holder is the only path, and that's a research project, not a product step.
+
+### 5.16 Ways to confirm 316L is usable before the CNC order (2026-11-20)
+No paper measures bare 316L for sEMG (§5.2), so the evidence has to come from other directions.
+
+**1. What already exists (no work needed)**
+- **Coapt:** 316L domes are FDA-cleared for EMG and have shipped since 2019 (§5.14). That covers safety and
+  "signal detection", not quality numbers.
+- **Myo armband:** "medical grade stainless steel" dry electrodes, used in the Ninapro DB5 dataset. Two
+  Myos classified 41 hand movements about as well as Delsys Trigno and Cometa (Pizzolato 2017; "Comparable
+  classification results are obtained with three acquisition setups including the Delsys Trigno, the Cometa
+  Wave and the affordable setup composed of two Myo armbands"). This is the closest match to our use: a dry
+  stainless bracelet with an amplifier at each electrode, as in our §9 plan. Caveats: grade unknown,
+  200 Hz/8-bit sampling, and the per-setup accuracies came from a summary (verify).
+- **Ninapro DB5 is public** (Ninapro repository / Zenodo). We could download it and compute the noise floor
+  and SNR of a dry stainless sEMG system ourselves, giving us a target for our own recordings.
+
+**2. A cheap A/B test with stand-in electrodes (days, < $50)**
+- **Body-jewelry "half balls"** are threaded hemispheres sold in **316L ASTM F138 implant-grade
+  stainless**, 5–6 mm diameter, for about **$0.29 each** (Painful Pleasures). That's almost our Ø6 dome in
+  our alloy, ready-made. A threaded jewelry bar makes the lead. Titanium versions (usually grade 23
+  Ti-6Al-4V ELI) are sold the same way *(est.)*, which gives the Ti comparison for §5.15 too.
+- Differences from our part: a hemisphere (R3) is more curved than our R9 dome, so it touches less skin.
+  Treat the results as a lower bound.
+- **Test set**, each as a bipolar pair over the same muscle at the same time (adjacent pairs on the
+  clamshell board): 316L half balls, Ti half balls, 316 snap studs, gel Ag/AgCl (reference), and sintered
+  Ag/AgCl used dry.
+- **Measure** with the existing protocol (§10.1, §10.2): impedance at 10 and 100 Hz after 0, 5 and 15 min;
+  pair offset and drift over 30 min; resting noise RMS; SNR at 20 % and 40 % effort (the same protocol as
+  Rodrigues, so we can compare with their 19.2 / 18.3 dB); a tap test for motion artifact; and gesture
+  classification on a short Ninapro-style protocol.
+- **Proposed pass mark for 316L** *(est.)*: after 5 min settling, SNR within 3 dB of gel Ag/AgCl, offset
+  inside ±100 mV, and gesture accuracy within a few points of Ag/AgCl.
+
+**3. Bench tests without skin**
+- **Saline pair test:** two 316L parts in 0.9 % NaCl; log offset and drift for 24 h against a sintered
+  Ag/AgCl pair. This removes skin variation and directly checks the §5.11 conditioning claim.
+- **Artificial sweat soak** (ISO 3160-2 type solution at 37 °C, several weeks): watch for pitting, colour
+  change and offset change. A quick look at corrosion and the 2-year question *(est.)*. EN 1811 nickel
+  release needs an outside lab.
+
+**4. Benchmark against the cleared product**
+- Buy a few **Coapt Dome or ControlSeal electrodes** and run them in the same A/B test. If our dome
+  matches theirs on our board, Coapt's precedent applies to us much more directly. They are sold through
+  prosthetics distributors (Fillauer lists the ControlSeal domes), so a clinic account may be needed
+  *(est.)*.
+- Optional: search the FDA MAUDE adverse-event database for Coapt electrodes (not done yet).
 
 ---
 
@@ -861,9 +1287,12 @@ behaves as CM capacitance.
 4. **Run the bench CMRR test** (§10.3) with and without the caps on one channel, and with RLD.
 5. **Fix the impedance rig** and validate it on the phantom (§10.1).
 6. **Prototype electrodes:**
-   - 316 stainless snap studs for quick tests;
+   - 316 stainless snap studs and 316L / titanium body-jewelry half balls for quick tests, run as the
+     §5.16 A/B test before ordering CNC parts;
    - a few sintered Ag/AgCl discs as reference;
-   - get CNC quotes for `electrode_316L_dome.step` (Xometry, Hubs) once the size is settled (§13).
+   - get CNC quotes for `electrode_316L_dome.step` (Xometry, Hubs) once the size is settled (§13),
+     quoting both Ø6/R9 and 6 × 6/R18 (§5.13) with the finish wording in §5.12;
+   - citric-passivate and condition the prototypes (§5.12, §5.11).
 7. **Measure impedance, offset and mismatch on skin** (§10.1, §10.2).
 8. **Choose the active-electrode variant** using the §10.2 decision rule. Hand-build 2–3 modules
    (OPA2333 or LTC6241, guard ring) and repeat the CMRR test with them.
@@ -885,6 +1314,8 @@ Recorded so earlier statements in the chat don't cause confusion:
 | Raise R to 12–26 kΩ with 47–100 pF | Superseded by 7.5 kΩ / 22 pF (passive), or keep 2 kΩ / 620 pF C0G (active) |
 | "2.5 kHz" was read as 2.5 Hz | The corner is 2.5 kHz at 100 kΩ (§6.2) |
 | Silver as a "credible second option" | Fails $1 on metal cost alone |
+| Rodrigues 2020 tested "bare and Ti-coated" 316 and showed stainless close to Ag/AgCl | Every stainless electrode in it was Ti-coated; bare stainless wasn't tested. No published sEMG data on bare 316L (§5.2, §5.16) |
+| Coapt's clearance proves 316L signal quality | The 510(k)s report pass/fail only, no numbers, for a dome 2.5× our area (§5.14) |
 
 ---
 
@@ -892,7 +1323,12 @@ Recorded so earlier statements in the chat don't cause confusion:
 1. **Bracelet layout:** wrist or forearm circumference, electrodes per ring, the spacing between the
    two electrodes of a pair, and whether the 33rd electrode is the RLD electrode.
 2. **Electrode mounting:** how should the electrode attach to the sleeve module (and to the
-   active-electrode PCB)? The Ø6 head doesn't fit the 3.2 / 4.8 mm bores.
+   active-electrode PCB)? The Ø6 head doesn't fit the 3.2 / 4.8 mm bores. Neither does a 6 × 6 mm
+   square, which would also need a square, anti-rotation pocket (§5.13).
+9. **Round or square head:** Ø6/R9 or 6 × 6/R18? To be decided by the §10.2 mismatch measurement (§5.13).
+10. **Electrode conditioning:** does the 24 h shorted saline soak (§5.11) measurably lower pair offset on 316L?
+11. **316L vs titanium:** does a titanium surface measurably beat 316L on our board (§5.16 A/B)? If so, quote
+    solid grade 2 Ti against 316L before considering a Ti coating (§5.15).
 3. **Budget scope:** does "$1 per electrode" include the spring or mount, or only the contact?
 4. **Volume:** expected bracelets per year (CNC vs MIM, quote quantities).
 5. **The 620 pF capacitors:** tolerance and dielectric on the BOM.
@@ -936,6 +1372,24 @@ Recorded so earlier statements in the chat don't cause confusion:
 
 **Products and precedents**
 - Coapt Dome Electrode, FDA 510(k) K190416 (316L) — https://www.accessdata.fda.gov/cdrh_docs/pdf19/K190416.pdf
+- Coapt ControlSeal Electrode, FDA 510(k) K223605 (316L, O-ring seal) — https://www.accessdata.fda.gov/cdrh_docs/pdf22/K223605.pdf
+- ControlSeal Electrode Domes, FDA GUDID (standard and large sizes) — https://accessgudid.nlm.nih.gov/devices/B618E3
+- Fillauer, Myo/One with ControlSeal electrodes — https://fillauer.com/?p=66433
+- Ottobock 13E200 MyoBock electrode (pure titanium contacts) — https://www.ottobock.com/en-us/b2b-product/13E200
+
+**Titanium and stainless evidence, validation (§5.14–§5.16)**
+- Goyal, Borkholder, Day 2022, skin–electrode impedance vs material (Ti grade 2 vs SS 304), *Sensors* 22:8510 — https://pmc.ncbi.nlm.nih.gov/articles/PMC9656728/
+- Meziane et al. 2015, 1 gel vs 4 dry electrode types for ECG (cited by Goyal for Ti > SS), *Physiol. Meas.* 36:513 — https://doi.org/10.1088/0967-3334/36/3/513
+- Pizzolato et al. 2017, six sEMG acquisition setups incl. Myo (Ninapro DB5), *PLoS One* 12:e0186132 — https://pmc.ncbi.nlm.nih.gov/articles/PMC5638457/
+- Ninapro repository (DB5, double Myo) — http://ninapro.hevs.ch/
+- Painful Pleasures 316L ASTM F138 threaded half ball — https://www.painfulpleasures.com/14g-12g-10g-8g-threaded-half-5mm-or-6mm-steel-ball.html
+- Surface Solutions (TiN coating, $25 minimum) — https://www.tincoat.net/frequently-asked-questions/
+- Boston College cleanroom rates (sputter $95/h commercial) — https://www.bc.edu/bc-web/research/sites/vice-provost-for-research/about/research-facilities/cleanroom.html
+- U. Florida KJL CMS-18 sputter tool rates — https://nrf.aux.eng.ufl.edu/resources/resource.asp?id=117
+- Quorum Q150T sputter coater (AU price, ProSciTech) — https://proscitech.com.au/products/sputter-coaters-turbomolecular-pumped-coater-240v
+- Desktop DC magnetron coater listing ($1k–6.5k) — https://runjinglab.en.made-in-china.com/product/sAXrcUtKVnpQ/China-Lab-Compact-Benchtop-DC-Magnetron-Sputter-Coating-Machine.html
+- Alcobra 1/4" grade 2 titanium round — https://alcobrametals.com/product/1-4-grade-2-titanium-round/
+- OnlineMetals 1/4" grade 2 titanium round — https://www.onlinemetals.com/en/buy/titanium/0-25-titanium-round-bar-grade-2/pid/6784
 - Delsys Trigno manual (99.9 % silver contacts) — https://www.manualslib.com/manual/1552575/Delsys-Trigno.html?page=16
 - BIOPAC reusable sintered Ag/AgCl — https://biopac.com/product-category/research/electrodes/ag-agcl-reusable
 - Neurospec sintered Ag/AgCl disk — https://shop.neurospec.com/sintered-disk-electrode
@@ -986,6 +1440,29 @@ Recorded so earlier statements in the chat don't cause confusion:
 - Laval Poinçon et Matrice — https://axya.co/suppliers_directory/company/laval-poincon-et-matrice
 - Hyperforme — https://www.groupehyperforme.com/en/industrial-subcontracting/metal/metal-stamping-services/
 - In Vivo Metric — https://medicregister.com/In_Vivo_Metric/Supplier/sid12626.htm
+
+**Polarization, passivation and finish (§5.11, §5.12)**
+- ASTM A967 citric methods (Citric 1–3 times and temperatures) — https://advancedplatingtech.com/wp-content/uploads/2019/07/Nitric-vs-Citric-Passivation-Methods-Blog.pdf
+- ASTM A967 summary (Citric methods, in °C) — https://tubingchina.com/ASTM-A967.htm
+- Citric passivation methods, *Stainless Steel Magazine*, July 2023 — https://online.flippingbook.com/view/362262006/25/
+- Citric vs nitric passivation precision (OSTI) — https://www.osti.gov/servlets/purl/1890611
+- ASTM B912, passivation of stainless steels using electropolishing — https://www.document-center.com/standards/show/ASTM-B912
+- Passivation vs electropolishing, Cr/Fe ratios (vendor) — https://www.csidesigns.com/blog/articles/comparing-passivation-and-electropolishing
+- Surface Cr/Fe ratios of stainless finishes (sterc.org) — https://sterc.org/pdf/pc1294a.pdf
+- Electrochemical surface qualification, *Pharmaceutical Engineering* 2024 — https://ispe.org/pharmaceutical-engineering/march-april-2024/electrochemical-techniques-onsite-surface-qualification
+- Xometry passivation — https://www.xometry.com/resources/machining/passivation
+- Xometry metal finishes — https://www.xometry.com/finishes/metal-finishes
+- Cömert, assessment and reduction of motion artifact in dry biopotential electrodes (Tampere) — https://trepo.tuni.fi/handle/10024/113867
+- ADS1298 AC lead-off at f_DR/4 — local datasheet §9.3.1.7.4.2 (`docs/datasheets/processed/components/ADS1298_llamaparse.md`)
+- Albulbul 2016, Evaluating major electrode types for idle biological signal measurements (stainless vs Ag/AgCl on skin) — https://pmc.ncbi.nlm.nih.gov/articles/PMC5597189/
+- Injection-molded 316L in NaCl: EIS (C_dl, R_t) — https://www.academia.edu/13216241/Potentiodynamic_tests_and_electrochemical_impedance_spectroscopy_of_injection_molded_316L_steel_in_NaCl_solution
+- 316L polarization resistance vs temperature in 0.9 % NaCl (Annals Hunedoara 2015) — https://annals.fih.upt.ro/pdf-full/2015/ANNALS-2015-1-36.pdf
+- 316L OCP stabilization before testing (seawater / NaCl) — https://dlib.si/stream/URN:NBN:SI:DOC-7DDADH3E/d9fdd369-d847-4e22-9077-17c1d3067362/PDF
+- Alves, Fiedler, Fonseca 2026, EEG bioelectrodes in isotonic saline, *Coatings* 16:781 — https://www.citedrive.com/en/discovery/electrochemical-characterization-of-commercial-electroencephalography-bioelectrodes-in-isotonic-saline-solution/
+- Tassinary et al. 1990, offset potentials and stability of Ag/AgCl electrodes (shorted storage) — https://pubmed.ncbi.nlm.nih.gov/2247553
+- De Luca et al. 2010, filtering the surface EMG signal (20 Hz high-pass) — https://www.bu.edu/nmrc/files/2010/06/103.pdf
+- Noraxon, high-pass cutoff in high-motion activities — https://www.noraxon.com/?p=26750
+- Harvard Apparatus Ag-AgCl electrode datasheet — https://www.harvardapparatus.com/media/harvard/pdf/W3_7_313.pdf
 
 **Standards and safety**
 - Nickel release from stainless steels — https://pubmed.ncbi.nlm.nih.gov/9330816

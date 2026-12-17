@@ -1,0 +1,725 @@
+{
+ "design": "/Users/home/Documents/Projects/Hardware/sEMG-Hardware/open-semg-16-v1-ambrflow-corrections/open-semg-16-v1.kicad_sch",
+ "mode": "local harness",
+ "engines": [
+  "pinn",
+  "block",
+  "seq"
+ ],
+ "checkpoints": {
+  "block": "b7e1fbfc752ae662b75a75660a50185f",
+  "gnn": "485b1bc178a85ea839c25be77245c22d",
+  "seq": "ca133a03aa0ea189cb6bce7d6f4bb825"
+ },
+ "supplies_given": {
+  "+3.7V": 3.7
+ },
+ "library": "efae02dcc3d9",
+ "verdicts": {
+  "pinn": "2 parts flagged: 0 laws broken as drawn, 2 only at a tolerance corner.",
+  "block": "2 parts flagged: 0 laws broken as drawn, 2 only at a tolerance corner."
+ },
+ "flags": [
+  {
+   "ref": "U4",
+   "law": "regulator_dropout",
+   "tier": "corner",
+   "unit": "V",
+   "seal": 3.3293,
+   "pinn": 3.33,
+   "limit": 3.3507,
+   "worst": 3.3293,
+   "worst_at": "+3.7V at 3.33 V (−10 %)",
+   "near": false,
+   "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.351 V (51 mV dropout at 5.1 mA)",
+   "fix": "an LDO with the same output whose dropout at 5.1 mA is under 29 mV (or a buck-boost for the input's full range)",
+   "raised_by": [
+    "pinn",
+    "block"
+   ],
+   "seal_breaks": true,
+   "pinn_breaks": true,
+   "per_engine": {
+    "pinn": {
+     "seal": 3.3293,
+     "pinn": 3.33,
+     "tier": "corner"
+    },
+    "block": {
+     "seal": 3.3293,
+     "pinn": 3.33,
+     "tier": "corner"
+    }
+   }
+  },
+  {
+   "ref": "U5",
+   "law": "regulator_dropout",
+   "tier": "corner",
+   "unit": "V",
+   "seal": 3.3293,
+   "pinn": 3.33,
+   "limit": 3.5,
+   "worst": 3.3293,
+   "worst_at": "+3.7V at 3.33 V (−10 %)",
+   "near": false,
+   "text": "input +3.7V at 3.33 V; holding 3.3 V needs 3.500 V (200 mV dropout)",
+   "fix": "the input comes within 29 mV of the output: no practical LDO holds it — a buck-boost, or a lower output voltage",
+   "raised_by": [
+    "pinn",
+    "block"
+   ],
+   "seal_breaks": true,
+   "pinn_breaks": true,
+   "per_engine": {
+    "pinn": {
+     "seal": 3.3293,
+     "pinn": 3.33,
+     "tier": "corner"
+    },
+    "block": {
+     "seal": 3.3293,
+     "pinn": 3.33,
+     "tier": "corner"
+    }
+   }
+  }
+ ],
+ "comparisons": {
+  "pinn_vs_seal": [
+   {
+    "ref": "U4",
+    "law": "regulator_dropout",
+    "seal": 3.3293,
+    "pinn": 3.33,
+    "unit": "V",
+    "verdict": "both break the law"
+   },
+   {
+    "ref": "U5",
+    "law": "regulator_dropout",
+    "seal": 3.3293,
+    "pinn": 3.33,
+    "unit": "V",
+    "verdict": "both break the law"
+   }
+  ],
+  "graph_vs_block": {
+   "flags_in_one_review_only": {
+    "pinn": [],
+    "block": []
+   },
+   "nets_solved_differently": []
+  },
+  "powerup_vs_dc": [
+   {
+    "ref": "U4",
+    "net": "AVDD",
+    "dc": 3.3,
+    "powerup_end": 3.299791896343231,
+    "differ": false
+   },
+   {
+    "ref": "U5",
+    "net": "+3.3V",
+    "dc": 3.3,
+    "powerup_end": 3.2808100104331968,
+    "differ": false
+   }
+  ],
+  "cards": {}
+ },
+ "check": [
+  {
+   "ref": "… C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12",
+   "what": "'Voltage' missing on the sheet: the law that reads it is not applied (graph PINN review)",
+   "kind": "field"
+  },
+  {
+   "ref": "U4",
+   "what": "LP2985-3.3 has no sequencing row (not modeled): its power-up timing is the model's class behaviour",
+   "kind": "sequencing"
+  },
+  {
+   "ref": "U5",
+   "what": "TLV75533PDBV has no sequencing row (not modeled): its power-up timing is the model's class behaviour",
+   "kind": "sequencing"
+  },
+  {
+   "ref": "C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 C31 C32 C33 C34 C35 C36 C37 C38 C39 C40 C41 C42 C43 C44 C45 C46 C47 C48 C49 C50 C51 C52 C53 C54 C55 C56 C57",
+   "what": "not sourced: no part number on the sheet or in the BOM: nothing to search",
+   "kind": "card"
+  },
+  {
+   "ref": "U4 U5",
+   "what": "not sourced: no exact catalogue match and no sourcing LLM (--llm none)",
+   "kind": "card"
+  },
+  {
+   "ref": "U4 U5",
+   "what": "sequencing row: soft-start time, UVLO and enable thresholds are not catalogue parameters; the power-up model keeps this regulator unmodeled (mode 1 fills the row from the datasheet)",
+   "kind": "card"
+  }
+ ],
+ "not_reviewed": {
+  "unset_supplies": [],
+  "not_read": [
+   {
+    "net": "N$003",
+    "refs": [
+     "R1",
+     "U1"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$019",
+    "refs": [
+     "R12",
+     "U1"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$051",
+    "refs": [
+     "R14",
+     "U1"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$056",
+    "refs": [
+     "R18",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$002",
+    "refs": [
+     "R19",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$061",
+    "refs": [
+     "R2",
+     "U1"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$065",
+    "refs": [
+     "R20",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$010",
+    "refs": [
+     "R23",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$030",
+    "refs": [
+     "R24",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$001",
+    "refs": [
+     "R25",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$063",
+    "refs": [
+     "R29",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$036",
+    "refs": [
+     "R30",
+     "U2"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$005",
+    "refs": [
+     "R6",
+     "U1"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$012",
+    "refs": [
+     "R8",
+     "U1"
+    ],
+    "n": 2
+   },
+   {
+    "net": "N$016",
+    "refs": [
+     "R10"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$044",
+    "refs": [
+     "R11"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$040",
+    "refs": [
+     "R13"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$027",
+    "refs": [
+     "R15"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$028",
+    "refs": [
+     "R16"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$037",
+    "refs": [
+     "R17"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$032",
+    "refs": [
+     "R21"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$017",
+    "refs": [
+     "R22"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$045",
+    "refs": [
+     "R26"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$022",
+    "refs": [
+     "R27"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$043",
+    "refs": [
+     "R28"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$048",
+    "refs": [
+     "R3"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$008",
+    "refs": [
+     "R31"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$006",
+    "refs": [
+     "R32"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$049",
+    "refs": [
+     "R4"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$025",
+    "refs": [
+     "R5"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$034",
+    "refs": [
+     "R7"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$015",
+    "refs": [
+     "R9"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$021",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$026",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$031",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$039",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$041",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$042",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$053",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$055",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$057",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$071",
+    "refs": [
+     "U1"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$007",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$009",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$018",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$023",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$038",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$046",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$060",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   },
+   {
+    "net": "N$064",
+    "refs": [
+     "U2"
+    ],
+    "n": 1
+   }
+  ],
+  "out_of_scope": [
+   "BT1",
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8",
+   "E9",
+   "E10",
+   "E11",
+   "E12",
+   "E13",
+   "E14",
+   "E15",
+   "E16"
+  ],
+  "dnp": [],
+  "bom_only": [],
+  "sheet_only": []
+ },
+ "cards": [
+  {
+   "refs": [
+    "U4"
+   ],
+   "mpn": "LP2985-3.3",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "U5"
+   ],
+   "mpn": "TLV75533PDBV",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C21",
+    "C22",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C47",
+    "C48"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C6",
+    "C9",
+    "C24",
+    "C25",
+    "C26",
+    "C32",
+    "C35",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C56"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C7",
+    "C8",
+    "C19",
+    "C33",
+    "C34",
+    "C45"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C20",
+    "C46"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C23",
+    "C49"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C54"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C55"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  },
+  {
+   "refs": [
+    "C57"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null
+  }
+ ],
+ "sourcing": {
+  "llm": {
+   "used": false,
+   "via": "none",
+   "model": null,
+   "why_not": "--llm none",
+   "tokens": {
+    "input": 0,
+    "output": 0
+   }
+  },
+  "catalogue": {
+   "calls": 0,
+   "cached": 0,
+   "skipped": 2
+  },
+  "identities": {
+   "U4": "not identified",
+   "U5": "not identified",
+   "C1 C2 C3 C4 C5 C10 C11 C12 C13 C14 C15 C16 C17 C18 C21 C22 C27 C28 C29 C30 C31 C36 C37 C38 C39 C40 C41 C42 C43 C44 C47 C48": "none",
+   "C6 C9 C24 C25 C26 C32 C35 C50 C51 C52 C53 C56": "none",
+   "C7 C8 C19 C33 C34 C45": "none",
+   "C20 C46": "none",
+   "C23 C49": "none",
+   "C54": "none",
+   "C55": "none",
+   "C57": "none"
+  }
+ }
+}

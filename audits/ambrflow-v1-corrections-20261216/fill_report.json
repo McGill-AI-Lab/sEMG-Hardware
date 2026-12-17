@@ -1,0 +1,190 @@
+{
+ "accepted_fields": 0,
+ "seq_rows": 0,
+ "rejected": 0,
+ "misfiled": 0,
+ "parts": [
+  {
+   "refs": [
+    "U4"
+   ],
+   "mpn": "LP2985-3.3",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no exact catalogue match and no sourcing LLM (--llm none)",
+    "sequencing row: soft-start time, UVLO and enable thresholds are not catalogue parameters; the power-up model keeps this regulator unmodeled (mode 1 fills the row from the datasheet)"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "U5"
+   ],
+   "mpn": "TLV75533PDBV",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no exact catalogue match and no sourcing LLM (--llm none)",
+    "sequencing row: soft-start time, UVLO and enable thresholds are not catalogue parameters; the power-up model keeps this regulator unmodeled (mode 1 fills the row from the datasheet)"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C21",
+    "C22",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C47",
+    "C48"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C6",
+    "C9",
+    "C24",
+    "C25",
+    "C26",
+    "C32",
+    "C35",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C56"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C7",
+    "C8",
+    "C19",
+    "C33",
+    "C34",
+    "C45"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C20",
+    "C46"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C23",
+    "C49"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C54"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C55"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  },
+  {
+   "refs": [
+    "C57"
+   ],
+   "mpn": "",
+   "accepted": {},
+   "rejected": [],
+   "seq_row": null,
+   "check": [
+    "not sourced: no part number on the sheet or in the BOM: nothing to search"
+   ],
+   "misfiled": []
+  }
+ ],
+ "engine_reads": {}
+}

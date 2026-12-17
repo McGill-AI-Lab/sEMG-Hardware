@@ -1,0 +1,4 @@
+Run folder: /Users/home/Documents/Projects/Hardware/sEMG-Hardware/Firmware/Clamshell Testing/runs/2026-11-23_151646
+Opening /dev/cu.usbserial-1140 at 2000000 baud …
+Connected: hardware on /dev/cu.usbserial-1140; firmware clamshell-suite-1.0; ADS1298 ID = 0x80
+Data ready: DRDY wire OK (46 edges in the 0.1 s probe)

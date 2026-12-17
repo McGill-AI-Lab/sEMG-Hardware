@@ -28,8 +28,9 @@ WHAT HAPPENS, IN ORDER
   3. Print the plan with a time estimate.
   4. Open the board (or simulator), check the ADS1298 ID.
   5. For every spec: (wait for you if it needs a manual step) → set aggressors
-     → CFG (write + verify registers) → CAP (stream frames) → integrity check
-     → quick verdict → save raw data to runs/<run>/captures/.
+     → CFG (write + verify registers) → warm-up after a power-up (once)
+     → CAP (stream frames; Experiment K also receives them over Bluetooth)
+     → integrity check → quick verdict → save raw data to runs/<run>/captures/.
   6. Analyse every experiment, draw figures, write report.html, summary.md,
      results_log.csv and results.json into the run folder.
   7. Open the report in your browser.
@@ -58,6 +59,7 @@ import numpy as np                                  # empty arrays for failed ca
 HERE = Path(__file__).resolve().parent              # the host/ folder, whatever the current directory is
 sys.path.insert(0, str(HERE))                       # make "import clamshell" work from anywhere
 
+from clamshell import ble as blelink                # noqa: E402  Bluetooth receiver (Experiment K)
 from clamshell.analysis import FAIL, INFO, WARN, worst   # noqa: E402  (imports after the sys.path change)
 from clamshell.device import Board, DeviceError, find_port   # noqa: E402
 from clamshell.experiments import ALL_EXPERIMENTS, Capture, Context, Suite, check_integrity   # noqa: E402
@@ -133,6 +135,7 @@ def apply_overrides(plan: dict, args) -> dict:
         plan["G"]["periods"] = 6                                 # 6 periods of the test signal
         plan["I"]["duration_s"] = 20                             # 20 s drift run
         plan["P"]["power_cycles"] = 1                            # one power cycle
+        suite["warmup_s"] = min(float(suite.get("warmup_s", 30)), 5.0)   # short warm-up (results less clean)
     if args.port:                                                # --port
         suite["port"] = args.port
     return plan
@@ -181,6 +184,9 @@ def collect_specs(exps: list) -> list:
     return specs
 
 
+WARMUP_HINT = [30.0]                                    # warm-up seconds for the time estimate (set in main)
+
+
 def print_plan(specs: list, exps: list):
     """Show how many captures each experiment needs and roughly how long it takes."""
     print("\nPlan")
@@ -193,6 +199,9 @@ def print_plan(specs: list, exps: list):
         what = f"{len(mine):>3} captures, ~{secs / 60:4.1f} min" if mine else "analysis of earlier data"
         manual = " (has manual steps)" if any(s.prompt for s in mine) else ""
         print(f"  {e.id}  {e.name:<42} {what}{manual}")
+    if any(s.exp != "P" for s in specs):                         # one warm-up before the first measurement
+        print(f"  {'':2} {'warm-up after power-up (warmup_s)':<42}               ~{WARMUP_HINT[0] / 60:4.1f} min")
+        total += WARMUP_HINT[0]
     print(f"  {'':2} {'TOTAL':<42} {len(specs):>3} captures, ~{total / 60:4.1f} min\n")
 
 
@@ -212,8 +221,76 @@ def open_board(args, suite_cfg: dict) -> tuple[Board, str]:
     return Board.open_serial(port, baud), f"hardware on {port}"
 
 
+def warm_up(board: Board, spec, seconds: float):
+    """
+    Let the ADS1298 convert for `seconds` with this capture's settings and
+    throw the data away.
+
+    WHY: every run since the 2026-11-15 rework shows a slow settling ramp in the
+    first ~20-25 s after the chip powers up or is power-cycled: CH1 drifts
+    about 20 µV during the first A capture and CH2 during the second, which
+    inflated their "noise" to 7-8 µVrms (A FAIL). With the ramp removed the
+    same captures read 0.7-1.0 µVrms. Nothing in a capture after that window
+    shows it. Warming up once, right before the first measurement after a
+    power-up or P's power cycles, keeps the ramp out of every measurement.
+    """
+    n = max(1, int(seconds * spec.rate))                         # frames to throw away
+    print(f"        warming up {seconds:.0f} s first (offset settling after power-up) …", flush=True)
+    board.capture(n, spec.discard, False, spec.rate)             # stream and discard
+
+
+def ble_prepare(board: Board, rx, simulate: bool, log=print):
+    """
+    Make sure the PC is connected to the board over BLE and subscribed.
+    Returns (receiver or None, error text or None). `rx` is the receiver from
+    an earlier call (reused, so we connect only once per run).
+    """
+    if rx is None:                                               # first streaming capture of the run
+        if simulate:
+            rx = blelink.SimBleReceiver(board.port, log)         # fake link inside the simulator
+        elif not blelink.bleak_available():
+            return None, "the Python package 'bleak' is not installed (pip install bleak)"
+        else:
+            rx = blelink.BleReceiver(log)                        # real link through macOS CoreBluetooth
+    err = rx.connect()                                           # no-op if already connected
+    if err:
+        return rx, f"could not connect over BLE: {err}"
+    t_end = time.monotonic() + 5.0                               # the firmware needs a moment to see the subscription
+    while time.monotonic() < t_end:
+        st = board.ble_status()
+        if st.get("subscribed"):
+            return rx, None
+        time.sleep(0.2)
+    return rx, "connected, but the firmware never saw the subscription"
+
+
+def ble_collect(board: Board, rx, error: str | None, raw) -> tuple[dict, dict]:
+    """
+    After a streaming capture: wait until the ESP32 has sent everything still
+    queued, collect what the PC received over BLE, and compare it with the USB
+    data. Returns (summary for cap.host["ble"], arrays for cap.extra).
+    """
+    if error or rx is None:                                      # the link was never up
+        return {"error": error or "no receiver"}, {}
+    fw = {}
+    t_end = time.monotonic() + 8.0                               # 2048 queued frames drain in < 1 s normally
+    while time.monotonic() < t_end:                              # wait for the ESP32's queue to empty
+        fw = board.ble_status()
+        if not fw.get("pending"):
+            break
+        time.sleep(0.1)
+    rx.wait_for(int(fw.get("sent", 0)))                          # ... and for those frames to reach the PC
+    fw = board.ble_status()                                      # final per-capture counters
+    got = rx.take()                                              # decoded notifications
+    cmp = blelink.compare_with_uart(got, raw.seq, raw.status, raw.codes)   # match to the USB ground truth
+    t0 = float(got["t"][0]) if len(got["t"]) else 0.0
+    summary = {"fw": fw, "rx": cmp, "mtu": rx.mtu, "connected": rx.connected}
+    extra = {"ble_seq": got["seq"], "ble_t": (got["t"] - t0).astype(np.float32)}   # saved in the .npz
+    return summary, extra
+
+
 def run_captures(board: Board, specs: list, exps: dict, suite: Suite, cap_dir: Path,
-                 console: ConsoleProgress, live: LiveDashboard) -> dict:
+                 console: ConsoleProgress, live: LiveDashboard, simulate: bool = False) -> dict:
     """
     The capture loop: one CaptureSpec after another.
     Returns {key: Capture}. Errors in one capture are recorded, not fatal,
@@ -221,6 +298,8 @@ def run_captures(board: Board, specs: list, exps: dict, suite: Suite, cap_dir: P
     """
     captures, errors_in_row = {}, 0
     maxalloc = int(board.info.get("maxalloc", 0) or 0)           # largest RAM block on the ESP32 (buffered mode)
+    needs_warmup = True                                          # the ADS1298 was just powered up
+    ble_rx, ble_err = None, None                                 # Bluetooth receiver and why it failed (if it did)
     for i, spec in enumerate(specs):                             # enumerate gives (index, item)
         exp = exps[spec.exp]                                     # the experiment this spec belongs to
         if spec.buffered and maxalloc:                           # keep buffered captures inside free RAM
@@ -239,8 +318,17 @@ def run_captures(board: Board, specs: list, exps: dict, suite: Suite, cap_dir: P
             if spec.power_cycle_first:                           # P's power-cycle captures
                 pid = board.power_cycle()
                 spec.tags["id_after_cycle"] = f"0x{pid:02X}"
-            board.set_aggressors(spec.sclk, spec.wifi, spec.load)   # SPI clock / WiFi / CPU load
+            board.set_aggressors(spec.sclk, spec.wifi, spec.load, spec.ble)   # SPI clock / WiFi / CPU load / BLE
             readback = board.configure(written)                  # write + read back registers
+            if needs_warmup and spec.exp != "P" and suite.warmup_s > 0:   # first measurement after a power-up
+                warm_up(board, spec, suite.warmup_s)             # P is exempt: it tests power-up on purpose
+                needs_warmup = False
+            if spec.ble == "stream":                             # Experiment K: receive over BLE too
+                ble_rx, ble_err = ble_prepare(board, ble_rx, simulate)
+                if ble_err:
+                    print(f"        BLE: {ble_err}")
+                else:
+                    ble_rx.reset()                               # count only this capture's frames
             n = spec.n_frames()
 
             def on_data(got, codes, n=n):                        # called by Board.capture as data arrives
@@ -249,6 +337,8 @@ def run_captures(board: Board, specs: list, exps: dict, suite: Suite, cap_dir: P
 
             raw = board.capture(n, spec.discard, spec.buffered, spec.rate, on_data=on_data)
             cap = Capture(spec, raw.seq, raw.status, raw.codes, raw.fw, raw.host, written, readback, started)
+            if spec.ble == "stream":                             # compare the BLE copy with the USB copy
+                cap.host["ble"], cap.extra = ble_collect(board, ble_rx, ble_err, raw)
         except DeviceError as err:                               # the board refused or did not answer
             cap = Capture(spec, np.zeros(0, np.uint32), np.zeros(0, np.uint32), np.zeros((0, 8), np.int32),
                           {}, {}, written, [], started, error=str(err))   # an empty capture carrying the error
@@ -270,10 +360,14 @@ def run_captures(board: Board, specs: list, exps: dict, suite: Suite, cap_dir: P
         live.done(i, spec.exp, spec.title, verdict, text)        # live scoreboard
         cap.save(cap_dir)                                        # raw data to disk right away
         captures[spec.key] = cap
+        if spec.power_cycle_first:                               # the chip was power-cycled before this capture
+            needs_warmup = True                                  # -> warm up again before the next measurement
         if errors_in_row >= 3:                                   # the board is unplugged or the ADC is not converting
             print("\nThree captures in a row returned no data; stopping the capture loop "
                   "(see the FAIL reasons above).")
             break
+    if ble_rx is not None:                                       # disconnect Bluetooth at the end
+        ble_rx.close()
     return captures
 
 
@@ -332,6 +426,7 @@ def main():
         plan = apply_overrides(tomllib.loads(Path(args.plan_file).read_text()), args)
         device, source = {}, ""
     suite = build_suite(plan)
+    WARMUP_HINT[0] = suite.warmup_s                              # for the time estimate in print_plan
     exps = build_experiments(plan, suite, args)
     specs = collect_specs(exps)
     print_plan(specs, exps)
@@ -363,8 +458,13 @@ def main():
         dev_id = board.read_id()                                 # first sanity check (section 1.3)
         device = {"id": dev_id, "firmware": board.info, "source": source}
         print(f"Connected: {source}; firmware {board.info.get('fw', '?')}; ADS1298 ID = 0x{dev_id:02X}")
-        if board.info.get("drdy") == "dout":                     # firmware uses the DRDY-wire workaround (ads1298.h)
-            print("Data ready: taken from DOUT (DRDY_VIA_DOUT workaround: the DRDY wire is not connected)")
+        board.probe_drdy()                                       # re-test the DRDY wire now (it may have been fixed since boot)
+        device["firmware"] = board.info                          # store the up-to-date result in device.json
+        if board.info.get("drdy") == "dout":                     # no DRDY edges on GPIO15: workaround in use
+            print(f"Data ready: taken from DOUT (workaround). The DRDY wire gave "
+                  f"{board.info.get('drdy_edges', '?')} of ~50 edges: check ADS1298 pin 47 -> ESP32 GPIO15.")
+        elif board.info.get("drdy") == "pin":                    # wire works
+            print(f"Data ready: DRDY wire OK ({board.info.get('drdy_edges', '?')} edges in the 0.1 s probe)")
         if dev_id != suite.expected_id and not args.force:       # wrong/no chip: nothing else is meaningful
             board.close()
             sys.exit(f"\nThe ID register reads 0x{dev_id:02X}, expected 0x{suite.expected_id:02X}. SPI wiring, "
@@ -378,14 +478,15 @@ def main():
         console = ConsoleProgress(len(specs))
         t0 = time.monotonic()
         try:
-            captures = run_captures(board, specs, {e.id: e for e in exps}, suite, cap_dir, console, live)
+            captures = run_captures(board, specs, {e.id: e for e in exps}, suite, cap_dir, console, live,
+                                    simulate=bool(args.simulate))
         except KeyboardInterrupt:                                # Ctrl+C: keep what we have
             print("\n\nStopped by Ctrl+C — analysing the captures taken so far.")
             captures = {p.stem: Capture.load(cap_dir, p.stem) for p in cap_dir.glob("*.json")}
             for c in captures.values():
                 c.integrity = check_integrity(c, suite)
         try:
-            board.set_aggressors(suite.sclk_hz, "off", "idle")   # leave the board in a quiet state
+            board.set_aggressors(suite.sclk_hz, "off", "idle", "off")   # leave the board quiet (WiFi, load, BLE off)
             device["registers_after_run"] = board.read_all_registers()   # for the report appendix
         except DeviceError:
             pass

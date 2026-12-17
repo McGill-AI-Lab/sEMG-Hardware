@@ -1,0 +1,204 @@
+{
+ "llm": {
+  "used": false,
+  "via": "none",
+  "model": null,
+  "why_not": "--llm none",
+  "tokens": {
+   "input": 0,
+   "output": 0
+  }
+ },
+ "catalogue": {
+  "calls": 0,
+  "cached": 0,
+  "skipped": 2
+ },
+ "seconds": 0.0,
+ "parts": [
+  {
+   "refs": [
+    "U4"
+   ],
+   "query": "LP2985-3.3",
+   "class": "ldo",
+   "dc": "modeled",
+   "seq": "not modeled",
+   "identity": "not identified",
+   "catalogue_match": null,
+   "catalogue_mpn": null,
+   "why": "no exact catalogue match and no sourcing LLM (--llm none)",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "U5"
+   ],
+   "query": "TLV75533PDBV",
+   "class": "ldo",
+   "dc": "modeled",
+   "seq": "not modeled",
+   "identity": "not identified",
+   "catalogue_match": null,
+   "catalogue_mpn": null,
+   "why": "no exact catalogue match and no sourcing LLM (--llm none)",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18",
+    "C21",
+    "C22",
+    "C27",
+    "C28",
+    "C29",
+    "C30",
+    "C31",
+    "C36",
+    "C37",
+    "C38",
+    "C39",
+    "C40",
+    "C41",
+    "C42",
+    "C43",
+    "C44",
+    "C47",
+    "C48"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C6",
+    "C9",
+    "C24",
+    "C25",
+    "C26",
+    "C32",
+    "C35",
+    "C50",
+    "C51",
+    "C52",
+    "C53",
+    "C56"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C7",
+    "C8",
+    "C19",
+    "C33",
+    "C34",
+    "C45"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C20",
+    "C46"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C23",
+    "C49"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C54"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C55"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  },
+  {
+   "refs": [
+    "C57"
+   ],
+   "query": null,
+   "class": "passive_c",
+   "dc": "by value, rating missing",
+   "seq": "not a sequencing part",
+   "identity": "none",
+   "why": "no part number on the sheet or in the BOM: nothing to search",
+   "fields": {},
+   "records": []
+  }
+ ],
+ "sent_to_llm": []
+}

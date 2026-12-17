@@ -1,0 +1,112 @@
+Reference,Value,Footprint,MPN,Manufacturer,Description,Supplier,Supplier_PN,DNP,Source_Line
+BT1,Battery,,,,Multiple-cell battery,,,,11
+C1,620pF,,,,Unpolarized capacitor,,,,4
+C2,620pF,,,,Unpolarized capacitor,,,,66
+C3,620pF,,,,Unpolarized capacitor,,,,59
+C4,620pF,,,,Unpolarized capacitor,,,,55
+C5,620pF,,,,Unpolarized capacitor,,,,70
+C6,1uF,,,,Unpolarized capacitor,,,,68
+C7,0.1uF,,,,Unpolarized capacitor,,,,53
+C8,0.1uF,,,,Unpolarized capacitor,,,,96
+C9,1uF,,,,Unpolarized capacitor,,,,46
+C10,620pF,,,,Unpolarized capacitor,,,,7
+C11,620pF,,,,Unpolarized capacitor,,,,109
+C12,620pF,,,,Unpolarized capacitor,,,,14
+C13,620pF,,,,Unpolarized capacitor,,,,39
+C14,620pF,,,,Unpolarized capacitor,,,,21
+C15,620pF,,,,Unpolarized capacitor,,,,61
+C16,620pF,,,,Unpolarized capacitor,,,,19
+C17,620pF,,,,Unpolarized capacitor,,,,54
+C18,620pF,,,,Unpolarized capacitor,,,,51
+C19,0.1uF,,,,Unpolarized capacitor,,,,23
+C20,10uF,,,,Unpolarized capacitor,,,,79
+C21,620pF,,,,Unpolarized capacitor,,,,69
+C22,620pF,,,,Unpolarized capacitor,,,,101
+C23,22uF,,,,Unpolarized capacitor,,,,12
+C24,1uF,,,,Unpolarized capacitor,,,,49
+C25,1uF,,,,Unpolarized capacitor,,,,15
+C26,1uF,,,,Unpolarized capacitor,,,,111
+C27,620pF,,,,Unpolarized capacitor,,,,92
+C28,620pF,,,,Unpolarized capacitor,,,,60
+C29,620pF,,,,Unpolarized capacitor,,,,3
+C30,620pF,,,,Unpolarized capacitor,,,,84
+C31,620pF,,,,Unpolarized capacitor,,,,86
+C32,1uF,,,,Unpolarized capacitor,,,,62
+C33,0.1uF,,,,Unpolarized capacitor,,,,38
+C34,0.1uF,,,,Unpolarized capacitor,,,,26
+C35,1uF,,,,Unpolarized capacitor,,,,57
+C36,620pF,,,,Unpolarized capacitor,,,,95
+C37,620pF,,,,Unpolarized capacitor,,,,10
+C38,620pF,,,,Unpolarized capacitor,,,,29
+C39,620pF,,,,Unpolarized capacitor,,,,2
+C40,620pF,,,,Unpolarized capacitor,,,,71
+C41,620pF,,,,Unpolarized capacitor,,,,28
+C42,620pF,,,,Unpolarized capacitor,,,,65
+C43,620pF,,,,Unpolarized capacitor,,,,75
+C44,620pF,,,,Unpolarized capacitor,,,,36
+C45,0.1uF,,,,Unpolarized capacitor,,,,103
+C46,10uF,,,,Unpolarized capacitor,,,,64
+C47,620pF,,,,Unpolarized capacitor,,,,106
+C48,620pF,,,,Unpolarized capacitor,,,,100
+C49,22uF,,,,Unpolarized capacitor,,,,91
+C50,1uF,,,,Unpolarized capacitor,,,,85
+C51,1uF,,,,Unpolarized capacitor,,,,99
+C52,1uF,,,,Unpolarized capacitor,,,,74
+C53,1uF,,,,Unpolarized capacitor,,,,32
+C54,2.2uF,,,,Unpolarized capacitor,,,,50
+C55,10nF,,,,Unpolarized capacitor,,,,13
+C56,1uF,,,,Unpolarized capacitor,,,,5
+C57,200uF,,,,Unpolarized capacitor,,,,56
+E1,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,90
+E2,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,48
+E3,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,34
+E4,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,35
+E5,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,17
+E6,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,44
+E7,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,110
+E8,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,25
+E9,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,87
+E10,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,105
+E11,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,31
+E12,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,47
+E13,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,89
+E14,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,43
+E15,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,81
+E16,Electrodes,,,,"Generic connector, single row, 01x02, script generated",,,,80
+R1,2KΩ,,,,Resistor,,,,112
+R2,2KΩ,,,,Resistor,,,,72
+R3,2KΩ,,,,Resistor,,,,98
+R4,2KΩ,,,,Resistor,,,,107
+R5,2KΩ,,,,Resistor,,,,24
+R6,2KΩ,,,,Resistor,,,,97
+R7,2KΩ,,,,Resistor,,,,42
+R8,2KΩ,,,,Resistor,,,,41
+R9,2KΩ,,,,Resistor,,,,108
+R10,2KΩ,,,,Resistor,,,,88
+R11,2KΩ,,,,Resistor,,,,77
+R12,2KΩ,,,,Resistor,,,,20
+R13,2KΩ,,,,Resistor,,,,40
+R14,2KΩ,,,,Resistor,,,,102
+R15,2KΩ,,,,Resistor,,,,30
+R16,2KΩ,,,,Resistor,,,,78
+R17,2KΩ,,,,Resistor,,,,37
+R18,2KΩ,,,,Resistor,,,,63
+R19,2KΩ,,,,Resistor,,,,27
+R20,2KΩ,,,,Resistor,,,,76
+R21,2KΩ,,,,Resistor,,,,94
+R22,2KΩ,,,,Resistor,,,,18
+R23,2KΩ,,,,Resistor,,,,16
+R24,2KΩ,,,,Resistor,,,,104
+R25,2KΩ,,,,Resistor,,,,52
+R26,2KΩ,,,,Resistor,,,,45
+R27,2KΩ,,,,Resistor,,,,22
+R28,2KΩ,,,,Resistor,,,,93
+R29,2KΩ,,,,Resistor,,,,83
+R30,2KΩ,,,,Resistor,,,,58
+R31,2KΩ,,,,Resistor,,,,9
+R32,2KΩ,,,,Resistor,,,,8
+U1,ADS1298xPAG,Package_QFP:TQFP-64_10x10mm_P0.5mm,,,"ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, TQFP-64",,,,82
+U2,ADS1298xPAG,Package_QFP:TQFP-64_10x10mm_P0.5mm,,,"ADS1298 Low-Power, 8-Channel, 24-Bit Analog Front-End for Biopotential Measurements, TQFP-64",,,,73
+U3,ESP32-S3-DevKitC,PCM_Espressif:ESP32-S3-DevKitC,,,ESP32-S3-DevKitC,,,,33
+U4,LP2985-3.3,Package_TO_SOT_SMD:SOT-23-5,,,"150mA 16V Low-noise Low-dropout Regulator With Shutdown, 3.3V output voltage, SOT-23-5",,,,6
+U5,TLV75533PDBV,Package_TO_SOT_SMD:SOT-23-5,,,"500mA Low Dropout Voltage Regulator, Fixed Output 3.3V, SOT-23-5",,,,67

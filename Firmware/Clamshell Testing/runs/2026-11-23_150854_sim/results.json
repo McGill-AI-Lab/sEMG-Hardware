@@ -1,0 +1,1857 @@
+{
+ "meta": {
+  "Run": "2026-11-23_150854_sim",
+  "Source": "simulator (faulty, 20\u00d7 speed)",
+  "Captures": 42,
+  "Device ID": "0x92",
+  "Firmware": "simulator",
+  "Rates": "500, 2000, 4000",
+  "Channels": "1, 2, 3, 4, 5, 6, 7, 8",
+  "Channel plan": "each, all",
+  "Capture length (s)": 3.0,
+  "Mains (Hz)": 50,
+  "Experiments": "P, A, H, K",
+  "Registers after run": "92 83 01 C0 00 00 01 01 01 01 01 01 01 01 00 00 00 00 00 00 00 00 00 00 00 00"
+ },
+ "experiments": [
+  {
+   "id": "P",
+   "name": "Prerequisites & data integrity",
+   "verdict": "FAIL",
+   "headline": "0/42 captures trustworthy",
+   "findings": [
+    {
+     "verdict": "PASS",
+     "text": "ID register = 0x92 (expected 0x92)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "500 SPS \u00b7 all 8 \u00b7 test signal: register readback mismatch: CH8SET: wrote 0x05, read 0x0D"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "500 SPS \u00b7 all 8 \u00b7 test signal: 756 frames with an invalid status word (misaligned / zero frames)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "2000 SPS \u00b7 all 8 \u00b7 test signal: register readback mismatch: CH8SET: wrote 0x05, read 0x0D"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "2000 SPS \u00b7 all 8 \u00b7 test signal: 3021 frames with an invalid status word (misaligned / zero frames)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS \u00b7 all 8 \u00b7 test signal: register readback mismatch: CH8SET: wrote 0x05, read 0x0D"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS \u00b7 all 8 \u00b7 test signal: 37 conversions missed on the ESP32 (the capture loop was late)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS \u00b7 all 8 \u00b7 test signal: 5941 frames with an invalid status word (misaligned / zero frames)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "power cycle 1 \u00b7 500 SPS: register readback mismatch: CH8SET: wrote 0x05, read 0x0D"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "power cycle 1 \u00b7 500 SPS: 507 frames with an invalid status word (misaligned / zero frames)"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "42 of 42 captures in this run failed integrity checks."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Integrity of the prerequisite captures",
+     "columns": [
+      "Capture",
+      "Frames",
+      "Missed",
+      "Bad status",
+      "Zero frames",
+      "Rate (SPS)",
+      "Rate error",
+      "Readback OK",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "500 SPS \u00b7 all 8 \u00b7 test signal",
+       "1500/1500",
+       0,
+       756,
+       756,
+       "501.5",
+       "0.3 %",
+       "NO",
+       "FAIL"
+      ],
+      [
+       "2000 SPS \u00b7 all 8 \u00b7 test signal",
+       "6000/6000",
+       0,
+       3021,
+       3021,
+       "2006",
+       "0.3 %",
+       "NO",
+       "FAIL"
+      ],
+      [
+       "4000 SPS \u00b7 all 8 \u00b7 test signal",
+       "12000/12000",
+       37,
+       5941,
+       5941,
+       "4012",
+       "0.3 %",
+       "NO",
+       "FAIL"
+      ],
+      [
+       "power cycle 1 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       507,
+       507,
+       "501.5",
+       "0.3 %",
+       "NO",
+       "FAIL"
+      ]
+     ]
+    },
+    {
+     "title": "Integrity of every capture in this run",
+     "columns": [
+      "Exp",
+      "Capture",
+      "Frames",
+      "Missed",
+      "Bad status",
+      "Rate error",
+      "Problems",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "P",
+       "500 SPS \u00b7 all 8 \u00b7 test signal",
+       "1500/1500",
+       0,
+       756,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 756 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "P",
+       "2000 SPS \u00b7 all 8 \u00b7 test signal",
+       "6000/6000",
+       0,
+       3021,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 3021 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "P",
+       "4000 SPS \u00b7 all 8 \u00b7 test signal",
+       "12000/12000",
+       37,
+       5941,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 37 conversions missed on the ESP32 (the capture loop was late); 5941 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "P",
+       "power cycle 1 \u00b7 500 SPS",
+       "1000/1000",
+       0,
+       507,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x05, read 0x0D; 507 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH1 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       697,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 697 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH2 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       766,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 766 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH3 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       763,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 763 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH4 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       764,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 764 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH5 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       738,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 738 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH6 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       724,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 724 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH7 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       751,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 751 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 CH8 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       760,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 760 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "500 SPS \u00b7 all 8 \u00b7 G6 \u00b7 shorted",
+       "1500/1500",
+       0,
+       766,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 766 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH1 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       2982,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2982 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH2 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       2970,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2970 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH3 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       2976,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2976 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH4 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       2966,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2966 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH5 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       3022,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 3022 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH6 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       2997,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2997 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH7 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       2986,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 2986 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 CH8 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       3026,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3026 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "2000 SPS \u00b7 all 8 \u00b7 G6 \u00b7 shorted",
+       "6000/6000",
+       0,
+       3012,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3012 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH1 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       54,
+       5975,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 54 conversions missed on the ESP32 (the capture loop was late); 5975 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH2 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       44,
+       6001,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 44 conversions missed on the ESP32 (the capture loop was late); 6001 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH3 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       50,
+       5917,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 50 conversions missed on the ESP32 (the capture loop was late); 5917 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH4 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       34,
+       5975,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 34 conversions missed on the ESP32 (the capture loop was late); 5975 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH5 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       39,
+       5965,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 39 conversions missed on the ESP32 (the capture loop was late); 5965 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH6 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       57,
+       6032,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 57 conversions missed on the ESP32 (the capture loop was late); 6032 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH7 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       44,
+       5960,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x81, read 0x89; 44 conversions missed on the ESP32 (the capture loop was late); 5960 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 CH8 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       47,
+       5997,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 47 conversions missed on the ESP32 (the capture loop was late); 5997 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "A",
+       "4000 SPS \u00b7 all 8 \u00b7 G6 \u00b7 shorted",
+       "12000/12000",
+       58,
+       5993,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 58 conversions missed on the ESP32 (the capture loop was late); 5993 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "H",
+       "500 SPS \u00b7 MVDD \u00b7 WiFi off",
+       "1500/1500",
+       0,
+       752,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x13, read 0x1B; 752 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "H",
+       "500 SPS \u00b7 MVDD \u00b7 WiFi scanning (TX)",
+       "1500/1500",
+       0,
+       735,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x13, read 0x1B; 735 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "500 SPS \u00b7 BLE off (baseline)",
+       "1500/1500",
+       0,
+       735,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 735 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "2000 SPS \u00b7 BLE off (baseline)",
+       "6000/6000",
+       0,
+       3056,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3056 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "4000 SPS \u00b7 BLE off (baseline)",
+       "12000/12000",
+       44,
+       5923,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 44 conversions missed on the ESP32 (the capture loop was late); 5923 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "500 SPS \u00b7 BLE advertising (20 ms)",
+       "1500/1500",
+       0,
+       730,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 730 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "2000 SPS \u00b7 BLE advertising (20 ms)",
+       "6000/6000",
+       0,
+       3000,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 3000 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "4000 SPS \u00b7 BLE advertising (20 ms)",
+       "12000/12000",
+       47,
+       6077,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 47 conversions missed on the ESP32 (the capture loop was late); 6077 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "500 SPS \u00b7 BLE streaming to the PC",
+       "1500/1500",
+       0,
+       791,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 791 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "2000 SPS \u00b7 BLE streaming to the PC",
+       "6000/6000",
+       0,
+       2939,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 2939 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ],
+      [
+       "K",
+       "4000 SPS \u00b7 BLE streaming to the PC",
+       "12000/12000",
+       47,
+       6029,
+       "0.3 %",
+       "register readback mismatch: CH8SET: wrote 0x01, read 0x09; 47 conversions missed on the ESP32 (the capture loop was late); 6029 frames with an invalid status word (misaligned / zero frames)",
+       "FAIL"
+      ]
+     ]
+    }
+   ],
+   "figures": []
+  },
+  {
+   "id": "A",
+   "name": "Shorted-input noise floor",
+   "verdict": "FAIL",
+   "headline": "500 SPS: median 1.61 \u00b5Vrms; 2000 SPS: median 1.93 \u00b5Vrms; 4000 SPS: median 2.3 \u00b5Vrms",
+   "findings": [
+    {
+     "verdict": "FAIL",
+     "text": "500 SPS: median 1.61 \u00b5Vrms, 2.85\u00d7 expected (worst 4.07\u00d7); noisiest CH5 at 2.3 \u00b5Vrms"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "2000 SPS: median 1.93 \u00b5Vrms, 1.70\u00d7 expected (worst 3.53\u00d7); noisiest CH5 at 4 \u00b5Vrms"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS: median 2.3 \u00b5Vrms, 1.44\u00d7 expected (worst 3.41\u00d7); noisiest CH5 at 5.47 \u00b5Vrms"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Noise per channel (input-referred)",
+     "columns": [
+      "Rate",
+      "Plan",
+      "Ch",
+      "Offset (\u00b5V)",
+      "Noise (\u00b5Vrms)",
+      "Noise (\u00b5Vpp)",
+      "pp/rms",
+      "Expected (\u00b5Vrms)",
+      "Measured \u00f7 expected",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "each",
+       1,
+       "0.844",
+       "1.6",
+       "7.1",
+       "4.4",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       2,
+       "26.7",
+       "1.63",
+       "7.87",
+       "4.8",
+       "0.566",
+       "2.9",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       3,
+       "-21.2",
+       "1.6",
+       "7.3",
+       "4.6",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       4,
+       "26.9",
+       "1.58",
+       "7.49",
+       "4.7",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       5,
+       "-11.3",
+       "2.3",
+       "13.6",
+       "5.9",
+       "0.566",
+       "4.1",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       6,
+       "-4.45",
+       "1.57",
+       "7.34",
+       "4.7",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       7,
+       "19.5",
+       "1.61",
+       "7.34",
+       "4.6",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       500,
+       "each",
+       8,
+       "-5.41",
+       "1.55",
+       "7.25",
+       "4.7",
+       "0.566",
+       "2.7",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       1,
+       "0.727",
+       "1.6",
+       "7.34",
+       "4.6",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       2,
+       "26.6",
+       "1.64",
+       "7.25",
+       "4.4",
+       "0.566",
+       "2.9",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       3,
+       "-21.2",
+       "1.61",
+       "7.53",
+       "4.7",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       4,
+       "26.9",
+       "1.62",
+       "6.82",
+       "4.2",
+       "0.566",
+       "2.9",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       5,
+       "-11.5",
+       "2.26",
+       "13.2",
+       "5.8",
+       "0.566",
+       "4",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       6,
+       "-4.29",
+       "1.64",
+       "8.39",
+       "5.1",
+       "0.566",
+       "2.9",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       7,
+       "19.5",
+       "1.62",
+       "7.06",
+       "4.4",
+       "0.566",
+       "2.9",
+       "FAIL"
+      ],
+      [
+       500,
+       "all",
+       8,
+       "-5.54",
+       "1.61",
+       "7.01",
+       "4.3",
+       "0.566",
+       "2.8",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       1,
+       "0.668",
+       "1.89",
+       "11.1",
+       "5.9",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       2,
+       "26.5",
+       "1.93",
+       "12.1",
+       "6.3",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       3,
+       "-21.1",
+       "1.97",
+       "12.2",
+       "6.2",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       4,
+       "27",
+       "1.93",
+       "11.3",
+       "5.8",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       5,
+       "-11.6",
+       "4",
+       "26.6",
+       "6.7",
+       "1.13",
+       "3.5",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       6,
+       "-4.18",
+       "1.93",
+       "11.3",
+       "5.9",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       7,
+       "19.4",
+       "1.9",
+       "11.5",
+       "6.1",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "each",
+       8,
+       "-5.38",
+       "1.91",
+       "12.4",
+       "6.5",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       1,
+       "0.757",
+       "1.92",
+       "11.2",
+       "5.8",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       2,
+       "26.3",
+       "1.93",
+       "10.9",
+       "5.6",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       3,
+       "-21",
+       "1.91",
+       "11.1",
+       "5.8",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       4,
+       "27",
+       "1.96",
+       "11.6",
+       "5.9",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       5,
+       "-11.6",
+       "3.92",
+       "28.7",
+       "7.3",
+       "1.13",
+       "3.5",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       6,
+       "-4.39",
+       "1.94",
+       "12.8",
+       "6.6",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       7,
+       "19.4",
+       "1.96",
+       "11.8",
+       "6",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       2000,
+       "all",
+       8,
+       "-5.54",
+       "1.91",
+       "11.6",
+       "6.1",
+       "1.13",
+       "1.7",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       1,
+       "0.765",
+       "2.27",
+       "19.1",
+       "8.4",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       2,
+       "26.4",
+       "2.3",
+       "15.6",
+       "6.8",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       3,
+       "-20.9",
+       "2.26",
+       "15.5",
+       "6.9",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       4,
+       "27",
+       "2.29",
+       "14.4",
+       "6.3",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       5,
+       "-11.5",
+       "5.47",
+       "41.9",
+       "7.7",
+       "1.6",
+       "3.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       6,
+       "-4.22",
+       "2.3",
+       "16.9",
+       "7.4",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       7,
+       "19.3",
+       "2.29",
+       "14.4",
+       "6.3",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "each",
+       8,
+       "-5.56",
+       "2.28",
+       "15.1",
+       "6.6",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       1,
+       "0.941",
+       "2.3",
+       "15.9",
+       "6.9",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       2,
+       "26.3",
+       "2.31",
+       "14.6",
+       "6.3",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       3,
+       "-20.9",
+       "2.31",
+       "15.1",
+       "6.5",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       4,
+       "27.1",
+       "2.32",
+       "16.1",
+       "6.9",
+       "1.6",
+       "1.5",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       5,
+       "-11.5",
+       "5.36",
+       "39.3",
+       "7.3",
+       "1.6",
+       "3.3",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       6,
+       "-4.07",
+       "2.34",
+       "15.9",
+       "6.8",
+       "1.6",
+       "1.5",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       7,
+       "19.3",
+       "2.28",
+       "15.6",
+       "6.9",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ],
+      [
+       4000,
+       "all",
+       8,
+       "-5.57",
+       "2.31",
+       "14.5",
+       "6.3",
+       "1.6",
+       "1.4",
+       "FAIL"
+      ]
+     ]
+    },
+    {
+     "title": "Does turning all channels on change the noise?",
+     "columns": [
+      "Rate",
+      "Ch",
+      "Alone (\u00b5Vrms)",
+      "All on (\u00b5Vrms)",
+      "All \u00f7 alone",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       1,
+       "1.6",
+       "1.6",
+       "0.998",
+       "PASS"
+      ],
+      [
+       500,
+       2,
+       "1.63",
+       "1.64",
+       "1.01",
+       "PASS"
+      ],
+      [
+       500,
+       3,
+       "1.6",
+       "1.61",
+       "1.01",
+       "PASS"
+      ],
+      [
+       500,
+       4,
+       "1.58",
+       "1.62",
+       "1.03",
+       "PASS"
+      ],
+      [
+       500,
+       5,
+       "2.3",
+       "2.26",
+       "0.982",
+       "PASS"
+      ],
+      [
+       500,
+       6,
+       "1.57",
+       "1.64",
+       "1.05",
+       "PASS"
+      ],
+      [
+       500,
+       7,
+       "1.61",
+       "1.62",
+       "1",
+       "PASS"
+      ],
+      [
+       500,
+       8,
+       "1.55",
+       "1.61",
+       "1.04",
+       "PASS"
+      ],
+      [
+       2000,
+       1,
+       "1.89",
+       "1.92",
+       "1.02",
+       "PASS"
+      ],
+      [
+       2000,
+       2,
+       "1.93",
+       "1.93",
+       "0.996",
+       "PASS"
+      ],
+      [
+       2000,
+       3,
+       "1.97",
+       "1.91",
+       "0.968",
+       "PASS"
+      ],
+      [
+       2000,
+       4,
+       "1.93",
+       "1.96",
+       "1.02",
+       "PASS"
+      ],
+      [
+       2000,
+       5,
+       "4",
+       "3.92",
+       "0.981",
+       "PASS"
+      ],
+      [
+       2000,
+       6,
+       "1.93",
+       "1.94",
+       "1.01",
+       "PASS"
+      ],
+      [
+       2000,
+       7,
+       "1.9",
+       "1.96",
+       "1.03",
+       "PASS"
+      ],
+      [
+       2000,
+       8,
+       "1.91",
+       "1.91",
+       "0.999",
+       "PASS"
+      ],
+      [
+       4000,
+       1,
+       "2.27",
+       "2.3",
+       "1.01",
+       "PASS"
+      ],
+      [
+       4000,
+       2,
+       "2.3",
+       "2.31",
+       "1",
+       "PASS"
+      ],
+      [
+       4000,
+       3,
+       "2.26",
+       "2.31",
+       "1.02",
+       "PASS"
+      ],
+      [
+       4000,
+       4,
+       "2.29",
+       "2.32",
+       "1.02",
+       "PASS"
+      ],
+      [
+       4000,
+       5,
+       "5.47",
+       "5.36",
+       "0.981",
+       "PASS"
+      ],
+      [
+       4000,
+       6,
+       "2.3",
+       "2.34",
+       "1.02",
+       "PASS"
+      ],
+      [
+       4000,
+       7,
+       "2.29",
+       "2.28",
+       "0.994",
+       "PASS"
+      ],
+      [
+       4000,
+       8,
+       "2.28",
+       "2.31",
+       "1.01",
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Measured noise \u00f7 expected, per channel",
+     "caption": "Each dot is one channel in one capture (filled = channel alone, ring = all channels on). 1.0 means exactly the datasheet level; the dashed line is the WARN limit.",
+     "light": "figures/A_ratio_light.png",
+     "dark": "figures/A_ratio_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "H",
+   "name": "Supply measurement (MVDD)",
+   "verdict": "PASS",
+   "headline": "WiFi off: (AVDD+AVSS)/2 = 1.647 V, DVDD/4 = 0.825 V, CH7/CH8 = 1.647 V, ripple \u2248 44.8 \u00b5Vrms",
+   "findings": [
+    {
+     "verdict": "PASS",
+     "text": "WiFi off: (AVDD+AVSS)/2 = 1.647 V, DVDD/4 = 0.825 V, CH7/CH8 = 1.647 V, ripple \u2248 44.8 \u00b5Vrms"
+    },
+    {
+     "verdict": "PASS",
+     "text": "WiFi scanning (TX): (AVDD+AVSS)/2 = 1.647 V, DVDD/4 = 0.825 V, CH7/CH8 = 1.647 V, ripple \u2248 44.5 \u00b5Vrms"
+    }
+   ],
+   "tables": [
+    {
+     "title": "Supply rails",
+     "columns": [
+      "Rate",
+      "Variant",
+      "Ch",
+      "Measures",
+      "Mean (V)",
+      "Expected (V)",
+      "Error",
+      "Ripple (\u00b5Vrms)",
+      "Ripple lines",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "WiFi off",
+       1,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "45.5",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi off",
+       2,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "44.8",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi off",
+       3,
+       "DVDD/4",
+       "0.8250",
+       "0.8250",
+       "+0.00 %",
+       "44.7",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi off",
+       4,
+       "DVDD/4",
+       "0.8250",
+       "0.8250",
+       "+0.00 %",
+       "44.7",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi off",
+       5,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "45.7",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi off",
+       6,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "44.4",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi off",
+       7,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "44.1",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi off",
+       8,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "46.4",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       1,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "44.4",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       2,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "44.1",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       3,
+       "DVDD/4",
+       "0.8250",
+       "0.8250",
+       "+0.00 %",
+       "46.4",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       4,
+       "DVDD/4",
+       "0.8250",
+       "0.8250",
+       "+0.00 %",
+       "44.2",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       5,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "43.8",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       6,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "45.7",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       7,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "44.7",
+       "none",
+       "PASS"
+      ],
+      [
+       500,
+       "WiFi scanning (TX)",
+       8,
+       "(AVDD+AVSS)/2",
+       "1.6467",
+       "1.6500",
+       "-0.20 %",
+       "46.5",
+       "none",
+       "PASS"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Supply ripple spectrum (first channel)",
+     "caption": "Ripple on the measured rail under each variant.",
+     "light": "figures/H_ripple_light.png",
+     "dark": "figures/H_ripple_dark.png"
+    }
+   ]
+  },
+  {
+   "id": "K",
+   "name": "Bluetooth (BLE) radio and link",
+   "verdict": "FAIL",
+   "headline": "BLE delivered 100.0 % at 500, 100.0 % at 2000, 75.5 % at 4000 SPS",
+   "findings": [
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS, BLE advertising (20 ms): noise +0.3 %, pp/rms 7.5, new lines 102 Hz, 47 conversions missed"
+    },
+    {
+     "verdict": "FAIL",
+     "text": "4000 SPS, BLE streaming to the PC: noise +0.8 %, pp/rms 7.3, new lines 102 Hz, 47 conversions missed"
+    },
+    {
+     "verdict": "PASS",
+     "text": "BLE at 500 SPS: all 1500 frames arrived over BLE, identical to USB"
+    },
+    {
+     "verdict": "PASS",
+     "text": "BLE at 2000 SPS: all 6000 frames arrived over BLE, identical to USB"
+    },
+    {
+     "verdict": "WARN",
+     "text": "BLE at 4000 SPS: 9063/12000 frames arrived (75.5 %): every missing frame was counted on the ESP32 (queue full or send failed), so the loss is detectable"
+    },
+    {
+     "verdict": "INFO",
+     "text": "Measured BLE capacity \u2248 83.2 kB/s on this PC \u2248 2988 raw 8-channel frames/s. Highest rate delivered completely: 2000 SPS. todo.md asks for twice the sustained payload rate."
+    }
+   ],
+   "tables": [
+    {
+     "title": "Noise with the Bluetooth radio in each state",
+     "columns": [
+      "Rate",
+      "Variant",
+      "Mean noise (\u00b5Vrms)",
+      "Change vs BLE off",
+      "Max pp/rms",
+      "New lines (CH1)",
+      "Missed on USB",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       "BLE off (baseline)",
+       "1.68",
+       "+0.0 %",
+       "6",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       500,
+       "BLE advertising (20 ms)",
+       "1.73",
+       "+3.0 %",
+       "5.9",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       500,
+       "BLE streaming to the PC",
+       "1.75",
+       "+4.5 %",
+       "5.8",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "BLE off (baseline)",
+       "2.19",
+       "+0.0 %",
+       "7",
+       "none",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "BLE advertising (20 ms)",
+       "2.2",
+       "+0.3 %",
+       "7.1",
+       "90 Hz, 102 Hz",
+       0,
+       "PASS"
+      ],
+      [
+       2000,
+       "BLE streaming to the PC",
+       "2.18",
+       "-0.5 %",
+       "7",
+       "94 Hz",
+       0,
+       "PASS"
+      ],
+      [
+       4000,
+       "BLE off (baseline)",
+       "2.67",
+       "+0.0 %",
+       "7.7",
+       "none",
+       44,
+       "PASS"
+      ],
+      [
+       4000,
+       "BLE advertising (20 ms)",
+       "2.68",
+       "+0.3 %",
+       "7.5",
+       "102 Hz",
+       47,
+       "FAIL"
+      ],
+      [
+       4000,
+       "BLE streaming to the PC",
+       "2.69",
+       "+0.8 %",
+       "7.3",
+       "102 Hz",
+       47,
+       "FAIL"
+      ]
+     ]
+    },
+    {
+     "title": "Bluetooth link: every frame streamed over USB and BLE at the same time",
+     "columns": [
+      "Rate",
+      "USB frames",
+      "Queued for BLE",
+      "Dropped (ESP32 queue full)",
+      "Send failed",
+      "Received over BLE",
+      "Delivered",
+      "Vanished",
+      "Needed (kB/s)",
+      "Carried (kB/s)",
+      "Longest gap (ms)",
+      "MTU",
+      "Interval (ms)",
+      "PHY",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       500,
+       1500,
+       1500,
+       0,
+       0,
+       1500,
+       "100 %",
+       0,
+       "13.9",
+       "15",
+       "21.9",
+       185,
+       "15.00",
+       "2M",
+       "PASS"
+      ],
+      [
+       2000,
+       6000,
+       6000,
+       0,
+       0,
+       6000,
+       "100 %",
+       0,
+       "55.7",
+       "56.1",
+       "16",
+       185,
+       "15.00",
+       "2M",
+       "PASS"
+      ],
+      [
+       4000,
+       12000,
+       9063,
+       2937,
+       0,
+       9063,
+       "75.53 %",
+       0,
+       "111",
+       "83.2",
+       "50.2",
+       185,
+       "15.00",
+       "2M",
+       "WARN"
+      ]
+     ]
+    }
+   ],
+   "figures": [
+    {
+     "title": "Noise change vs BLE off",
+     "caption": "Mean input-referred noise of all channels relative to BLE off at the same rate. Dashed: WARN limit.",
+     "light": "figures/K_noise_light.png",
+     "dark": "figures/K_noise_dark.png"
+    },
+    {
+     "title": "Frames delivered over BLE",
+     "caption": "Share of the USB frames that also arrived over BLE, identical, at each data rate.",
+     "light": "figures/K_link_light.png",
+     "dark": "figures/K_link_dark.png"
+    }
+   ]
+  }
+ ]
+}

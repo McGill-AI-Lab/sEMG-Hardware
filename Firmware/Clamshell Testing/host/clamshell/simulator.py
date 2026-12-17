@@ -61,6 +61,9 @@ PROFILES = {
         "readback_bug": False,          # True = CH8SET reads back with a flipped bit
         "wifi_scan_burst_uV": 1.5,      # extra noise during WiFi TX bursts
         "wifi_ap_spike_uV": 0.5,        # spike at each beacon (every 102.4 ms)
+        "ble_adv_spike_uV": 0.3,        # spike at each BLE advertising event (every 20 ms)
+        "ble_stream_burst_uV": 0.6,     # extra noise while BLE notifications are being sent
+        "ble_capacity_fps": 2400,       # frames/s the simulated BLE link can carry (~66 kB/s, like a Mac)
     },
 }
 PROFILES["faulty"] = dict(PROFILES["clean"], **{   # start from "clean", override some entries
@@ -92,6 +95,10 @@ class SimulatedPort:
         self._clock_s = 0.0                                          # simulated seconds since "power on" (for warm-up)
         self._offsets = self.rng.uniform(-30, 30, 8)                 # fixed offset per channel, uV
         self._drift = self.rng.uniform(-0.3, 0.3, 8)                 # offset drift per channel, uV/degC
+        self.ble_mode = "OFF"                                        # Bluetooth mode (BLE command)
+        self.ble_subscribed = False                                  # SimBleReceiver sets this when it "connects"
+        self.ble_out: list = []                                      # (arrival time, notification bytes) for SimBleReceiver
+        self._ble_stats = self._ble_zero()                           # per-capture BLE counters (BLESTAT)
         self._out += b"READY fw=simulator id=92\n"                   # boot banner, like the real firmware
 
     # ------------------------------------------------------------------ port API
@@ -138,7 +145,10 @@ class SimulatedPort:
             return
         cmd, args = words[0], words[1:]                              # command name and its arguments
         if cmd == "PING":
-            self._reply("OK PONG fw=simulator heap=300000 maxalloc=200000 baud=2000000")
+            self._reply("OK PONG fw=simulator heap=300000 maxalloc=200000 baud=2000000 drdy=pin drdy_edges=50 "
+                        f"ble={self.ble_mode}")
+        elif cmd == "DRDYPROBE":                                         # the simulated DRDY wire always works
+            self._reply("OK DRDYPROBE edges=50 expected=50 drdy=pin")
         elif cmd == "ID":
             self._reply("OK ID 92")
         elif cmd == "REGS":
@@ -167,6 +177,16 @@ class SimulatedPort:
         elif cmd == "LOAD":
             self._load = (args[0] if args else "IDLE").upper()       # remember
             self._reply(f"OK LOAD {self._load}")
+        elif cmd == "BLE":
+            self.ble_mode = (args[0] if args else "OFF").upper()     # OFF / ADV / STREAM
+            if self.ble_mode != "STREAM":                            # OFF or ADV ends any connection
+                self.ble_subscribed = False
+            self._reply(f"OK BLE {self.ble_mode}")
+        elif cmd == "BLESTAT":
+            b, sub = self._ble_stats, int(self.ble_subscribed)
+            self._reply(f"OK BLESTAT mode={self.ble_mode} connected={sub} subscribed={sub} mtu=185 interval_us=15000 "
+                        f"phy=2 queued={b['queued']} dropped={b['dropped']} sent={b['sent']} failed=0 pending=0 "
+                        f"notifies={b['notifies']} waits=0")
         elif cmd == "CAP":
             self._start_capture(int(args[0]), int(args[1]), args[2].upper() == "B")
         else:
@@ -187,7 +207,9 @@ class SimulatedPort:
             "t0": time.monotonic(), "seq": 0, "missed": 0,           # pacing start, seq counter, missed counter
             "lp_state": np.zeros(8), "pending": bytearray(),         # slow-noise filter state, B-mode buffer
             "clock0": self._clock_s + discard / rate,                # simulated time of the first kept frame
+            "ble_q": np.zeros((0, 31), dtype=np.uint8),              # BLE queue: 4 seq bytes + 27 frame bytes per row
         }
+        self._ble_stats = self._ble_zero()                           # fresh BLE counters, like bleCaptureBegin()
 
     def _produce(self):
         """Generate every frame that is due by now and queue its packet bytes."""
@@ -211,9 +233,10 @@ class SimulatedPort:
             r = c["rate_true"]                                       # true rate
             first_us = int(c["clock0"] * 1e6)                        # time of first frame, us
             last_us = int(first_us + (c["seq"] - c["first_seq"]) / r * 1e6)   # time of the last frame
+            self._ble_send(c, len(c["ble_q"]), c["clock0"] + c["seq"] / r + 0.05)   # the queue drains after the capture
             self._out += (f"\nEND sent={c['n']} missed={c['missed']} timeouts=0 first_seq={c['first_seq']} "
                           f"last_seq={c['seq']} first_us={first_us} last_us={last_us} sclk={self._sclk} "
-                          f"wifi={self._wifi} load={self._load}\n").encode("ascii")
+                          f"wifi={self._wifi} load={self._load} torn=0 ble={self.ble_mode}\n").encode("ascii")
             self._clock_s += (c["seq"] + 1) / r                      # advance the simulated clock
             self._cap = None                                         # capture done
 
@@ -287,6 +310,10 @@ class SimulatedPort:
                 v = v + burst * rng.normal(0, p["wifi_scan_burst_uV"], k)
             elif self._wifi == "AP":                                 # beacon every 102.4 ms
                 v = v + p["wifi_ap_spike_uV"] * ((t % 0.1024) < (1.0 / fs))
+            if self.ble_mode in ("ADV", "STREAM") and not self.ble_subscribed:   # advertising every 20 ms
+                v = v + p["ble_adv_spike_uV"] * ((t % 0.020) < (1.0 / fs))
+            elif self.ble_mode == "STREAM":                          # connected and sending notifications
+                v = v + (rng.random(k) < 0.05) * rng.normal(0, p["ble_stream_burst_uV"], k)
             uV[:, i] = v                                             # store
         # ---- input uV -> 24-bit codes ---------------------------------------------
         codes = np.round(uV * 1e-6 * gains / 2.4 * ads.FULL_SCALE_CODES)   # volts * gain / VREF * full scale
@@ -307,4 +334,45 @@ class SimulatedPort:
             bad = rng.random(k) < p["zero_frames"]
             pk[bad, 6:33] = 0                                        # whole frame (status + data) reads 0
         pk[:, 33] = np.bitwise_xor.reduce(pk[:, 2:33], axis=1)       # checksum
+        if self.ble_mode == "STREAM" and self.ble_subscribed and not c["buffered"]:
+            self._ble_model(c, pk[:, 2:33], k / fs, float(t[-1]))    # the Bluetooth copy (seq + frame bytes)
         return pk.tobytes()                                          # rows -> one bytes object
+
+    # ------------------------------------------------------------------ Bluetooth
+    @staticmethod
+    def _ble_zero() -> dict:
+        """Zeroed BLE counters (same names as the firmware's BLESTAT)."""
+        return {"queued": 0, "dropped": 0, "sent": 0, "notifies": 0}
+
+    def _ble_model(self, c: dict, rows: np.ndarray, dt: float, t_now: float):
+        """
+        A simple model of the firmware's BLE path: frames enter a 2048-slot
+        queue (dropped and counted when it is full) and leave it at
+        ble_capacity_fps. rows = (k, 31): 4 seq bytes + 27 frame bytes each.
+        """
+        free = 2048 - len(c["ble_q"])                                # room left in the queue
+        take = rows[:max(0, free)]                                   # frames that fit
+        self._ble_stats["dropped"] += len(rows) - len(take)          # the rest are dropped (newest first)
+        self._ble_stats["queued"] += len(take)
+        c["ble_q"] = np.concatenate([c["ble_q"], take])              # into the queue
+        self._ble_send(c, int(self.p["ble_capacity_fps"] * dt), t_now)   # what the link carried meanwhile
+
+    def _ble_send(self, c: dict, n: int, t_now: float):
+        """
+        Send the oldest n queued frames as notifications of up to 6 consecutive
+        frames (MTU 185). t_now = SIMULATED time in seconds, used as the arrival
+        time, so throughput comes out right whatever --sim-speed is.
+        """
+        q, c["ble_q"] = c["ble_q"][:n], c["ble_q"][n:]               # split off what is sent
+        seq = q[:, 0].astype(np.int64) | (q[:, 1].astype(np.int64) << 8) | (q[:, 2].astype(np.int64) << 16) | \
+            (q[:, 3].astype(np.int64) << 24)                         # seq numbers, little-endian
+        i, now = 0, t_now
+        while i < len(q):                                            # pack consecutive frames
+            j = i + 1
+            while j < len(q) and j - i < 6 and seq[j] == seq[i] + (j - i):
+                j += 1
+            note = int(seq[i]).to_bytes(4, "little") + bytes([j - i]) + q[i:j, 4:].tobytes()
+            self.ble_out.append((now, note))                         # "arrives" at the PC immediately
+            self._ble_stats["notifies"] += 1
+            self._ble_stats["sent"] += j - i
+            i = j

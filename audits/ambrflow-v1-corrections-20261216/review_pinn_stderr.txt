@@ -1,0 +1,2 @@
+/Users/home/Documents/Projects/Hardware/Ambrflow/pcb-error-dataset/backend/graph_pinn.py:867: UserWarning: torch.searchsorted(): input value tensor is non-contiguous, this will lower the performance due to extra data copy when converting non-contiguous tensor to contiguous, please use contiguous input value tensor if possible. This message will only appear once per program. (Triggered internally at /Users/runner/work/pytorch/pytorch/aten/src/ATen/native/BucketizationUtils.h:34.)
+  lo = torch.searchsorted(nd_s, ends); hi = torch.searchsorted(nd_s, ends, right=True)

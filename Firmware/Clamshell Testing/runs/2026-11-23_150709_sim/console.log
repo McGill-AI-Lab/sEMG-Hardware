@@ -1,0 +1,522 @@
+Run folder: /Users/home/Documents/Projects/Hardware/sEMG-Hardware/Firmware/Clamshell Testing/runs/2026-11-23_150709_sim
+Connected: simulator (clean, 20× speed); firmware simulator; ADS1298 ID = 0x92
+Data ready: DRDY wire OK (50 edges in the 0.1 s probe)
+
+[  1/121] P · Prerequisites & data integrity — 500 SPS · all 8 · test signal
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  1/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  1500/1500 frames, missed 0, bad status 0, 501.50 SPS   (run time 0.0 min)
+
+[  2/121] P · Prerequisites & data integrity — 2000 SPS · all 8 · test signal
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 28.3%  1699/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  6000/6000 frames, missed 0, bad status 0, 2006.00 SPS   (run time 0.0 min)
+
+[  3/121] P · Prerequisites & data integrity — 4000 SPS · all 8 · test signal
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.6%  433/12000 frames        ████████████████████████░░░░░░ 81.6%  9790/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  12000/12000 frames, missed 0, bad status 0, 4012.00 SPS   (run time 0.0 min)
+
+[  4/121] P · Prerequisites & data integrity — power cycle 1 · 500 SPS
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  1/1000 frames        ██████████████████████████████ 100.0%  1000/1000 frames
+        ✓ PASS  1000/1000 frames, missed 0, bad status 0, 501.50 SPS   (run time 0.0 min)
+
+[  5/121] A · Shorted-input noise floor — 500 SPS · CH1 · G6 · shorted
+        warming up 5 s first (offset settling after power-up) …
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.3%  65/1500 frames        █████████████████████░░░░░░░░░ 71.8%  1077/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.641 µVrms, worst 1.13× expected, max pp/rms 7.2   (run time 0.0 min)
+
+[  6/121] A · Shorted-input noise floor — 500 SPS · CH2 · G6 · shorted
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 29.0%  435/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.634 µVrms, worst 1.12× expected, max pp/rms 6.0   (run time 0.0 min)
+
+[  7/121] A · Shorted-input noise floor — 500 SPS · CH3 · G6 · shorted
+        ██████████░░░░░░░░░░░░░░░░░░░░ 35.9%  539/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.615 µVrms, worst 1.09× expected, max pp/rms 6.7   (run time 0.0 min)
+
+[  8/121] A · Shorted-input noise floor — 500 SPS · CH4 · G6 · shorted
+        ██████████░░░░░░░░░░░░░░░░░░░░ 34.1%  511/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.653 µVrms, worst 1.15× expected, max pp/rms 7.0   (run time 0.0 min)
+
+[  9/121] A · Shorted-input noise floor — 500 SPS · CH5 · G6 · shorted
+        █████████░░░░░░░░░░░░░░░░░░░░░ 33.3%  499/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.637 µVrms, worst 1.12× expected, max pp/rms 7.2   (run time 0.0 min)
+
+[ 10/121] A · Shorted-input noise floor — 500 SPS · CH6 · G6 · shorted
+        ██████████░░░░░░░░░░░░░░░░░░░░ 34.0%  510/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.642 µVrms, worst 1.13× expected, max pp/rms 7.4   (run time 0.0 min)
+
+[ 11/121] A · Shorted-input noise floor — 500 SPS · CH7 · G6 · shorted
+        █████████░░░░░░░░░░░░░░░░░░░░░ 33.1%  497/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.629 µVrms, worst 1.11× expected, max pp/rms 6.4   (run time 0.0 min)
+
+[ 12/121] A · Shorted-input noise floor — 500 SPS · CH8 · G6 · shorted
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 27.2%  408/1500 frames        █████████████████████████████░ 99.0%  1485/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.647 µVrms, worst 1.14× expected, max pp/rms 7.3   (run time 0.0 min)
+
+[ 13/121] A · Shorted-input noise floor — 500 SPS · all 8 · G6 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  median 0.636 µVrms, worst 1.18× expected, max pp/rms 7.0   (run time 0.1 min)
+
+[ 14/121] A · Shorted-input noise floor — 2000 SPS · CH1 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.22 µVrms, worst 1.08× expected, max pp/rms 7.9   (run time 0.1 min)
+
+[ 15/121] A · Shorted-input noise floor — 2000 SPS · CH2 · G6 · shorted
+        █████████░░░░░░░░░░░░░░░░░░░░░ 30.2%  1813/6000 frames        ████████████████████████░░░░░░ 80.4%  4826/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.24 µVrms, worst 1.10× expected, max pp/rms 7.6   (run time 0.1 min)
+
+[ 16/121] A · Shorted-input noise floor — 2000 SPS · CH3 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.24 µVrms, worst 1.09× expected, max pp/rms 7.0   (run time 0.1 min)
+
+[ 17/121] A · Shorted-input noise floor — 2000 SPS · CH4 · G6 · shorted
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 22.9%  1372/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.26 µVrms, worst 1.11× expected, max pp/rms 7.2   (run time 0.1 min)
+
+[ 18/121] A · Shorted-input noise floor — 2000 SPS · CH5 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.25 µVrms, worst 1.11× expected, max pp/rms 7.3   (run time 0.1 min)
+
+[ 19/121] A · Shorted-input noise floor — 2000 SPS · CH6 · G6 · shorted
+        █████░░░░░░░░░░░░░░░░░░░░░░░░░ 18.2%  1092/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.25 µVrms, worst 1.10× expected, max pp/rms 7.4   (run time 0.1 min)
+
+[ 20/121] A · Shorted-input noise floor — 2000 SPS · CH7 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.27 µVrms, worst 1.12× expected, max pp/rms 8.0   (run time 0.1 min)
+
+[ 21/121] A · Shorted-input noise floor — 2000 SPS · CH8 · G6 · shorted
+        ███░░░░░░░░░░░░░░░░░░░░░░░░░░░ 12.7%  760/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.23 µVrms, worst 1.08× expected, max pp/rms 7.0   (run time 0.1 min)
+
+[ 22/121] A · Shorted-input noise floor — 2000 SPS · all 8 · G6 · shorted
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 21.7%  1302/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  median 1.25 µVrms, worst 1.12× expected, max pp/rms 8.1   (run time 0.1 min)
+
+[ 23/121] A · Shorted-input noise floor — 4000 SPS · CH1 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.75 µVrms, worst 1.09× expected, max pp/rms 7.5   (run time 0.1 min)
+
+[ 24/121] A · Shorted-input noise floor — 4000 SPS · CH2 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.75 µVrms, worst 1.09× expected, max pp/rms 8.3   (run time 0.1 min)
+
+[ 25/121] A · Shorted-input noise floor — 4000 SPS · CH3 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  1.1%  132/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.74 µVrms, worst 1.09× expected, max pp/rms 7.8   (run time 0.1 min)
+
+[ 26/121] A · Shorted-input noise floor — 4000 SPS · CH4 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  6/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.75 µVrms, worst 1.09× expected, max pp/rms 7.9   (run time 0.1 min)
+
+[ 27/121] A · Shorted-input noise floor — 4000 SPS · CH5 · G6 · shorted
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 16.3%  1953/12000 frames        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 16.4%  1968/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.72 µVrms, worst 1.07× expected, max pp/rms 7.6   (run time 0.1 min)
+
+[ 28/121] A · Shorted-input noise floor — 4000 SPS · CH6 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  6/12000 frames        ██████████████░░░░░░░░░░░░░░░░ 48.4%  5810/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.72 µVrms, worst 1.07× expected, max pp/rms 7.4   (run time 0.1 min)
+
+[ 29/121] A · Shorted-input noise floor — 4000 SPS · CH7 · G6 · shorted
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  9.1%  1088/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.76 µVrms, worst 1.10× expected, max pp/rms 8.1   (run time 0.1 min)
+
+[ 30/121] A · Shorted-input noise floor — 4000 SPS · CH8 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  6/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.77 µVrms, worst 1.11× expected, max pp/rms 8.1   (run time 0.1 min)
+
+[ 31/121] A · Shorted-input noise floor — 4000 SPS · all 8 · G6 · shorted
+        █████░░░░░░░░░░░░░░░░░░░░░░░░░ 18.7%  2242/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  median 1.75 µVrms, worst 1.10× expected, max pp/rms 8.1   (run time 0.1 min)
+
+[ 32/121] C · Gain sweep (PGA vs ADC noise) — 500 SPS · all 8 · G1 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.5%  67/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 1.7 µVrms, max pp/rms 7.4   (run time 0.1 min)
+
+[ 33/121] C · Gain sweep (PGA vs ADC noise) — 500 SPS · all 8 · G2 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  1/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 1 µVrms, max pp/rms 7.3   (run time 0.1 min)
+
+[ 34/121] C · Gain sweep (PGA vs ADC noise) — 500 SPS · all 8 · G3 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.786 µVrms, max pp/rms 7.5   (run time 0.1 min)
+
+[ 35/121] C · Gain sweep (PGA vs ADC noise) — 500 SPS · all 8 · G4 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.698 µVrms, max pp/rms 7.3   (run time 0.1 min)
+
+[ 36/121] C · Gain sweep (PGA vs ADC noise) — 500 SPS · all 8 · G6 · shorted
+        ███░░░░░░░░░░░░░░░░░░░░░░░░░░░ 10.4%  156/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.642 µVrms, max pp/rms 7.5   (run time 0.1 min)
+
+[ 37/121] C · Gain sweep (PGA vs ADC noise) — 500 SPS · all 8 · G8 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.0%  60/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.611 µVrms, max pp/rms 7.0   (run time 0.1 min)
+
+[ 38/121] C · Gain sweep (PGA vs ADC noise) — 500 SPS · all 8 · G12 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.602 µVrms, max pp/rms 7.2   (run time 0.1 min)
+
+[ 39/121] C · Gain sweep (PGA vs ADC noise) — 2000 SPS · all 8 · G1 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 3.38 µVrms, max pp/rms 8.4   (run time 0.1 min)
+
+[ 40/121] C · Gain sweep (PGA vs ADC noise) — 2000 SPS · all 8 · G2 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.7%  220/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.93 µVrms, max pp/rms 7.7   (run time 0.1 min)
+
+[ 41/121] C · Gain sweep (PGA vs ADC noise) — 2000 SPS · all 8 · G3 · shorted
+        █████░░░░░░░░░░░░░░░░░░░░░░░░░ 18.6%  1118/6000 frames        █████████████████████████░░░░░ 83.7%  5022/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.54 µVrms, max pp/rms 8.4   (run time 0.2 min)
+
+[ 42/121] C · Gain sweep (PGA vs ADC noise) — 2000 SPS · all 8 · G4 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.4%  25/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.39 µVrms, max pp/rms 8.0   (run time 0.2 min)
+
+[ 43/121] C · Gain sweep (PGA vs ADC noise) — 2000 SPS · all 8 · G6 · shorted
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 16.6%  995/6000 frames        █████░░░░░░░░░░░░░░░░░░░░░░░░░ 16.9%  1016/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.24 µVrms, max pp/rms 7.7   (run time 0.2 min)
+
+[ 44/121] C · Gain sweep (PGA vs ADC noise) — 2000 SPS · all 8 · G8 · shorted
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  8.2%  495/6000 frames        ████████████████████░░░░░░░░░░ 66.7%  4003/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.19 µVrms, max pp/rms 8.0   (run time 0.2 min)
+
+[ 45/121] C · Gain sweep (PGA vs ADC noise) — 2000 SPS · all 8 · G12 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.16 µVrms, max pp/rms 8.1   (run time 0.2 min)
+
+[ 46/121] C · Gain sweep (PGA vs ADC noise) — 4000 SPS · all 8 · G1 · shorted
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  5.7%  681/12000 frames        ███████████████░░░░░░░░░░░░░░░ 52.3%  6277/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 4.75 µVrms, max pp/rms 8.4   (run time 0.2 min)
+
+[ 47/121] C · Gain sweep (PGA vs ADC noise) — 4000 SPS · all 8 · G2 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ████████████░░░░░░░░░░░░░░░░░░ 43.1%  5168/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 2.74 µVrms, max pp/rms 9.3   (run time 0.2 min)
+
+[ 48/121] C · Gain sweep (PGA vs ADC noise) — 4000 SPS · all 8 · G3 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ██████████████████░░░░░░░░░░░░ 63.1%  7577/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 2.18 µVrms, max pp/rms 8.6   (run time 0.2 min)
+
+[ 49/121] C · Gain sweep (PGA vs ADC noise) — 4000 SPS · all 8 · G4 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ██████████████░░░░░░░░░░░░░░░░ 48.7%  5840/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.94 µVrms, max pp/rms 8.2   (run time 0.2 min)
+
+[ 50/121] C · Gain sweep (PGA vs ADC noise) — 4000 SPS · all 8 · G6 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ████████████████░░░░░░░░░░░░░░ 55.0%  6597/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.75 µVrms, max pp/rms 8.5   (run time 0.2 min)
+
+[ 51/121] C · Gain sweep (PGA vs ADC noise) — 4000 SPS · all 8 · G8 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  6/12000 frames        ████████████████████░░░░░░░░░░ 67.2%  8066/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.67 µVrms, max pp/rms 8.4   (run time 0.2 min)
+
+[ 52/121] C · Gain sweep (PGA vs ADC noise) — 4000 SPS · all 8 · G12 · shorted
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ███████████████████░░░░░░░░░░░ 66.2%  7950/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.62 µVrms, max pp/rms 8.5   (run time 0.2 min)
+
+[ 53/121] F · Aggressor toggling (ESP32, USB, SPI) — 500 SPS · baseline (WiFi off, idle, 4 MHz, streaming)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.638 µVrms, max pp/rms 7.3   (run time 0.2 min)
+
+[ 54/121] F · Aggressor toggling (ESP32, USB, SPI) — 500 SPS · SPI 500 kHz
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 13.9%  209/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.649 µVrms, max pp/rms 7.2   (run time 0.2 min)
+
+[ 55/121] F · Aggressor toggling (ESP32, USB, SPI) — 500 SPS · SPI 8 MHz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.679 µVrms, max pp/rms 7.1   (run time 0.2 min)
+
+[ 56/121] F · Aggressor toggling (ESP32, USB, SPI) — 500 SPS · CPU busy
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.647 µVrms, max pp/rms 8.4   (run time 0.2 min)
+
+[ 57/121] F · Aggressor toggling (ESP32, USB, SPI) — 500 SPS · WiFi access point (beacons)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.6%  69/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.655 µVrms, max pp/rms 8.4   (run time 0.2 min)
+
+[ 58/121] F · Aggressor toggling (ESP32, USB, SPI) — 500 SPS · WiFi scanning (continuous TX)
+        ███████░░░░░░░░░░░░░░░░░░░░░░░ 23.3%  350/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.686 µVrms, max pp/rms 14.7   (run time 0.2 min)
+
+[ 59/121] F · Aggressor toggling (ESP32, USB, SPI) — 500 SPS · USB quiet (buffered in RAM)
+        ██████████████████████████████ 100.0%  500/500 frames
+        ✓ PASS  data OK · median 0.618 µVrms, max pp/rms 7.3   (run time 0.2 min)
+
+[ 60/121] F · Aggressor toggling (ESP32, USB, SPI) — 2000 SPS · baseline (WiFi off, idle, 4 MHz, streaming)
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ███████████████████████░░░░░░░ 77.1%  4628/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.24 µVrms, max pp/rms 8.2   (run time 0.2 min)
+
+[ 61/121] F · Aggressor toggling (ESP32, USB, SPI) — 2000 SPS · SPI 8 MHz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  6.2%  375/6000 frames        ████████████████████░░░░░░░░░░ 66.7%  4000/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.31 µVrms, max pp/rms 8.4   (run time 0.2 min)
+
+[ 62/121] F · Aggressor toggling (ESP32, USB, SPI) — 2000 SPS · CPU busy
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.5%  28/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.24 µVrms, max pp/rms 8.1   (run time 0.2 min)
+
+[ 63/121] F · Aggressor toggling (ESP32, USB, SPI) — 2000 SPS · WiFi access point (beacons)
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ████████████████████████░░░░░░ 82.0%  4920/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.25 µVrms, max pp/rms 8.1   (run time 0.2 min)
+
+[ 64/121] F · Aggressor toggling (ESP32, USB, SPI) — 2000 SPS · WiFi scanning (continuous TX)
+        ███░░░░░░░░░░░░░░░░░░░░░░░░░░░ 11.5%  692/6000 frames        ███████████████████████░░░░░░░ 77.4%  4643/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.27 µVrms, max pp/rms 9.6   (run time 0.2 min)
+
+[ 65/121] F · Aggressor toggling (ESP32, USB, SPI) — 2000 SPS · USB quiet (buffered in RAM)
+        ██████████████████████████████ 100.0%  2000/2000 frames
+        ✓ PASS  data OK · median 1.2 µVrms, max pp/rms 7.8   (run time 0.2 min)
+
+[ 66/121] F · Aggressor toggling (ESP32, USB, SPI) — 4000 SPS · baseline (WiFi off, idle, 4 MHz, streaming)
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 14.2%  1708/12000 frames        ██████████████████████████░░░░ 89.4%  10733/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.75 µVrms, max pp/rms 8.2   (run time 0.2 min)
+
+[ 67/121] F · Aggressor toggling (ESP32, USB, SPI) — 4000 SPS · SPI 8 MHz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ███████████████████████░░░░░░░ 78.8%  9450/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.83 µVrms, max pp/rms 9.8   (run time 0.2 min)
+
+[ 68/121] F · Aggressor toggling (ESP32, USB, SPI) — 4000 SPS · CPU busy
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  6/12000 frames        ███████████████░░░░░░░░░░░░░░░ 52.2%  6267/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.75 µVrms, max pp/rms 9.0   (run time 0.3 min)
+
+[ 69/121] F · Aggressor toggling (ESP32, USB, SPI) — 4000 SPS · WiFi access point (beacons)
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  8/12000 frames        ████████████████░░░░░░░░░░░░░░ 56.2%  6745/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.76 µVrms, max pp/rms 8.4   (run time 0.3 min)
+
+[ 70/121] F · Aggressor toggling (ESP32, USB, SPI) — 4000 SPS · WiFi scanning (continuous TX)
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  7/12000 frames        ████████████████████░░░░░░░░░░ 66.7%  8003/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.77 µVrms, max pp/rms 8.6   (run time 0.3 min)
+
+[ 71/121] F · Aggressor toggling (ESP32, USB, SPI) — 4000 SPS · USB quiet (buffered in RAM)
+        ██████████████████████████████ 100.0%  4000/4000 frames
+        ✓ PASS  data OK · median 1.7 µVrms, max pp/rms 7.6   (run time 0.3 min)
+
+[ 72/121] G · Internal test signal — 500 SPS · CH1 · G6 · test 2 Hz
+        █████░░░░░░░░░░░░░░░░░░░░░░░░░ 17.1%  305/1786 frames        ████████████████████████░░░░░░ 81.4%  1454/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 73/121] G · Internal test signal — 500 SPS · CH2 · G6 · test 2 Hz
+        ███████░░░░░░░░░░░░░░░░░░░░░░░ 24.6%  440/1786 frames        ████████████████████████░░░░░░ 81.1%  1449/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH2: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 74/121] G · Internal test signal — 500 SPS · CH3 · G6 · test 2 Hz
+        ███████░░░░░░░░░░░░░░░░░░░░░░░ 24.6%  439/1786 frames        █████████████████████████░░░░░ 85.8%  1532/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH3: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 75/121] G · Internal test signal — 500 SPS · CH4 · G6 · test 2 Hz
+        ███████░░░░░░░░░░░░░░░░░░░░░░░ 24.1%  430/1786 frames        ████████████████████████░░░░░░ 82.6%  1476/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH4: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 76/121] G · Internal test signal — 500 SPS · CH5 · G6 · test 2 Hz
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 27.8%  497/1786 frames        █████████████████████████░░░░░ 85.9%  1534/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH5: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 77/121] G · Internal test signal — 500 SPS · CH6 · G6 · test 2 Hz
+        ███████░░░░░░░░░░░░░░░░░░░░░░░ 25.1%  448/1786 frames        ████████████████████████░░░░░░ 82.3%  1469/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH6: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 78/121] G · Internal test signal — 500 SPS · CH7 · G6 · test 2 Hz
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 27.7%  495/1786 frames        █████████████████████████░░░░░ 85.5%  1527/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH7: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 79/121] G · Internal test signal — 500 SPS · CH8 · G6 · test 2 Hz
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 26.7%  477/1786 frames        █████████████████████████░░░░░ 84.5%  1510/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH8: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 80/121] G · Internal test signal — 500 SPS · all 8 · G6 · test 2 Hz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.7%  66/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 81/121] G · Internal test signal — 2000 SPS · CH1 · G6 · test 2 Hz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  5.3%  376/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 82/121] G · Internal test signal — 2000 SPS · CH2 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  3/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH2: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 83/121] G · Internal test signal — 2000 SPS · CH3 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  3/7144 frames        ██████████░░░░░░░░░░░░░░░░░░░░ 33.9%  2422/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH3: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 84/121] G · Internal test signal — 2000 SPS · CH4 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  3/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH4: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 85/121] G · Internal test signal — 2000 SPS · CH5 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  3/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH5: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 86/121] G · Internal test signal — 2000 SPS · CH6 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  3/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH6: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 87/121] G · Internal test signal — 2000 SPS · CH7 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  3/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH7: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 88/121] G · Internal test signal — 2000 SPS · CH8 · G6 · test 2 Hz
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 27.1%  1938/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH8: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 89/121] G · Internal test signal — 2000 SPS · all 8 · G6 · test 2 Hz
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 20.3%  1453/7144 frames        █████████████████████████░░░░░ 83.7%  5979/7144 frames        ██████████████████████████████ 100.0%  7144/7144 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 90/121] G · Internal test signal — 4000 SPS · CH1 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  14/14288 frames        ██████████████████░░░░░░░░░░░░ 61.9%  8850/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 91/121] G · Internal test signal — 4000 SPS · CH2 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  7/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH2: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 92/121] G · Internal test signal — 4000 SPS · CH3 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  1.4%  205/14288 frames        █████████████████████████████░ 97.8%  13968/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH3: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.3 min)
+
+[ 93/121] G · Internal test signal — 4000 SPS · CH4 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  6/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH4: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[ 94/121] G · Internal test signal — 4000 SPS · CH5 · G6 · test 2 Hz
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.0%  1/14288 frames        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.2%  28/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH5: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[ 95/121] G · Internal test signal — 4000 SPS · CH6 · G6 · test 2 Hz
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  6.7%  963/14288 frames        █████████████░░░░░░░░░░░░░░░░░ 43.6%  6224/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH6: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[ 96/121] G · Internal test signal — 4000 SPS · CH7 · G6 · test 2 Hz
+        ███████░░░░░░░░░░░░░░░░░░░░░░░ 25.6%  3657/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH7: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[ 97/121] G · Internal test signal — 4000 SPS · CH8 · G6 · test 2 Hz
+        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  7.2%  1031/14288 frames        ██████████████████████████░░░░ 88.4%  12624/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH8: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[ 98/121] G · Internal test signal — 4000 SPS · all 8 · G6 · test 2 Hz
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 20.3%  2897/14288 frames        ███████████████████████░░░░░░░ 78.1%  11163/14288 frames        ██████████████████████████████ 100.0%  14288/14288 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[ 99/121] G · Internal test signal — 500 SPS · all · G1 · test 2 Hz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.8%  67/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[100/121] G · Internal test signal — 500 SPS · all · G2 · test 2 Hz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.8%  67/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[101/121] G · Internal test signal — 500 SPS · all · G4 · test 2 Hz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.7%  66/1786 frames        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.0%  71/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, +0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[102/121] G · Internal test signal — 500 SPS · all · G6 · test 2 Hz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.8%  67/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[103/121] G · Internal test signal — 500 SPS · all · G12 · test 2 Hz
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  3.5%  62/1786 frames        ██████████████████████████████ 100.0%  1786/1786 frames
+        ✓ PASS  CH1: 2.000 mV (expect 2.000, -0.0 %), period 510.5 ms   (run time 0.4 min)
+
+[104/121] G · Internal test signal — 500 SPS · all · G6 · DC amp0
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.642 µVrms, max pp/rms 7.8   (run time 0.4 min)
+
+[105/121] G · Internal test signal — 500 SPS · all · G6 · DC amp1
+        █████████░░░░░░░░░░░░░░░░░░░░░ 33.1%  496/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.655 µVrms, max pp/rms 7.2   (run time 0.4 min)
+
+[106/121] G · Internal test signal — 2000 SPS · all · G6 · DC amp0
+        ████░░░░░░░░░░░░░░░░░░░░░░░░░░ 14.6%  878/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.24 µVrms, max pp/rms 8.1   (run time 0.4 min)
+
+[107/121] G · Internal test signal — 2000 SPS · all · G6 · DC amp1
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  3/6000 frames        ████████████░░░░░░░░░░░░░░░░░░ 42.3%  2539/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.24 µVrms, max pp/rms 8.1   (run time 0.4 min)
+
+[108/121] G · Internal test signal — 4000 SPS · all · G6 · DC amp0
+        ███░░░░░░░░░░░░░░░░░░░░░░░░░░░ 11.6%  1395/12000 frames        ██████████████████████████░░░░ 89.5%  10743/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.76 µVrms, max pp/rms 8.7   (run time 0.4 min)
+
+[109/121] G · Internal test signal — 4000 SPS · all · G6 · DC amp1
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  0.1%  14/12000 frames        █████████████████░░░░░░░░░░░░░ 59.4%  7130/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.76 µVrms, max pp/rms 8.6   (run time 0.4 min)
+
+[110/121] H · Supply measurement (MVDD) — 500 SPS · MVDD · WiFi off
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.5%  67/1500 frames        █████████████████████░░░░░░░░░ 72.3%  1084/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  rails: CH1 1.647 V, CH2 1.647 V, CH3 0.825 V, CH4 0.825 V, CH5 1.647 V, CH6 1.647 V, CH7 1.647 V, CH8 1.647 V   (run time 0.4 min)
+
+[111/121] H · Supply measurement (MVDD) — 500 SPS · MVDD · WiFi scanning (TX)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.5%  67/1500 frames        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.9%  74/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  rails: CH1 1.647 V, CH2 1.647 V, CH3 0.825 V, CH4 0.825 V, CH5 1.647 V, CH6 1.647 V, CH7 1.647 V, CH8 1.647 V   (run time 0.4 min)
+
+[112/121] I · Temperature & long-term drift — 500 SPS · CH1 temperature + shorted · 20 s
+        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.6%  263/10000 frames        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.8%  280/10000 frames        ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  2.8%  284/10000 frames        ██░░░░░░░░░░░░░░░░░░░░░░░░░░░░  9.4%  945/10000 frames        ████████████░░░░░░░░░░░░░░░░░░ 40.5%  4051/10000 frames        ████████████░░░░░░░░░░░░░░░░░░ 40.6%  4055/10000 frames        ██████████████████████████████ 100.0%  10000/10000 frames
+        i INFO  temperature ≈ 29.95 °C   (run time 0.4 min)
+
+[113/121] K · Bluetooth (BLE) radio and link — 500 SPS · BLE off (baseline)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.4%  66/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.641 µVrms, max pp/rms 7.7   (run time 0.4 min)
+
+[114/121] K · Bluetooth (BLE) radio and link — 2000 SPS · BLE off (baseline)
+        ████████░░░░░░░░░░░░░░░░░░░░░░ 28.8%  1727/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.24 µVrms, max pp/rms 7.8   (run time 0.5 min)
+
+[115/121] K · Bluetooth (BLE) radio and link — 4000 SPS · BLE off (baseline)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  5.8%  695/12000 frames        ████████████████████████░░░░░░ 82.8%  9941/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.74 µVrms, max pp/rms 8.3   (run time 0.5 min)
+
+[116/121] K · Bluetooth (BLE) radio and link — 500 SPS · BLE advertising (20 ms)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.5%  67/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  data OK · median 0.647 µVrms, max pp/rms 7.0   (run time 0.5 min)
+
+[117/121] K · Bluetooth (BLE) radio and link — 2000 SPS · BLE advertising (20 ms)
+        █████████░░░░░░░░░░░░░░░░░░░░░ 30.2%  1812/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  data OK · median 1.24 µVrms, max pp/rms 7.8   (run time 0.5 min)
+
+[118/121] K · Bluetooth (BLE) radio and link — 4000 SPS · BLE advertising (20 ms)
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.8%  570/12000 frames        ██████████████████████░░░░░░░░ 76.2%  9140/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ✓ PASS  data OK · median 1.75 µVrms, max pp/rms 8.4   (run time 0.5 min)
+
+[119/121] K · Bluetooth (BLE) radio and link — 500 SPS · BLE streaming to the PC
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  4.5%  67/1500 frames        █████████████████████████░░░░░ 86.4%  1296/1500 frames        ██████████████████████████████ 100.0%  1500/1500 frames
+        ✓ PASS  BLE 1500/1500 frames (100.0 %), 15.1 kB/s, MTU 185   (run time 0.5 min)
+
+[120/121] K · Bluetooth (BLE) radio and link — 2000 SPS · BLE streaming to the PC
+        ██████░░░░░░░░░░░░░░░░░░░░░░░░ 21.5%  1289/6000 frames        ████████████████████████████░░ 94.2%  5653/6000 frames        ██████████████████████████████ 100.0%  6000/6000 frames
+        ✓ PASS  BLE 6000/6000 frames (100.0 %), 56.2 kB/s, MTU 185   (run time 0.5 min)
+
+[121/121] K · Bluetooth (BLE) radio and link — 4000 SPS · BLE streaming to the PC
+        █░░░░░░░░░░░░░░░░░░░░░░░░░░░░░  5.6%  674/12000 frames        █████████████████████░░░░░░░░░ 72.9%  8744/12000 frames        ██████████████████████████████ 100.0%  12000/12000 frames
+        ! WARN  BLE 9015/12000 frames (75.1 %), 83.1 kB/s, MTU 185   (run time 0.5 min)
+
+Captures finished in 0.5 min.
+
+Analysis
+────────
+  analysing A · Shorted-input noise floor …
+  analysing B · Noise spectrum (PSD) …
+  analysing C · Gain sweep (PGA vs ADC noise) …
+  analysing D · Data-rate sweep …
+  analysing E · Multichannel correlation …
+  analysing F · Aggressor toggling (ESP32, USB, SPI) …
+  analysing G · Internal test signal …
+  analysing H · Supply measurement (MVDD) …
+  analysing I · Temperature & long-term drift …
+  analysing K · Bluetooth (BLE) radio and link …
+  analysing P · Prerequisites & data integrity …
+
+Results
+───────
+  P  PASS  Prerequisites & data integrity             121/121 captures trustworthy
+  A  PASS  Shorted-input noise floor                  500 SPS: median 0.638 µVrms; 2000 SPS: median 1.25 µVrms; 4000 SPS: me
+  B  PASS  Noise spectrum (PSD)                       floor ≈ 38 nV/√Hz, 0 spectra with lines
+  C  PASS  Gain sweep (PGA vs ADC noise)              500 SPS: e_PGA ≈ 0.584 µVrms, e_ADC ≈ 1.6 µVrms; suggested gain G4
+  D  PASS  Data-rate sweep                            RMS grows with rate^0.49 (white noise = 0.50).
+  E  PASS  Multichannel correlation                   500 SPS: max |r| = 0.079, channel-average ratio 1.04 (1 = independent,
+  F  WARN  Aggressor toggling (ESP32, USB, SPI)       1 of 19 variants affect the noise
+  G  PASS  Internal test signal                       median amplitude 2.0000 mV vs 2.000 mV expected (+0.0 %)
+  H  PASS  Supply measurement (MVDD)                  WiFi off: (AVDD+AVSS)/2 = 1.647 V, DVDD/4 = 0.825 V, CH7/CH8 = 1.647 V
+  I  PASS  Temperature & long-term drift              temperature 29.94 → 29.95 °C over 19 s (range 29.94–29.95 °C)
+  K  WARN  Bluetooth (BLE) radio and link             BLE delivered 100.0 % at 500, 100.0 % at 2000, 75.1 % at 4000 SPS
+
+  Overall: WARN
+  Report:  /Users/home/Documents/Projects/Hardware/sEMG-Hardware/Firmware/Clamshell Testing/runs/2026-11-23_150709_sim/report.html
+  Summary: /Users/home/Documents/Projects/Hardware/sEMG-Hardware/Firmware/Clamshell Testing/runs/2026-11-23_150709_sim/summary.md

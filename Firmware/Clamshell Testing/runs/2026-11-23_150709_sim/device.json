@@ -1,0 +1,41 @@
+{
+ "id": 146,
+ "firmware": {
+  "fw": "simulator",
+  "heap": "300000",
+  "maxalloc": "200000",
+  "baud": "2000000",
+  "drdy": "pin",
+  "drdy_edges": "50",
+  "ble": "OFF"
+ },
+ "source": "simulator (clean, 20\u00d7 speed)",
+ "registers_after_run": [
+  146,
+  131,
+  1,
+  192,
+  0,
+  0,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ]
+}

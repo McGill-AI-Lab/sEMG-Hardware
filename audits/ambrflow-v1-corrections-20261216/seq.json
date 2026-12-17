@@ -1,0 +1,56 @@
+{
+ "engine": "seq",
+ "op": "net",
+ "model": "/Users/home/Documents/Projects/Hardware/Ambrflow/pcb-error-dataset/backend/models/rc_stage_v2.pt",
+ "supplies_given": {
+  "+3.7V": 3.7
+ },
+ "sources": [
+  {
+   "net": "+3.7V",
+   "V": 3.7
+  },
+  {
+   "net": "+5V",
+   "V": 5.0
+  }
+ ],
+ "regulators": {
+  "U4": {
+   "part": "LP2985-3.3",
+   "in": "+3.7V",
+   "out": "AVDD",
+   "v_out": 3.3,
+   "on_s": 0.0,
+   "valid_s": 0.000925218
+  },
+  "U5": {
+   "part": "TLV75533PDBV",
+   "in": "+3.7V",
+   "out": "+3.3V",
+   "v_out": 3.3,
+   "on_s": 0.0,
+   "valid_s": 0.0010493
+  }
+ },
+ "events": {
+  "start:U4": 0.000192188,
+  "valid:U4": 0.000925218,
+  "start:U5": 0.000247166,
+  "valid:U5": 0.0010493,
+  "supply50:U3": 0.0006415,
+  "supply90:U3": 0.001034529,
+  "supply50:U2": 0.0006415,
+  "supply90:U2": 0.001034529,
+  "reset:U2": null,
+  "supply50:U1": 0.0006415,
+  "supply90:U1": 0.001034529,
+  "reset:U1": null
+ },
+ "violations": [],
+ "card_rows_used": {},
+ "overlay_rows": [],
+ "window_s": 0.0067856,
+ "steps": 184,
+ "s": 2.13
+}

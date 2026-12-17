@@ -88,13 +88,19 @@ constexpr int PIN_DRDY  = 15;      // data-ready input: falls LOW when a new fra
  *  Measured on this board: exactly one edge per conversion at 500, 2000 and
  *  4000 SPS, every interval within +/-10 % of the sample period.
  *
- *  true  = use DOUT (workaround, needed while the DRDY wire is open)
- *  false = use the real DRDY pin on GPIO15 (once the wiring is fixed)
- *  PING reports which one is active ("drdy=dout" / "drdy=pin"), and the PC
- *  saves it in device.json of every run.
+ *  CHOSEN AUTOMATICALLY (no flag to flip any more)
+ *  At power-up, and whenever the PC sends "DRDYPROBE", adsProbeDrdyPin()
+ *  lets the chip convert for 100 ms at 500 SPS and counts the falling edges
+ *  that arrive on GPIO15. About 50 edges = the DRDY wire works -> use it.
+ *  (Almost) none = wire open -> fall back to the DOUT workaround.
+ *  GPIO15 has its internal pull-DOWN switched on, so an open wire reads a
+ *  steady LOW instead of picking up noise that could look like edges.
+ *  PING reports the result ("drdy=pin" / "drdy=dout" plus the edge count),
+ *  and the PC saves it in device.json of every run.
  * -----------------------------------------------------------------------------
  */
-constexpr bool DRDY_VIA_DOUT = true;
+constexpr uint32_t DRDY_PROBE_MS       = 100;  // how long the probe lets the chip convert
+constexpr uint32_t DRDY_PROBE_EXPECTED = 50;   // 100 ms at 500 SPS = 50 conversions
 
 /*
  * -----------------------------------------------------------------------------
@@ -187,3 +193,6 @@ void     adsSetDataClock(uint32_t hz);                           // choose the S
 uint32_t adsGetDataClock();                                      // report the current frame-read SPI clock
 void     adsDrdySnapshot(uint32_t &count, int64_t &timeUs);      // safely copy the DRDY counter + timestamp
 uint32_t adsNominalPeriodUs();                                   // sample period (us) of the data rate last written to CONFIG1
+bool     adsProbeDrdyPin();                                      // test the DRDY wire, choose pin or DOUT mode; true = wire works
+bool     adsDrdyViaDout();                                       // true while the DOUT workaround is in use
+uint32_t adsDrdyProbeEdges();                                    // edges the last probe saw on GPIO15 (expect ~50)

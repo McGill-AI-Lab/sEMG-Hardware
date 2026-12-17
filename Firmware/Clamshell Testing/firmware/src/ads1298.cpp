@@ -71,6 +71,8 @@ static volatile int64_t  g_drdyTimeUs = 0;                    // time (us since 
 static portMUX_TYPE      g_drdyLock   = portMUX_INITIALIZER_UNLOCKED;  // spinlock protecting the two variables above
 
 static bool     g_doutActive = false;                         // true while a capture runs in DOUT-as-DRDY mode (CS held LOW)
+static bool     g_viaDout    = true;                          // data-ready source: true = DOUT workaround, false = DRDY pin (set by the probe)
+static uint32_t g_probeEdges = 0;                             // falling edges the last DRDY probe counted on GPIO15
 static uint32_t g_periodUs   = 2000;                          // sample period of the configured data rate (default 500 SPS)
 
 /*
@@ -171,7 +173,7 @@ void adsBegin() {
   pinMode(PIN_START, OUTPUT);                   // START is driven by the ESP32
   pinMode(PIN_RST, OUTPUT);                     // RESET is driven by the ESP32
   pinMode(PIN_PWDN, OUTPUT);                    // PWDN is driven by the ESP32
-  pinMode(PIN_DRDY, INPUT);                     // DRDY is driven by the ADS1298 (push-pull output)
+  pinMode(PIN_DRDY, INPUT_PULLDOWN);            // DRDY is driven by the ADS1298; the pull-down keeps an open wire quietly LOW
 
   SPI.begin(PIN_SCLK, PIN_MISO, PIN_MOSI, -1);  // route the SPI peripheral to our pins; -1 = we drive CS ourselves
 
@@ -187,9 +189,61 @@ void adsBegin() {
   adsCommand(CMD_SDATAC);                       // leave RDATAC so register reads/writes are accepted
   adsCommand(CMD_STOP);                         // make sure no conversions run (START pin is LOW too)
 
-  if (!DRDY_VIA_DOUT) {                         // real DRDY pin in use (see ads1298.h)?
-    attachInterrupt(digitalPinToInterrupt(PIN_DRDY), adsDrdyIsr, FALLING);  // call adsDrdyIsr on each DRDY falling edge
-  }                                             // DOUT mode: the interrupt goes on MISO, only during captures
+  adsProbeDrdyPin();                            // is the DRDY wire connected? picks DRDY pin or DOUT mode
+}
+
+/*
+ * -----------------------------------------------------------------------------
+ *  adsProbeDrdyPin()  —  test the DRDY wire and choose the data-ready source
+ * -----------------------------------------------------------------------------
+ *  Lets the chip convert for DRDY_PROBE_MS at 500 SPS and counts how many
+ *  falling edges reach GPIO15. Even when nobody reads the data, DRDY falls
+ *  once per conversion (datasheet, "DRDY with no data retrieval"), so a
+ *  working wire gives ~50 edges. Accepted range: 60 % .. 140 % of that.
+ *
+ *  Steps:
+ *    1. stop everything and remember CONFIG1 (the PC's data-rate setting),
+ *    2. set 500 SPS, count edges while START is HIGH for 100 ms,
+ *    3. restore CONFIG1 and choose the mode.
+ *  In pin mode the DRDY interrupt then stays attached; in DOUT mode
+ *  adsStartConversions() attaches it to MISO during each capture instead.
+ *  Safe to call any time no capture runs (the "DRDYPROBE" command).
+ * -----------------------------------------------------------------------------
+ */
+bool adsProbeDrdyPin() {
+  adsStopConversions();                         // START LOW + SDATAC: known idle state
+  detachInterrupt(digitalPinToInterrupt(PIN_DRDY));   // start clean (harmless if nothing was attached)
+  uint8_t config1 = adsReadRegister(REG_CONFIG1);     // remember the current data rate
+  adsWriteRegister(REG_CONFIG1, 0x86);          // HR mode, 500 SPS for the probe
+
+  uint32_t before, after;                       // DRDY counter before / after the probe
+  int64_t  unused;                              // timestamp, not needed here
+  attachInterrupt(digitalPinToInterrupt(PIN_DRDY), adsDrdyIsr, FALLING);  // count GPIO15 falling edges
+  adsDrdySnapshot(before, unused);              // counter at the start
+  digitalWrite(PIN_START, HIGH);                // conversions run (no data is read)
+  delay(DRDY_PROBE_MS);                         // ~50 conversions at 500 SPS
+  digitalWrite(PIN_START, LOW);                 // stop
+  delay(3);                                     // let the last conversion finish
+  adsDrdySnapshot(after, unused);               // counter at the end
+  detachInterrupt(digitalPinToInterrupt(PIN_DRDY));   // stop counting for now
+
+  adsWriteRegister(REG_CONFIG1, config1);       // put the PC's data rate back
+  g_probeEdges = after - before;                // edges that really arrived on GPIO15
+  bool wireOk = g_probeEdges >= DRDY_PROBE_EXPECTED * 6 / 10 &&
+                g_probeEdges <= DRDY_PROBE_EXPECTED * 14 / 10;   // 30 .. 70 edges = a real DRDY signal
+  g_viaDout = !wireOk;                          // no DRDY on GPIO15 -> use the DOUT workaround
+  if (wireOk) {                                 // pin mode: keep the interrupt on GPIO15 for all captures
+    attachInterrupt(digitalPinToInterrupt(PIN_DRDY), adsDrdyIsr, FALLING);
+  }
+  return wireOk;                                // tell the caller what was found
+}
+
+bool adsDrdyViaDout() {
+  return g_viaDout;                             // true = DOUT workaround in use
+}
+
+uint32_t adsDrdyProbeEdges() {
+  return g_probeEdges;                          // edges counted by the last probe (expect ~50)
 }
 
 /*
@@ -367,7 +421,7 @@ bool adsApplyConfig(const uint8_t values[CFG_VALUE_COUNT], uint8_t readback[CFG_
  *  has settled (datasheet, "Settling Time"); the PC also asks us to throw
  *  away a few frames to be safe.
  *
- *  DOUT mode (DRDY_VIA_DOUT, see ads1298.h): CS is pulled LOW once and kept
+ *  DOUT mode (chosen by adsProbeDrdyPin, see ads1298.h): CS is pulled LOW once and kept
  *  LOW for the whole capture, so DOUT mirrors DRDY. The SPI bus is locked
  *  (beginTransaction) for the same time, and the "DRDY" interrupt is put on
  *  the MISO pin. adsStopConversions() undoes all three.
@@ -375,7 +429,7 @@ bool adsApplyConfig(const uint8_t values[CFG_VALUE_COUNT], uint8_t readback[CFG_
  */
 void adsStartConversions() {
   adsCommand(CMD_RDATAC);                       // continuous read mode: frames come out after every DRDY
-  if (DRDY_VIA_DOUT) {                          // DRDY wire not usable: let DOUT signal "data ready"
+  if (g_viaDout) {                              // DRDY wire not usable: let DOUT signal "data ready"
     SPI.beginTransaction(g_dataSpi);            // lock the bus at the frame-read clock for the whole capture
     csLow();                                    // CS LOW and kept LOW: DOUT now follows DRDY between reads
     GPIO.status_w1tc = BIT(PIN_MISO);           // forget any edge left over from the RDATAC command

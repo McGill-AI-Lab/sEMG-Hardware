@@ -1,0 +1,11 @@
+Refs,Value,MPN,Class,DC (graph / block PINN),Sequencing model,Fields to fill,Searchable
+U4,LP2985-3.3,,ldo,modeled,not modeled,sequencing row,yes
+U5,TLV75533PDBV,,ldo,modeled,not modeled,sequencing row,yes
+C1 C2 C3 C4 C5 C10 C11 C12 C13 C14 C15 C16 C17 C18 C21 C22 C27 C28 C29 C30 C31 C36 C37 C38 C39 C40 C41 C42 C43 C44 C47 C48,620pF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
+C6 C9 C24 C25 C26 C32 C35 C50 C51 C52 C53 C56,1uF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
+C7 C8 C19 C33 C34 C45,0.1uF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
+C20 C46,10uF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
+C23 C49,22uF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
+C54,2.2uF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
+C55,10nF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
+C57,200uF,,passive_c,"by value, rating missing",not a sequencing part,Voltage,no
